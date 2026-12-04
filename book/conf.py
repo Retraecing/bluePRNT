@@ -36,7 +36,7 @@ FORMS = {
 html_theme = "sphinx_book_theme"
 html_static_path = ["_static"]
 html_css_files = ["blueprnt.css"]
-html_js_files = ["quiz.js"]
+html_js_files = ["quiz.js", "progress.js"]
 html_theme_options = {
     "repository_url": f"https://github.com/{REPO}",
     "use_repository_button": True,

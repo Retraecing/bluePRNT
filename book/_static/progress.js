@@ -1,0 +1,56 @@
+// progress kept only in this browser (localStorage). nothing is sent anywhere.
+// shortcut: ready list is hardcoded, add a module id here when its lesson ships
+const BP_READY = ["00", "01", "02"];
+const BP_KEY = "bp-progress";
+
+function bpLoad() {
+  try { return JSON.parse(localStorage.getItem(BP_KEY)) || { done: [], last: null }; }
+  catch { return { done: [], last: null }; }  // storage blocked or corrupt: behave as a first visit
+}
+function bpSave(p) { try { localStorage.setItem(BP_KEY, JSON.stringify(p)); } catch {} }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const p = bpLoad();
+  const root = document.documentElement.dataset.content_root || "./";
+
+  // lesson page: remember it, wire the "I finished this module" checkbox
+  const box = document.querySelector(".progress-box[data-module]");
+  if (box) {
+    const id = box.dataset.module;
+    p.last = id;
+    bpSave(p);
+    const cb = box.querySelector("input[type=checkbox]");
+    cb.checked = p.done.includes(id);
+    cb.addEventListener("change", () => {
+      p.done = cb.checked ? [...new Set([...p.done, id])] : p.done.filter((m) => m !== id);
+      bpSave(p);
+    });
+  }
+
+  // home: swap "Start here" for "Continue" once someone has opened a lesson
+  const start = document.querySelector(".start-button[data-continue]");
+  if (start && p.last) {
+    // finished the last one opened? point at the next ready module instead
+    const next = p.done.includes(p.last) ? BP_READY.find((m) => m > p.last && !p.done.includes(m)) : null;
+    const go = next || p.last;
+    start.href = `${root}modules/${go}/index.html`;
+    start.textContent = `Continue: Module ${go}`;
+    start.insertAdjacentHTML("afterend", ` <a class="start-over" href="${root}start-here.html">or go to Start here</a>`);
+  }
+
+  // counts and per-module marks (home + syllabus)
+  const done = p.done.filter((m) => BP_READY.includes(m));
+  document.querySelectorAll(".progress-count").forEach((el) => {
+    el.textContent = done.length ? `You've finished ${done.length} of ${BP_READY.length} ready modules on this device.` : "";
+  });
+  document.querySelectorAll(".done-mark[data-module]").forEach((el) => {
+    if (done.includes(el.dataset.module)) el.textContent = "Done";
+  });
+
+  // privacy page: clear everything (shared chromebooks)
+  document.querySelectorAll(".reset-progress").forEach((b) => b.addEventListener("click", () => {
+    try { localStorage.removeItem(BP_KEY); } catch {}
+    b.textContent = "Cleared. This device no longer remembers your progress.";
+    b.disabled = true;
+  }));
+});

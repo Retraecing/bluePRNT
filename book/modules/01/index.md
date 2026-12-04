@@ -122,7 +122,13 @@ The lab saves your scatter plot as `m01_penguins.png`. Right-click it in the Jup
 
 ## Finished?
 
-Tell us how it went with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m01/). Then go on to [Module 02: What Is a Model?](../02/index.md)
+<div class="progress-box" data-module="01">
+<label><input type="checkbox"> I finished this module</label>
+<p class="progress-note">Saved only in this browser, so you can see your progress next time. Nothing is sent anywhere.</p>
+<p><a class="start-button" href="../02/index.html">Next: Module 02, What Is a Model?</a></p>
+</div>
+
+How did it go? Tell us with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m01/) (no names, about 1 minute).
 
 ## Stuck?
 

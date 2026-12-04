@@ -142,7 +142,13 @@ The lab ends by saving your chart as `m00_my_first_chart.png`. Find it in the Ju
 
 ## Finished?
 
-Tell us how it went with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m00/) (no names, about 1 minute). Then go on to [Module 01: Data Is the Fuel](../01/index.md).
+<div class="progress-box" data-module="00">
+<label><input type="checkbox"> I finished this module</label>
+<p class="progress-note">Saved only in this browser, so you can see your progress next time. Nothing is sent anywhere.</p>
+<p><a class="start-button" href="../01/index.html">Next: Module 01, Data Is the Fuel</a></p>
+</div>
+
+How did it go? Tell us with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m00/) (no names, about 1 minute).
 
 ## Stuck?
 

@@ -1,8 +1,27 @@
+---
+html_theme.sidebar_secondary.remove: true
+---
+
 # BluePRNT
 
 <p class="promise">Go from zero to building real machine-learning models: free, in your browser, no account needed.</p>
 
-<p><a class="start-button" href="start-here.html">Start here</a></p>
+<p><a class="start-button" data-continue href="start-here.html">Start here</a></p>
+<p class="progress-count"></p>
+
+## Ready now
+
+Each module takes about 2 hours and ends with something you made.
+
+| Module | You'll build |
+|---|---|
+| [00 Start Here: Your First Code](modules/00/index.md) <span class="done-mark" data-module="00"></span> | A tiny program and your first chart. No coding experience needed. |
+| [01 Data Is the Fuel](modules/01/index.md) <span class="done-mark" data-module="01"></span> | An exploration of 344 real penguins, with 3 charts. |
+| [02 What Is a Model?](modules/02/index.md) <span class="done-mark" data-module="02"></span> | A penguin species guesser, right about 99% of the time on penguins it has never seen. |
+
+Modules 03 to 10 and the final project are being written. See the full plan in the [syllabus](syllabus.md).
+
+## Where the course goes
 
 <div class="strip">
 <img src="_static/fig/home_line.png" alt="Scatter plot of points with three lines; the last line passes through the middle of the points, showing a line fitting itself to data.">
@@ -11,28 +30,26 @@
 <img src="_static/fig/home_text.png" alt="Tile reading: next letter, question mark. Built in Module 10.">
 </div>
 
-What you'll build, in order: a line that fits itself to data, a decision boundary, a digit recognizer, and a tiny text generator.
+Coming in Modules 03 to 10: a line that fits itself to data, a decision boundary, a digit recognizer, and a tiny text generator.
 
 ## How it works
 
 - **Everything runs in your browser.** Python runs inside the web page, so there's nothing to install and no account to make.
 - **Learn by doing.** Every module has a short lesson, a guided lab, an open-ended experiment and instant-feedback questions.
-- **Your pace.** About 2 hours a week for 12 weeks, or faster. See the [syllabus](syllabus.md).
+- **Your pace.** About 2 hours a week, or faster. Tick "I finished this module" at the end of a lesson and this browser remembers where you are. Nothing is sent anywhere.
 - Lessons work on a phone. **Labs work best on a laptop or Chromebook.**
 
 ## Pick your track
 
-| Track | Who it's for | Path |
-|---|---|---|
-| **Starter** | Never coded, or just started | Modules 00 to 10, all labs; skip "Go deeper" |
-| **Builder** | Knows basic Python | Skim 00, do 01 to 10 and the final project |
-| **Hero** | Comfortable with Python and some ML | Take the [placement check](start-here.md), jump in, do every "Go deeper" |
+- **Starter:** never coded, or just started. Begin at [Module 00](modules/00/index.md) and do every lab; skip "Go deeper".
+- **Builder:** knows basic Python. Skim Module 00, then start at [Module 01](modules/01/index.md).
+- **Hero:** comfortable with Python and some ML. Jump in anywhere and do every "Go deeper".
 
-Not sure? The [placement check](start-here.md) takes 2 minutes.
+Not sure? The [placement check](start-here.md) takes 2 minutes and suggests a track.
 
 ## For teachers
 
-BluePRNT needs no student accounts and collects no student data. See the [teachers page](teachers.md).
+No student accounts, no student data, nothing to install. The [teachers page](teachers.md) has ways to assign it, short links for a slide, and a network checklist.
 
 ```{toctree}
 :hidden:
@@ -49,21 +66,27 @@ syllabus
 modules/00/index
 modules/01/index
 modules/02/index
-modules/03/index
-modules/04/index
-modules/05/index
-modules/06/index
-modules/07/index
-modules/08/index
-modules/09/index
-modules/10/index
+```
+
+```{toctree}
+:hidden:
+:caption: Coming soon
+
+03 Learning by Walking Downhill <modules/03/index>
+04 Drawing Boundaries <modules/04/index>
+05 Don't Fool Yourself <modules/05/index>
+06 Trees and Forests <modules/06/index>
+07 Build a Brain <modules/07/index>
+08 Teaching Computers to See <modules/08/index>
+09 ML in the Real World <modules/09/index>
+10 How AI Writes <modules/10/index>
+Final project <project/brief>
 ```
 
 ```{toctree}
 :hidden:
 :caption: Help
 
-project/brief
 glossary
 troubleshooting
 privacy

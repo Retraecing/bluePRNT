@@ -122,7 +122,13 @@ The lab saves a chart of the model's test guesses, with wrong guesses circled, a
 
 ## Finished?
 
-Tell us how it went with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m02/). Module 03 is coming soon; see the [syllabus](../../syllabus.md).
+<div class="progress-box" data-module="02">
+<label><input type="checkbox"> I finished this module</label>
+<p class="progress-note">Saved only in this browser, so you can see your progress next time. Nothing is sent anywhere.</p>
+<p><a class="start-button" href="../../syllabus.html">See what's coming next</a></p>
+</div>
+
+How did it go? Tell us with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m02/) (no names, about 1 minute). Module 03 is being written now.
 
 ## Stuck?
 

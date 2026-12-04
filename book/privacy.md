@@ -17,6 +17,12 @@ BluePRNT is built for learners, many of whom are under 18. We collect as little 
 
 We use form answers only to improve the course, and we publish only totals.
 
+## Progress saved on your device
+
+If you tick "I finished this module", your browser remembers it (and the last module you opened) using local storage. This stays on your device: it is never sent to us or anyone else, and it isn't a cookie. On a shared computer, clear it here:
+
+<p><button type="button" class="reset-progress">Clear my progress on this device</button></p>
+
 ## The optional Colab links
 
 Some optional "Go deeper" notebooks open in Google Colab, which needs a Google account and follows Google's privacy policy. They are always marked "needs a Google account". You never need them to finish the course. Please don't share Colab links with us: a shared link can show your account name.
