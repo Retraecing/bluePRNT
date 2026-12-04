@@ -1,0 +1,93 @@
+# checks: right answers pass, common wrong ones get the specific hint
+import pytest
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+
+import blueprnt as bp
+
+
+def hint(capsys, fn, *args):
+    fn(*args)
+    out = capsys.readouterr().out
+    assert out.startswith("💡"), out
+    return out
+
+
+def ok(capsys, fn, *args):
+    fn(*args)
+    out = capsys.readouterr().out
+    assert out.startswith("✅"), out
+    return True
+
+
+def test_average(capsys):
+    t = [10, 20, 30]
+    assert ok(capsys, bp.check_average, 20, t)
+    assert "total" in hint(capsys, bp.check_average, 60, t)
+    assert "how many" in hint(capsys, bp.check_average, 3, t)
+    assert "None" in hint(capsys, bp.check_average, None, t)
+
+
+def test_double(capsys):
+    assert ok(capsys, bp.check_double, lambda x: 2 * x)
+    assert "return" in hint(capsys, bp.check_double, lambda x: None)
+    assert "should be" in hint(capsys, bp.check_double, lambda x: x + 2)
+    assert "function" in hint(capsys, bp.check_double, 5)
+    assert "error" in hint(capsys, bp.check_double, lambda x: x / 0)
+
+
+def test_count_vowels(capsys):
+    assert ok(capsys, bp.check_count_vowels, lambda w: sum(c in "aeiou" for c in w.lower()))
+    assert "lower" in hint(capsys, bp.check_count_vowels, lambda w: sum(c in "aeiou" for c in w))
+    assert "None" in hint(capsys, bp.check_count_vowels, lambda w: None)
+
+
+@pytest.fixture
+def df():
+    return bp.load_penguins()
+
+
+def test_clean(capsys, df):
+    assert ok(capsys, bp.check_clean, df.dropna(), df)
+    assert "store it" in hint(capsys, bp.check_clean, df, df)
+    assert "empty cells" in hint(capsys, bp.check_clean, df.dropna(subset=bp.PENGUIN_FEATURES), df)
+    assert "None" in hint(capsys, bp.check_clean, None, df)
+
+
+def test_mean_mass(capsys, df):
+    c = df.dropna()
+    assert ok(capsys, bp.check_mean_mass, c.groupby("species")["body_mass_g"].mean(), c)
+    assert "groupby" in hint(capsys, bp.check_mean_mass, c["body_mass_g"].mean(), c)
+    assert "median" in hint(capsys, bp.check_mean_mass, c.groupby("species")["body_mass_g"].median(), c)
+    assert "match" in hint(capsys, bp.check_mean_mass, c.groupby("species")["flipper_length_mm"].mean(), c)
+
+
+@pytest.fixture
+def split(df):
+    c = df.dropna()
+    return train_test_split(c[bp.PENGUIN_FEATURES], c["species"], test_size=0.25, random_state=0)
+
+
+def test_split(capsys, split):
+    X_train, X_test, y_train, y_test = split
+    assert ok(capsys, bp.check_split, X_train, X_test, y_train, y_test)
+    assert "swapped" in hint(capsys, bp.check_split, y_train, y_test, X_train, X_test)
+    assert "bigger" in hint(capsys, bp.check_split, X_test, X_train, y_test, y_train)
+    assert "None" in hint(capsys, bp.check_split, None, X_test, y_train, y_test)
+
+
+def test_accuracy(capsys, split):
+    X_train, X_test, y_train, y_test = split
+    m = KNeighborsClassifier(5)
+    assert "fit" in hint(capsys, bp.check_accuracy, 0.9, m, X_test, y_test)
+    m.fit(X_train, y_train)
+    acc = m.score(X_test, y_test)
+    assert ok(capsys, bp.check_accuracy, acc, m, X_test, y_test)
+    assert "percentage" in hint(capsys, bp.check_accuracy, acc * 100, m, X_test, y_test)
+    assert "random" in hint(capsys, bp.check_accuracy, 0.33, m, X_test, y_test)
+    assert "doesn't match" in hint(capsys, bp.check_accuracy, m.score(X_train, y_train) - 0.1, m, X_test, y_test)
+
+
+def test_load_penguins():
+    assert len(bp.load_penguins()) == 344
+    assert not bp.load_penguins(dropna=True)[bp.PENGUIN_FEATURES].isna().any().any()
