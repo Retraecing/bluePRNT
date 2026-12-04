@@ -34,3 +34,9 @@ Thumbs.db
 # outputs saved by notebooks when run locally / in ci
 notebooks/*.png
 solutions/*.png
+
+# local ai-agent tooling (impeccable)
+.github/agents/
+.github/skills/
+.github/hooks/
+.impeccable/
