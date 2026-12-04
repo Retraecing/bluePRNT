@@ -1,0 +1,36 @@
+# spec + private working files
+BLUEPRNT_SPEC.md
+docs/decisions.md
+pilot/notes/
+impact/raw/
+
+# python / jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# build output
+book/_build/
+_output/
+dist/
+build/
+book/_contents/
+book/.jupyterlite.doit.db
+book/.cache/
+
+# rendered media (large)
+video/renders/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+
+# outputs saved by notebooks when run locally / in ci
+notebooks/*.png
+solutions/*.png

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blueprnt"
+version = "0.1.0"
+description = "Helper functions for the BluePRNT machine-learning course."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+# unpinned: resolved from pyodide's lock in jupyterlite, preinstalled in colab
+dependencies = ["numpy", "pandas", "matplotlib", "scikit-learn", "ipywidgets"]
+
+[project.optional-dependencies]
+# pins match pyodide 314.0.6 so ci results == browser results
+course = [
+  "numpy==2.4.6",
+  "pandas==3.0.2",
+  "matplotlib==3.10.8",
+  "scikit-learn==1.8.0",
+  "ipywidgets==8.1.9",
+]
+dev = [
+  "blueprnt[course]",
+  "pytest",
+  "nbmake",
+  "nbformat",
+  "ipykernel",
+  "sphinx==9.2.0",
+  "myst-nb==1.4.0",
+  "sphinx-book-theme==1.4.0",
+  "sphinx-reredirects==1.1.0",
+  "jupyterlite-sphinx==0.23.0",
+  "jupyterlite-core==0.8.8",
+  "jupyterlite-pyodide-kernel==0.8.7",
+]
+
+[tool.setuptools]
+packages = ["blueprnt"]
+
+[tool.setuptools.package-data]
+blueprnt = ["data/*"]
