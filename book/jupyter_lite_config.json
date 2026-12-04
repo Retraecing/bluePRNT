@@ -1,0 +1,4 @@
+{
+  "PyodideAddon": {"pyodide_url": "../_output/pyodide.tar.bz2"},
+  "PipliteAddon": {"piplite_urls": ["../_output/wheels"]}
+}

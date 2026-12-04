@@ -1,0 +1,69 @@
+# sphinx cfg for blueprnt.tech
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / "_ext"))
+
+project = "BluePRNT"
+author = "BluePRNT contributors"
+copyright = "BluePRNT contributors. Code MIT, content CC BY 4.0"
+html_baseurl = "https://blueprnt.tech/"
+html_title = "BluePRNT"
+
+REPO = "Retraecing/BluePRNT"
+
+extensions = [
+    "myst_nb",
+    "jupyterlite_sphinx",
+    "sphinx_reredirects",
+    "sphinx.ext.githubpages",  # writes .nojekyll + CNAME from html_baseurl
+    "quiz",
+]
+exclude_patterns = ["_build", "_ext", "jupyter_lite_config.json", "jupyter-lite.json", "**/.ipynb_checkpoints", "_contents"]
+nb_execution_mode = "off"  # notebooks run in ci via nbmake, not at build
+
+myst_enable_extensions = ["colon_fence", "deflist", "attrs_block", "attrs_inline", "substitution", "html_image"]
+myst_heading_anchors = 3
+
+# anon form links. replace with real urls once forms exist (see forms/README.md)
+FORMS = {
+    "finished": "https://tally.so/r/FORM_FINISHED",
+    "question": "https://tally.so/r/FORM_QUESTION",
+    "project": "https://tally.so/r/FORM_PROJECT",
+}
+
+# --- theme ---
+html_theme = "sphinx_book_theme"
+html_static_path = ["_static"]
+html_css_files = ["blueprnt.css"]
+html_js_files = ["quiz.js"]
+html_theme_options = {
+    "repository_url": f"https://github.com/{REPO}",
+    "use_repository_button": True,
+    "home_page_in_toc": True,
+    "show_navbar_depth": 1,
+}
+html_last_updated_fmt = None
+
+# --- jupyterlite: self-hosted pyodide + local wheels (scripts/build_lite_assets.py) ---
+jupyterlite_config = "jupyter_lite_config.json"
+jupyterlite_dir = str(Path(__file__).parent)
+jupyterlite_contents = ["../notebooks/*.ipynb"]  # lab urls: lite/lab/index.html?path=NN_lab.ipynb
+replite_show_banner = False
+
+# --- short links: blueprnt.tech/<key> ---
+redirects = {
+    "start/index": "../start-here.html",
+    "project/index": "../project/brief.html",
+    "teachers/index": "../teachers.html",
+    **{f"m{i:02d}/index": f"../modules/{i:02d}/index.html" for i in range(11)},
+    # form links go via these pages so the real urls live only in FORMS
+    **{f"forms/finished-m{i:02d}/index": f"{FORMS['finished']}?module={i:02d}" for i in range(11)},
+    "forms/question/index": FORMS["question"],
+    "forms/project/index": FORMS["project"],
+}
+
+
+def setup(app):
+    # jupyterlite-sphinx always adds a google fonts css; drop it (no 3rd-party reqs)
+    app.registry.css_files[:] = [c for c in app.registry.css_files if "googleapis" not in c[0]]

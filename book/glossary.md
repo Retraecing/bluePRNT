@@ -1,0 +1,116 @@
+# Glossary
+
+Every term used in a lesson is defined here, in plain words. Lessons link to these definitions.
+
+```{glossary}
+accuracy
+  The fraction of a model's guesses that are right. 0.9 means 9 out of 10 correct.
+
+array
+  A list of numbers stored by numpy so that maths on all of them at once is fast.
+
+average
+  The total of some numbers divided by how many numbers there are. Also called the **mean**.
+
+bar chart
+  A chart that compares counts or amounts using bars of different lengths.
+
+baseline
+  The score of a simple, lazy strategy, such as always guessing the most common answer. A useful model must beat it.
+
+cell
+  A box in a notebook that holds code or text. Run a code cell with Shift + Enter.
+
+column
+  One kind of measurement in a table, such as "bill length". Every row has a value for it (or a gap).
+
+data
+  Recorded facts, such as measurements of penguins. Machine learning learns patterns from data.
+
+DataFrame
+  A table of data in pandas, with named columns and one row per example.
+
+error
+  Python's message that something went wrong, with the kind of problem and the line where it happened. Also called an **exception**.
+
+feature
+  A measurement the model uses to make a guess, such as flipper length. Features are usually called `X`.
+
+fit
+  The learning step: the model looks at the training data and adjusts itself. In scikit-learn: `model.fit(X_train, y_train)`.
+
+function
+  A named, reusable recipe of code. You give it inputs, and it can `return` a result.
+
+histogram
+  A chart that shows how often values fall into each range, so you can see the shape of the data.
+
+index
+  An item's position in a list. Python counts from 0, so index 0 is the first item.
+
+k-nearest neighbours
+  A model that guesses by finding the *k* training examples most similar to the new one and taking the most common answer among them. Short form: kNN.
+
+kernel
+  The running Python behind a notebook. Restarting the kernel wipes all variables, so you run the cells again from the top.
+
+label
+  The answer the model learns to guess, such as a penguin's species. Labels are usually called `y`.
+
+list
+  Many values stored in order, inside square brackets: `[18, 21, 19]`.
+
+loop
+  Code that repeats, for example once for every item in a list (`for t in temps:`).
+
+machine learning
+  Getting a computer to learn a pattern from examples, instead of a person writing every rule by hand.
+
+median
+  The middle value when numbers are sorted. Less affected by a few extreme values than the average.
+
+missing value
+  An empty cell in a table, where nothing was recorded. Shown as `nan` ("not a number").
+
+model
+  A program that learns a pattern from examples and uses it to make guesses about new examples.
+
+notebook
+  A document that mixes text and code cells you can run. The labs in this course are notebooks.
+
+numpy
+  The Python library for fast maths on lots of numbers at once.
+
+pandas
+  The Python library for working with tables of data (DataFrames).
+
+predict
+  Ask a trained model for its guesses about examples. In scikit-learn: `model.predict(X_test)`.
+
+random seed
+  A number that fixes what "random" choices come out, so results are the same every run. In scikit-learn it is called `random_state`.
+
+return
+  The word that makes a function hand back a value to whoever called it.
+
+row
+  One example in a table, such as one penguin.
+
+scatter plot
+  A chart with one dot per example, placed by two measurements, so you can see how they relate.
+
+scikit-learn
+  A popular Python library of ready-made machine-learning models and tools.
+
+test set
+  Examples kept aside and never shown to the model while it learns. Used to check how well it does on new data.
+
+train/test split
+  Dividing the data into a training set and a test set, usually at random.
+
+training set
+  The examples a model learns from.
+
+variable
+  A name that stores a value, like a labelled box: `temperature = 21`.
+```

@@ -1,0 +1,113 @@
+# gen static figs for book/_static/fig (home strip + lesson diagrams). rerun after data/style changes
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import Circle, FancyBboxPatch
+
+import blueprnt as bp
+
+OUT = Path(__file__).resolve().parents[1] / "book" / "_static" / "fig"
+OUT.mkdir(parents=True, exist_ok=True)
+bp.style()
+rng = np.random.default_rng(0)
+
+
+def save(fig, name):
+    fig.savefig(OUT / name, dpi=120, bbox_inches="tight")
+    plt.close(fig)
+
+
+def tile(title):
+    fig, ax = plt.subplots(figsize=(3.2, 2.6))
+    ax.set_title(title, fontsize=11)
+    return fig, ax
+
+
+# --- home strip ---
+def line_fit():
+    x = rng.uniform(0, 10, 30); y = 2 * x + 1 + rng.normal(0, 2, 30)
+    fig, ax = tile("A line that fits itself")
+    ax.scatter(x, y, s=15)
+    for i, (m, ls) in enumerate([(0.3, ":"), (1.2, "--"), (2.0, "-")]):  # illustrative snapshots, not real steps
+        ax.plot([0, 10], [1, 1 + 10 * m], ls=ls, color=bp.PALETTE[1 + i], label=["start", "learning", "fitted"][i])
+    ax.set(xlabel="x", ylabel="y"); ax.legend(fontsize=8)
+    save(fig, "home_line.png")
+
+
+def boundary():
+    from sklearn.linear_model import LogisticRegression
+    a = rng.normal([2, 2], 1, (40, 2)); b = rng.normal([5, 5], 1, (40, 2))
+    X = np.vstack([a, b]); y = np.r_[np.zeros(40), np.ones(40)]
+    m = LogisticRegression().fit(X, y)
+    gx, gy = np.meshgrid(np.linspace(-1, 8, 200), np.linspace(-1, 8, 200))
+    z = m.predict(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape)
+    fig, ax = tile("A decision boundary")
+    ax.contourf(gx, gy, z, alpha=0.15, colors=[bp.PALETTE[0], bp.PALETTE[1]])
+    ax.contour(gx, gy, z, levels=[0.5], colors="black", linewidths=1)
+    ax.scatter(*a.T, marker="o", s=15, label="class A"); ax.scatter(*b.T, marker="^", s=15, label="class B")
+    ax.set(xlabel="feature 1", ylabel="feature 2"); ax.legend(fontsize=8)
+    save(fig, "home_boundary.png")
+
+
+def digit():
+    from sklearn.datasets import load_digits
+    d = load_digits()
+    fig, ax = tile("A digit recognizer")
+    ax.imshow(d.images[0], cmap="gray_r"); ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
+    ax.set_xlabel(f"8 x 8 pixels, label: {d.target[0]}")
+    save(fig, "home_digit.png")
+
+
+def text():
+    fig, ax = tile("A tiny text generator")
+    ax.axis("off")
+    ax.text(0.5, 0.5, "next letter: ?\n\nbuilt in Module 10", ha="center", va="center", fontsize=12, family="monospace")
+    save(fig, "home_text.png")
+
+
+# --- lesson diagrams ---
+def m00_cell():
+    fig, ax = plt.subplots(figsize=(7, 2)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(0, 2)
+    for x, label in [(0.2, 'code cell\nprint(2 + 3)'), (3.7, "Python\nruns it"), (7.2, "output\n5")]:
+        ax.add_patch(FancyBboxPatch((x, 0.4), 2.6, 1.2, boxstyle="round,pad=0.05", fc="#eef5fb", ec=bp.PALETTE[0]))
+        ax.text(x + 1.3, 1.0, label, ha="center", va="center", fontsize=11, family="monospace")
+    for x in (2.9, 6.4):
+        ax.annotate("", (x + 0.7, 1.0), (x, 1.0), arrowprops=dict(arrowstyle="->", lw=2))
+    ax.text(3.25, 1.75, "Shift + Enter", ha="center", fontsize=9)
+    save(fig, "m00_cell.png")
+
+
+def m01_table():
+    df = bp.load_penguins(dropna=True)
+    fig, ax = plt.subplots(figsize=(6, 4))
+    for s, c, mk in zip(sorted(df.species.unique()), bp.PALETTE, bp.MARKERS):
+        d = df[df.species == s]
+        ax.scatter(d.bill_length_mm, d.bill_depth_mm, c=c, marker=mk, label=s, alpha=0.8)
+    ax.set(title="Each dot is one penguin (one row of the table)", xlabel="bill length (mm)", ylabel="bill depth (mm)")
+    ax.legend(title="species")
+    save(fig, "m01_scatter.png")
+
+
+def m02_knn():
+    df = bp.load_penguins(dropna=True)
+    X = df[["bill_length_mm", "flipper_length_mm"]].to_numpy()
+    new = np.array([46.0, 205.0])
+    near = np.argsort(((X - new) ** 2 * [1, 0.05]).sum(1))[:5]  # scale so the circle reads ok
+    fig, ax = plt.subplots(figsize=(6, 4))
+    for s, c, mk in zip(sorted(df.species.unique()), bp.PALETTE, bp.MARKERS):
+        d = df[df.species == s]
+        ax.scatter(d.bill_length_mm, d.flipper_length_mm, c=c, marker=mk, label=s, alpha=0.4)
+    ax.scatter(*X[near].T, s=120, facecolors="none", edgecolors="black", label="5 nearest neighbours")
+    ax.scatter(*new, marker="*", s=300, c="black", label="new penguin")
+    ax.set(title="kNN: the new penguin gets the most common species\namong its 5 nearest neighbours",
+           xlabel="bill length (mm)", ylabel="flipper length (mm)")
+    ax.legend(fontsize=8)
+    save(fig, "m02_knn.png")
+
+
+if __name__ == "__main__":
+    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn):
+        f()

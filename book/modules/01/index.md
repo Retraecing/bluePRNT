@@ -1,0 +1,128 @@
+# 01 Data Is the Fuel
+
+```{admonition} At a glance
+:class: tip
+**Time:** about 2 hours · **Level:** beginner · **Prerequisites:** [Module 00](../00/index.md) (variables, lists, loops)
+
+**You'll build:** an exploration of 344 real penguins, with 3 charts.
+```
+
+## Why this matters
+
+A model can only be as good as the {term}`data` it learns from. A spam filter learns from emails people marked as spam; a weather model learns from years of measurements. Before building anything, people who work in {term}`machine learning` spend a lot of time just looking at their data.
+
+## Concept
+
+Data usually comes as a table. In Python, the {term}`pandas` library stores tables as a {term}`DataFrame`:
+
+- Each {term}`row` is one example: here, one penguin.
+- Each {term}`column` is one measurement, such as bill length in millimetres.
+- Some cells are empty. These are {term}`missing values <missing value>`, shown as `nan`.
+
+The {term}`numpy` library does fast maths on whole columns at once, as {term}`arrays <array>`.
+
+Charts help you see patterns that a table hides. Each chart answers a different question:
+
+- A {term}`histogram`: what values are common?
+- A {term}`scatter plot`: how do two measurements relate?
+- A {term}`bar chart`: how do counts compare?
+
+```{image} ../../_static/fig/m01_scatter.png
+:alt: Scatter plot of bill length against bill depth for 333 penguins. Adelie penguins (circles) have short, deep bills; Gentoo (triangles) have long, shallow bills; Chinstrap (squares) have long, deep bills. The three species form mostly separate clusters.
+```
+
+In this scatter plot each dot is one row of the table. The three species form clusters. That pattern is what a model will learn in Module 02.
+
+The data: the [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/) dataset, collected by Dr. Kristen Gorman at Palmer Station, Antarctica, and shared freely (CC0).
+
+## Try it
+
+```{replite}
+:kernel: python
+:height: 300px
+:prompt: Start the Python console
+
+%pip install -q blueprnt
+import blueprnt as bp
+df = bp.load_penguins()
+df.groupby("species")["flipper_length_mm"].mean()
+```
+
+Try changing `"flipper_length_mm"` to `"body_mass_g"`, or `.mean()` to `.max()`.
+
+## Lab (guided)
+
+Load the penguins, find and remove missing values, then make a histogram, a scatter plot and a bar chart.
+
+<p><a class="lab-button" href="../../lite/lab/index.html?path=01_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_lab.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
+
+## Experiment (open-ended)
+
+**Which single measurement best separates the species?** Predict first, then score each measurement with a simple "closest average" rule.
+
+<p><a class="lab-button" href="../../lite/lab/index.html?path=01_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_experiment.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
+
+## Check yourself
+
+```{quiz}
+:explain: Each row is one example; each column is one kind of measurement.
+In the penguin table, what is one row?
+- One measurement, such as bill length
+- One penguin *
+- One species
+- One island
+```
+
+```{quiz}
+:explain: dropna() gives back a new table; the original df is unchanged unless you store the result.
+You run `df.dropna()` but `len(df)` is still 344. Why?
+- dropna() is broken
+- There were no missing values
+- dropna() returns a new table, which you didn't store *
+- You need to restart the kernel
+```
+
+```{quiz}
+:explain: A scatter plot places one dot per example by two measurements.
+Which chart shows how two measurements relate to each other?
+- A histogram
+- A scatter plot *
+- A bar chart
+- A table
+```
+
+```{quiz}
+:explain: Colour plus marker shape means the chart still works for people who can't tell some colours apart, and in black-and-white print.
+Why do our charts use different marker shapes as well as colours?
+- It looks nicer
+- So the chart still makes sense without colour *
+- Matplotlib requires it
+- To make the file smaller
+```
+
+## Challenge (optional)
+
+Make a scatter plot of flipper length against body mass. Do the species overlap more or less than in the bill plot?
+
+## Go deeper (optional)
+
+Look at `df.describe()`. The **standard deviation** (`std`) measures how spread out a column is: roughly, the typical distance of a value from the average. Which measurement varies most? Why is it unfair to compare spreads of columns measured in different units (mm vs g)?
+
+## Recap
+
+- A **DataFrame** is a table: rows are examples, columns are measurements.
+- Real data has **missing values**; removing those rows is the simplest fix.
+- **Histograms**, **scatter plots** and **bar charts** answer different questions.
+- Good charts have a title, labelled axes with units, and don't rely on colour alone.
+
+## You built this
+
+The lab saves your scatter plot as `m01_penguins.png`. Right-click it in the JupyterLite file browser to download it.
+
+## Finished?
+
+Tell us how it went with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m01/). Then go on to [Module 02: What Is a Model?](../02/index.md)
+
+## Stuck?
+
+Try [Troubleshooting](../../troubleshooting.md), or ask with the [anonymous question form](https://blueprnt.tech/forms/question/).

@@ -1,0 +1,148 @@
+# 00 Start Here: Your First Code
+
+```{admonition} At a glance
+:class: tip
+**Time:** about 2 hours · **Level:** complete beginner · **Prerequisites:** none
+
+**You'll build:** a tiny program that works out an average, doubles numbers and counts vowels, plus your first chart.
+```
+
+## Why this matters
+
+Every machine-learning model is code. Before a computer can learn to recognise a digit or write text, someone types instructions for it. This module gives you the handful of building blocks used in every lab after this one.
+
+## Concept
+
+Code lives in a {term}`notebook`, split into boxes called {term}`cells <cell>`. When you run a cell, Python does what it says and shows the result underneath.
+
+```{image} ../../_static/fig/m00_cell.png
+:alt: Diagram with three boxes and arrows. A code cell containing print(2 + 3), an arrow labelled Shift + Enter to a box saying Python runs it, then an arrow to an output box showing 5.
+```
+
+You only need five ideas for now:
+
+- A {term}`variable` stores a value: `temperature = 21`.
+- A {term}`list` stores many values in order: `temps = [18, 21, 19]`. The first item is at {term}`index` 0.
+- A {term}`loop` repeats code for each item: `for t in temps:`.
+- A {term}`function` is a reusable recipe. It hands back a result with {term}`return`.
+- An {term}`error` is a clue about what went wrong, not a failure.
+
+### How to use notebooks
+
+The labs open in **JupyterLite**: Jupyter running inside your browser.
+
+```{image} ../../_static/fig/m00_jupyterlite.png
+:alt: Screenshot of a lab open in JupyterLite. Numbered labels mark 1 the file browser on the left, 2 the Run button in the toolbar, 3 a text cell, 4 a code cell, and 5 the output under it.
+```
+
+1. **File browser:** your notebooks and saved pictures. Right-click a file to download it.
+2. **Run button** (▶): runs the selected cell. The shortcut is **Shift + Enter**.
+3. **Text cells** explain what to do. Read them first.
+4. **Code cells** hold Python. Click inside to edit.
+5. **Output** appears under the cell after it runs.
+
+Useful shortcuts:
+
+| Keys | What it does |
+|---|---|
+| Shift + Enter | Run this cell and move to the next |
+| Ctrl + Enter (Cmd + Enter on Mac) | Run this cell and stay |
+| Esc then A / B | Add a cell above / below |
+| Ctrl + Z | Undo typing |
+
+**When it breaks:** choose **Kernel > Restart Kernel and Run All Cells**. The {term}`kernel` is the running Python; restarting it wipes everything, and running from the top rebuilds it. See [Troubleshooting](../../troubleshooting.md) for more.
+
+**Prefer Colab?** Every lab has an optional "Open in Colab" badge at the top. Colab works the same way (Shift + Enter runs a cell) but needs a Google account; its menu says **Runtime** where JupyterLite says **Kernel**.
+
+## Try it
+
+Run the code below, then change it. Try another list of numbers, or misspell `print` and see what happens.
+
+```{replite}
+:kernel: python
+:height: 280px
+:prompt: Start the Python console
+
+temps = [18, 21, 19, 24]
+for t in temps:
+    print(t, "degrees")
+print("days:", len(temps))
+```
+
+## Lab (guided)
+
+Write a tiny program, one small step at a time. Each "your turn" cell is followed by a check that gives you a hint if something's off.
+
+<p><a class="lab-button" href="../../lite/lab/index.html?path=00_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_lab.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
+
+## Experiment (open-ended)
+
+**Break code on purpose.** Run six broken pieces of code, read each error message, then fix them all.
+
+<p><a class="lab-button" href="../../lite/lab/index.html?path=00_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_experiment.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
+
+## Check yourself
+
+```{quiz}
+:explain: Python starts counting at 0, so index 1 is the second item.
+What is `[5, 10, 15][1]`?
+- 5
+- 10 *
+- 15
+- An error
+```
+
+```{quiz}
+:explain: The loop body runs once for every item in the list.
+How many times does the indented line run in `for t in [3, 6, 9, 12]:`?
+- 1
+- 3
+- 4 *
+- 12
+```
+
+```{quiz}
+:explain: Without return, a function gives back None.
+A function works out an answer but you get `None` back. What's the most likely cause?
+- The function has no return line *
+- The variable name is too long
+- You ran the cell twice
+- Lists can't be used in functions
+```
+
+```{quiz}
+:explain: A NameError means Python doesn't know that name: usually a typo or a cell that hasn't run yet.
+You see `NameError: name 'tmeps' is not defined`. What should you check first?
+- Your internet connection
+- The spelling of the name, and whether the cell that creates it has run *
+- Whether the numbers are too big
+- Nothing: errors mean the computer is broken
+```
+
+## Challenge (optional)
+
+Write a function `longest_word(words)` that takes a list of words and returns the longest one. Test it on `["cat", "giraffe", "dog"]`.
+
+## Go deeper (optional)
+
+Python has a shortcut for building lists, called a *list comprehension*: `[t * 2 for t in temps]` doubles every item in one line. Try rewriting your vowel counter as `sum(1 for letter in word.lower() if letter in "aeiou")`. Is it easier or harder to read?
+
+## Recap
+
+- Notebooks are made of **cells**; run one with Shift + Enter.
+- **Variables** store values and **lists** store many in order, counted from 0.
+- **Loops** repeat code; **functions** package code and `return` a result.
+- **Error messages** say what kind of problem happened and where.
+- If things get weird: restart the kernel and run all cells.
+
+## You built this
+
+The lab ends by saving your chart as `m00_my_first_chart.png`. Find it in the JupyterLite file browser, right-click it and choose **Download**.
+
+## Finished?
+
+Tell us how it went with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m00/) (no names, about 1 minute). Then go on to [Module 01: Data Is the Fuel](../01/index.md).
+
+## Stuck?
+
+Try [Troubleshooting](../../troubleshooting.md), or ask with the [anonymous question form](https://blueprnt.tech/forms/question/).

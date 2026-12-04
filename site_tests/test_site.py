@@ -1,0 +1,90 @@
+# chk built site: internal links, alt text, short links, no 3rd-party reqs
+# run after: sphinx-build -b html book book/_build/html
+import json, re
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+
+import pytest
+
+SITE = Path(__file__).resolve().parents[1] / "book" / "_build" / "html"
+HOST = "blueprnt.tech"
+SHORT = ["start", "project", "teachers"] + [f"m{i:02d}" for i in range(11)]
+SKIP = ("_static", "lite", "_sources", "_images", "genindex", "search")
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links, self.imgs, self.ext_assets, self.refresh = [], [], [], None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "a" and a.get("href"):
+            self.links.append(a["href"])
+        if tag == "img":
+            self.imgs.append(a)
+        if tag in ("script", "img", "iframe") and a.get("src", "").startswith(("http:", "https:", "//")):
+            self.ext_assets.append(a["src"])
+        if tag == "link" and a.get("rel") in ("stylesheet", "preload") and a.get("href", "").startswith(("http", "//")):
+            self.ext_assets.append(a["href"])
+        if tag == "meta" and a.get("http-equiv", "").lower() == "refresh":
+            self.refresh = a["content"].split("url=", 1)[-1]
+
+
+def parse(p):
+    pg = Page()
+    pg.feed(p.read_text(encoding="utf-8"))
+    return pg
+
+
+PAGES = [p for p in SITE.rglob("*.html") if not p.relative_to(SITE).parts[0].startswith(SKIP)] if SITE.exists() else []
+
+
+def resolve(page, href):
+    # ret local Path for an internal link, None if external
+    u = urlparse(href)
+    if u.scheme in ("mailto", "javascript"):
+        return None
+    if u.netloc:
+        if u.netloc != HOST:
+            return None
+        target = SITE / unquote(u.path).lstrip("/")
+    elif not u.path:
+        return page  # same-page anchor
+    else:
+        target = (page.parent / unquote(u.path)).resolve()
+    return target / "index.html" if target.is_dir() or u.path.endswith("/") else target
+
+
+def test_site_built():
+    assert (SITE / "index.html").exists(), "build the site first"
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda p: str(p.relative_to(SITE)))
+def test_page(page):
+    pg = parse(page)
+    if pg.refresh:  # redirect page: target is chkd by test_short_links / forms
+        return
+    for img in pg.imgs:
+        assert img.get("alt", "").strip(), f"img without alt: {img.get('src')}"
+    assert not pg.ext_assets, f"3rd-party assets: {pg.ext_assets}"
+    bad = [h for h in pg.links if (t := resolve(page, h)) is not None and not t.exists()]
+    assert not bad, f"broken links: {bad}"
+
+
+@pytest.mark.parametrize("key", SHORT)
+def test_short_links(key):
+    page = SITE / key / "index.html"
+    assert page.exists(), f"/{key} missing"
+    target = resolve(page, parse(page).refresh)
+    assert target and target.exists(), f"/{key} -> missing {target}"
+
+
+def test_lite_self_hosted():
+    cfg = json.loads((SITE / "lite" / "jupyter-lite.json").read_text())["jupyter-config-data"]
+    kernel = cfg["litePluginSettings"]["@jupyterlite/pyodide-kernel-extension:kernel"]
+    assert not re.match(r"https?:", kernel["pyodideUrl"]), kernel["pyodideUrl"]
+    assert kernel["disablePyPIFallback"] is True
+    assert (SITE / "lite" / kernel["pyodideUrl"]).exists()
+    assert list((SITE / "lite" / "pypi").glob("blueprnt-*.whl"))
