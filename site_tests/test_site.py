@@ -88,3 +88,11 @@ def test_lite_self_hosted():
     assert kernel["disablePyPIFallback"] is True
     assert (SITE / "lite" / kernel["pyodideUrl"]).exists()
     assert list((SITE / "lite" / "pypi").glob("blueprnt-*.whl"))
+
+
+def test_quiz_code_rendered():
+    # quiz text must not leak raw markdown backticks
+    for p in PAGES:
+        html = p.read_text(encoding="utf-8")
+        assert not re.search(r'<(p class="q"|button[^>]*data-choice)[^>]*>[^<]*`', html), p
+    assert '<pre class="q-code">' in (SITE / "start-here.html").read_text(encoding="utf-8")

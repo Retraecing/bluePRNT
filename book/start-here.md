@@ -22,7 +22,11 @@ Six quick questions. Click an answer to see if you're right. When you've answere
 
 ```{quiz}
 :explain: The loop runs 3 times and adds 1, 2 and 3: the total is 6.
-What does this print? `total = 0`, then `for n in [1, 2, 3]: total = total + n`, then `print(total)`
+What does this print?
+    total = 0
+    for n in [1, 2, 3]:
+        total = total + n
+    print(total)
 - 3
 - 6 *
 - 123

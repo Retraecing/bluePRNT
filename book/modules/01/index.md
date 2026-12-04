@@ -1,7 +1,7 @@
 # 01 Data Is the Fuel
 
 ```{admonition} At a glance
-:class: tip
+:class: at-a-glance
 **Time:** about 2 hours · **Level:** beginner · **Prerequisites:** [Module 00](../00/index.md) (variables, lists, loops)
 
 **You'll build:** an exploration of 344 real penguins, with 3 charts.
@@ -55,6 +55,7 @@ Try changing `"flipper_length_mm"` to `"body_mass_g"`, or `.mean()` to `.max()`.
 Load the penguins, find and remove missing values, then make a histogram, a scatter plot and a bar chart.
 
 <p><a class="lab-button" href="../../lite/lab/index.html?path=01_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_lab.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
+<p class="lab-note">First time? Your browser downloads Python once (about 50 MB), then it loads faster. Works best on a laptop or Chromebook. Stuck? See <a href="../../troubleshooting.html">troubleshooting</a>.</p>
 
 ## Experiment (open-ended)
 

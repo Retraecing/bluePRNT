@@ -1,7 +1,7 @@
 # 00 Start Here: Your First Code
 
 ```{admonition} At a glance
-:class: tip
+:class: at-a-glance
 **Time:** about 2 hours · **Level:** complete beginner · **Prerequisites:** none
 
 **You'll build:** a tiny program that works out an average, doubles numbers and counts vowels, plus your first chart.
@@ -74,6 +74,7 @@ print("days:", len(temps))
 Write a tiny program, one small step at a time. Each "your turn" cell is followed by a check that gives you a hint if something's off.
 
 <p><a class="lab-button" href="../../lite/lab/index.html?path=00_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_lab.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
+<p class="lab-note">First time? Your browser downloads Python once (about 50 MB), then it loads faster. Works best on a laptop or Chromebook. Stuck? See <a href="../../troubleshooting.html">troubleshooting</a>.</p>
 
 ## Experiment (open-ended)
 

@@ -1,18 +1,56 @@
-/* blueprnt site styles */
-.quiz { border: 1px solid var(--pst-color-border); border-radius: 8px; padding: 0.8rem 1rem; margin: 1rem 0; }
+/* blueprnt site styles: calm reading on the page, "doing" sections on a soft tint */
+
+/* one accent: okabe-ito blue (light), sky blue (dark). green stays the "open the lab" action colour */
+html[data-theme="light"] { --pst-color-primary: #0072B2; --pst-color-link: #0072B2; --pst-color-link-hover: #005a8c;
+  --bp-tint: #f2f7fb; --bp-tint-border: #d5e3ef; }
+html[data-theme="dark"] { --pst-color-primary: #56B4E9; --pst-color-link: #56B4E9; --pst-color-link-hover: #8ccbf0;
+  --bp-tint: #18212b; --bp-tint-border: #2a3a4a; }
+html { --pst-font-size-h1: 2.25rem; --pst-font-size-h2: 1.5rem; --pst-font-size-h3: 1.2rem; --pst-font-size-h4: 1.05rem; }
+::selection { background: color-mix(in srgb, var(--pst-color-primary) 28%, transparent); }
+
+/* hierarchy: bold, tighter headings; more space above a section than below its heading */
+.bd-article h1 { font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+.bd-article h2 { font-weight: 700; margin: 2.75rem 0 0.6rem; text-wrap: balance; }
+.bd-article h3 { font-weight: 650; margin: 1.75rem 0 0.4rem; }
+.bd-article p, .bd-article li { text-wrap: pretty; }
+
+/* depth: the 4 hands-on template sections (ids come from the lesson template headings) */
+.bd-article section:is(#try-it, #lab-guided, #experiment-open-ended, #check-yourself) {
+  background: var(--bp-tint); border: 1px solid var(--bp-tint-border); border-radius: 10px;
+  padding: 1.25rem 1.5rem 0.5rem; margin: 2rem 0; }
+.bd-article section:is(#try-it, #lab-guided, #experiment-open-ended, #check-yourself) > h2 { margin-top: 0; }
+
+/* module header card (replaces the theme's tip box and its side bar) */
+.bd-article .admonition.at-a-glance { border: 1px solid var(--bp-tint-border); border-radius: 10px;
+  background: var(--bp-tint); box-shadow: none; padding: 0.9rem 1.25rem; }
+.bd-article .admonition.at-a-glance > .admonition-title { background: none; color: var(--pst-color-text-base);
+  font-weight: 700; margin: 0 0 0.4rem; padding: 0; }
+.bd-article .admonition.at-a-glance > .admonition-title::after { display: none; }
+
+/* quiz */
+.quiz { border: 1px solid var(--pst-color-border); border-radius: 8px; padding: 0.8rem 1rem; margin: 1rem 0;
+  background: var(--pst-color-background); }
 .quiz .q { font-weight: 600; margin-bottom: 0.5rem; }
+.quiz .q-code { margin: 0 0 0.6rem; }
 .quiz button { display: block; width: 100%; text-align: left; margin: 0.3rem 0; padding: 0.5rem 0.7rem;
   border: 1px solid var(--pst-color-border); border-radius: 6px; background: var(--pst-color-surface); color: inherit; cursor: pointer; }
-.quiz button:hover, .quiz button:focus-visible { border-color: var(--pst-color-primary); }
+.quiz button:hover { border-color: var(--pst-color-primary); }
 .quiz button[aria-pressed="true"] { border-width: 2px; border-color: var(--pst-color-primary); }
 .quiz .feedback { margin: 0.5rem 0 0; min-height: 1.5em; }
 .placement-result { font-weight: 700; font-size: 1.1rem; }
+
+/* actions */
+.quiz button:focus-visible, .start-button:focus-visible, .lab-button:focus-visible {
+  outline: 3px solid var(--pst-color-primary); outline-offset: 2px; }
 .start-button { display: inline-block; padding: 0.8rem 1.8rem; font-size: 1.3rem; font-weight: 700; border-radius: 8px;
-  background: #0072B2; color: #fff !important; text-decoration: none; }
+  background: #0072B2; color: #fff !important; text-decoration: none; }  /* fixed, not the var: dark-mode accent is too light for white text */
 .start-button:hover, .start-button:focus-visible { background: #005a8c; }
-.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem; margin: 1.5rem 0; }
-.strip img { width: 100%; border: 1px solid var(--pst-color-border); border-radius: 6px; background: #fff; }
-.promise { font-size: 1.3rem; }
 .lab-button { display: inline-block; padding: 0.5rem 1.2rem; font-weight: 700; border-radius: 6px; background: #007a59;  /* 5.3:1 w/ white, wcag aa */
   color: #fff !important; text-decoration: none; margin-right: 0.5rem; }
 .lab-button:hover, .lab-button:focus-visible { background: #005f45; }
+.lab-note { font-size: 0.9rem; color: var(--pst-color-text-muted); margin-top: -0.4rem; }
+
+/* home */
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem; margin: 1.5rem 0; }
+.strip img { width: 100%; border: 1px solid var(--pst-color-border); border-radius: 6px; background: #fff; }
+.promise { font-size: 1.3rem; }

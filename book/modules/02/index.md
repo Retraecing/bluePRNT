@@ -1,7 +1,7 @@
 # 02 What Is a Model?
 
 ```{admonition} At a glance
-:class: tip
+:class: at-a-glance
 **Time:** about 2 hours · **Level:** beginner · **Prerequisites:** [Module 01](../01/index.md) (DataFrames, charts)
 
 **You'll build:** a penguin species guesser that is right about 99% of the time on penguins it has never seen.
@@ -55,6 +55,7 @@ Change the three numbers (bill length, bill depth, flipper length) and see how t
 Split the data, fit a kNN model, measure its accuracy and compare it with a baseline. The model gets about 0.99 accuracy on the test set; always guessing the most common species gets 0.50.
 
 <p><a class="lab-button" href="../../lite/lab/index.html?path=02_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/02_lab.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
+<p class="lab-note">First time? Your browser downloads Python once (about 50 MB), then it loads faster. Works best on a laptop or Chromebook. Stuck? See <a href="../../troubleshooting.html">troubleshooting</a>.</p>
 
 ## Experiment (open-ended)
 
