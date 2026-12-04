@@ -13,6 +13,6 @@
 .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem; margin: 1.5rem 0; }
 .strip img { width: 100%; border: 1px solid var(--pst-color-border); border-radius: 6px; background: #fff; }
 .promise { font-size: 1.3rem; }
-.lab-button { display: inline-block; padding: 0.5rem 1.2rem; font-weight: 700; border-radius: 6px; background: #009E73;
+.lab-button { display: inline-block; padding: 0.5rem 1.2rem; font-weight: 700; border-radius: 6px; background: #007a59;  /* 5.3:1 w/ white, wcag aa */
   color: #fff !important; text-decoration: none; margin-right: 0.5rem; }
-.lab-button:hover, .lab-button:focus-visible { background: #007a59; }
+.lab-button:hover, .lab-button:focus-visible { background: #005f45; }
