@@ -1,0 +1,108 @@
+=== md
+# Module 01 lab: exploring the Palmer Penguins
+Machine learning learns from **data**. Before building any model, you need to look at the data closely.
+Here you explore measurements of 344 real penguins from Antarctica and make 3 charts.
+=== md
+## 1. Load the data
+`pandas` stores data in a **DataFrame**: a table with named columns. Each row is one penguin.
+`df.head()` shows the first 5 rows.
+=== code
+df = bp.load_penguins()
+df.head()
+=== md
+## 2. How big is it?
+`df.shape` gives (rows, columns). The column names tell you what was measured. "mm" means millimetres and "g" means grams.
+=== code
+print(df.shape)
+print(list(df.columns))
+=== md
+## 3. A column as numbers
+`numpy` is the library Python uses for fast maths on lots of numbers. Here we take one column as a numpy **array** (a list of numbers) and summarise it.
+`np.nanmean` works out the average while skipping empty cells (`nan` means "not a number": a missing value).
+=== code
+import numpy as np
+
+flippers = df["flipper_length_mm"].to_numpy()
+print("average flipper length:", np.nanmean(flippers).round(1), "mm")
+print("shortest:", np.nanmin(flippers), "mm, longest:", np.nanmax(flippers), "mm")
+=== md
+## 4. Missing values
+Real data has gaps. This counts the empty cells in each column.
+=== code
+df.isna().sum()
+=== md
+## 5. Your turn: clean the data
+`df.dropna()` gives back a new table with every row that has a gap removed. Store it in `df_clean`.
+=== task
+# your code here
+df_clean = None
+=== solution
+df_clean = df.dropna()
+=== code
+bp.check_clean(df_clean, df)
+=== md
+So that everyone continues from the same table, the next cell loads a cleaned copy. (It matches the right answer above.)
+=== code
+df_clean = bp.load_penguins(dropna=True)
+len(df_clean)
+=== md
+## 6. Chart 1: flipper lengths for each species
+A **histogram** shows how often each value appears. One small chart per species makes them easy to compare.
+=== code
+import matplotlib.pyplot as plt
+
+species = sorted(df_clean["species"].unique())
+fig, axes = plt.subplots(3, 1, sharex=True, figsize=(6, 6))
+for ax, s in zip(axes, species):
+    ax.hist(df_clean.loc[df_clean["species"] == s, "flipper_length_mm"], bins=20)
+    ax.set_title(s)
+    ax.set_ylabel("penguins")
+axes[-1].set_xlabel("flipper length (mm)")
+fig.suptitle("Flipper length by species")
+fig.tight_layout()
+plt.show()
+=== md
+## 7. Chart 2: bill length against bill depth
+A **scatter plot** puts one dot per penguin. Each species gets its own colour **and** its own marker shape, so you can tell them apart without colour.
+=== code
+fig2, ax = plt.subplots()
+for s, colour, marker in zip(species, bp.PALETTE, bp.MARKERS):
+    d = df_clean[df_clean["species"] == s]
+    ax.scatter(d["bill_length_mm"], d["bill_depth_mm"], c=colour, marker=marker, label=s, alpha=0.8)
+ax.set_title("Bill length vs bill depth")
+ax.set_xlabel("bill length (mm)")
+ax.set_ylabel("bill depth (mm)")
+ax.legend(title="species")
+plt.show()
+=== md
+## 8. Chart 3: penguins per island
+A **bar chart** compares counts. `value_counts()` counts how many rows have each value.
+=== code
+counts = df_clean["island"].value_counts()
+fig3, ax = plt.subplots()
+ax.bar(counts.index, counts.values)
+ax.set_title("Penguins measured on each island")
+ax.set_xlabel("island")
+ax.set_ylabel("number of penguins")
+plt.show()
+=== md
+## 9. Your turn: average body mass per species
+`groupby("species")` splits the table into one group per species. Then pick the `"body_mass_g"` column and take the `.mean()`.
+=== task
+# your code here
+means = None
+=== solution
+means = df_clean.groupby("species")["body_mass_g"].mean()
+=== code
+bp.check_mean_mass(means, df_clean)
+=== md
+## You built this
+Save your scatter plot. It appears in the file browser on the left; right-click it to download.
+=== code
+bp.save_figure(fig2, "m01_penguins.png")
+=== md
+## Recap
+- A **DataFrame** is a table; each row is one example and each column is one measurement.
+- Real data has **missing values**; you have to decide what to do with them.
+- Histograms, scatter plots and bar charts each answer a different question.
+- In the scatter plot, the species already form separate clusters. Module 02 uses that to build a model.

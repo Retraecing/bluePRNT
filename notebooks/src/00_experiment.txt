@@ -1,0 +1,72 @@
+=== md
+# Module 00 experiment: break code on purpose
+Programmers read error messages every day. In this experiment you break code on purpose, so the messages stop being scary.
+=== md
+## 1. Question
+**Which kinds of mistakes does Python catch, and what does each error message tell you?**
+=== md
+## 2. Prediction
+Before you run anything, double-click this cell and write your guess. For example: "I think a typo in `print` will give an error that mentions the word print."
+
+*My prediction:* ...
+=== md
+## 3. Run
+Here are six small pieces of broken code, stored as text so they can't stop the notebook.
+=== code
+broken = {
+    "missing quote": 'print("hello)',
+    "misspelled name": 'pritn("hello")',
+    "text plus number": '"age: " + 15',
+    "list too short": "[1, 2, 3][5]",
+    "divide by zero": "10 / 0",
+    "missing indent": 'if True:\nprint("hi")',
+}
+=== md
+This loop runs each piece. `try` and `except` catch the error, so we can print its name and message instead of crashing.
+=== code
+errors = {}
+for mistake, code in broken.items():
+    try:
+        exec(code)
+    except Exception as e:
+        errors[mistake] = type(e).__name__
+        print(f"{mistake:18} -> {type(e).__name__}: {e}")
+=== md
+Now count how many times each type of error appeared, and draw it.
+=== code
+import matplotlib.pyplot as plt
+from collections import Counter
+
+counts = Counter(errors.values())
+fig, ax = plt.subplots()
+ax.barh(list(counts.keys()), list(counts.values()))
+ax.set_title("Which errors did our 6 mistakes cause?")
+ax.set_xlabel("number of mistakes (count)")
+ax.set_ylabel("error type")
+plt.show()
+=== md
+## Your turn: fix them
+Write a fixed version of each piece of code. The cell after it runs them all and reports any that still break.
+=== task
+# your code here
+fixed = {
+    "missing quote": 'print("hello)',
+    "misspelled name": 'pritn("hello")',
+    "text plus number": '"age: " + 15',
+    "list too short": "[1, 2, 3][5]",
+    "divide by zero": "10 / 0",
+    "missing indent": 'if True:\nprint("hi")',
+}
+=== code
+still_broken = []
+for mistake, code in fixed.items():
+    try:
+        exec(code)
+    except Exception as e:
+        still_broken.append(mistake)
+print("still broken:", still_broken or "none, well done!")
+=== md
+## 4. Explain
+Double-click and write 2 or 3 sentences. Which error surprised you? Was your prediction right? Which part of an error message is most useful?
+
+*What happened:* ...

@@ -1,0 +1,112 @@
+=== md
+# Module 00 lab: your first code
+In this lab you write a tiny program, one small step at a time.
+Run each grey code cell with **Shift + Enter**. Read the text above it first.
+=== md
+## 1. Run a cell
+A **cell** is a box that holds code. When you run it, Python does what it says and shows the result underneath.
+Run the cell below.
+=== code
+print("Hello from BluePRNT!")
+=== md
+## 2. Variables
+A **variable** is a name that stores a value, like a labelled box.
+Here `temperature` stores the number 21. Change 21 to another number and run the cell again.
+=== code
+temperature = 21
+print(temperature + 5)
+=== md
+## 3. Lists
+A **list** holds many values in order, inside square brackets.
+`len()` tells you how many items there are. `temps[0]` gives the first item: Python starts counting at 0.
+=== code
+temps = [18, 21, 19, 24, 22, 20, 23]
+print(len(temps))
+print(temps[0])
+=== md
+## 4. Loops
+A **loop** repeats code once for each item in a list.
+The indented line runs 7 times, once per temperature.
+=== code
+for t in temps:
+    print(t, "degrees")
+=== md
+## 5. Your turn: the average temperature
+The **average** is the total of all the numbers divided by how many there are.
+Replace `None` with code that works out the average of `temps`. You can use a loop, or `sum(temps)`.
+=== task
+# your code here
+average = None
+=== solution
+total = 0
+for t in temps:
+    total = total + t
+average = total / len(temps)
+=== md
+Run the check below. It tells you if your answer is right, or gives you a hint.
+=== code
+bp.check_average(average, temps)
+=== md
+## 6. Functions
+A **function** is a reusable recipe. You give it an input, and `return` hands back the result.
+=== code
+def add_exclamation(word):
+    return word + "!"
+
+print(add_exclamation("wow"))
+=== md
+## 7. Your turn: write a function
+Write a function called `double` that takes a number `x` and returns twice that number.
+=== task
+# your code here
+def double(x):
+    pass
+=== solution
+def double(x):
+    return 2 * x
+=== md
+Check your function:
+=== code
+bp.check_double(double)
+=== md
+## 8. Your turn: a tiny program
+Write a function `count_vowels(word)` that returns how many vowels (a, e, i, o, u) are in a word.
+Hint: loop over the letters, and use `letter in "aeiou"` to test each one. Watch out for capital letters!
+=== task
+# your code here
+def count_vowels(word):
+    pass
+=== solution
+def count_vowels(word):
+    count = 0
+    for letter in word.lower():
+        if letter in "aeiou":
+            count = count + 1
+    return count
+=== md
+Check your program:
+=== code
+bp.check_count_vowels(count_vowels)
+=== md
+## 9. Draw your data
+A chart turns a list of numbers into a picture. This one shows the 7 temperatures, one dot per day.
+=== code
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.plot(range(1, 8), temps, marker="o")
+ax.set_title("A week of temperatures")
+ax.set_xlabel("day of the week (1 to 7)")
+ax.set_ylabel("temperature (°C)")
+plt.show()
+=== md
+## You built this
+Save your chart as a picture. It appears in the file browser on the left; right-click it to download.
+=== code
+bp.save_figure(fig, "m00_my_first_chart.png")
+=== md
+## Recap
+- A **cell** holds code; run it with Shift + Enter.
+- **Variables** store values; **lists** store many values in order.
+- **Loops** repeat code; **functions** are reusable recipes that `return` a result.
+- Error messages are clues, not failures. The experiment notebook is all about them.

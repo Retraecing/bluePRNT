@@ -1,0 +1,52 @@
+=== md
+# Module 02 experiment: how does k change accuracy?
+=== md
+## 1. Question
+**How does the number of neighbours, k, change the model's accuracy on training data and on test data?**
+=== md
+## 2. Prediction
+Think about k = 1 (copy the single closest penguin) and k = 100 (a vote among 100 penguins). Double-click and write what you expect for training accuracy and for test accuracy.
+
+*My prediction:* ...
+=== md
+## 3. Run
+Same data and split as the lab.
+=== code
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+
+df = bp.load_penguins(dropna=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    df[bp.PENGUIN_FEATURES], df["species"], test_size=0.25, random_state=0)
+=== md
+Now try every k from 1 to 60 and record both accuracies.
+=== code
+ks = range(1, 61)
+train_acc, test_acc = [], []
+for k in ks:
+    model = KNeighborsClassifier(n_neighbors=k).fit(X_train, y_train)
+    train_acc.append(model.score(X_train, y_train))
+    test_acc.append(model.score(X_test, y_test))
+=== md
+Plot both lines. They use different colours **and** different line styles.
+=== code
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.plot(ks, train_acc, label="training data", linestyle="-")
+ax.plot(ks, test_acc, label="test data", linestyle="--")
+ax.set_title("Accuracy as k changes")
+ax.set_xlabel("k (number of neighbours)")
+ax.set_ylabel("accuracy (fraction correct)")
+ax.legend()
+plt.show()
+best_k = ks[test_acc.index(max(test_acc))]
+print("best k on the test data:", best_k)
+=== md
+## Careful!
+Picking k by looking at test accuracy uses the test set to make a choice, so it is no longer a fair final exam. Module 05 shows the honest way: a separate **validation set**.
+=== md
+## 4. Explain
+Double-click and write 2 or 3 sentences. Why is training accuracy perfect at k = 1? What happens when k gets very large? Was your prediction right?
+
+*What happened:* ...

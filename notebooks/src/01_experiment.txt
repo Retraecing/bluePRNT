@@ -1,0 +1,45 @@
+=== md
+# Module 01 experiment: which measurement best separates the species?
+=== md
+## 1. Question
+**If you could measure only one thing about a penguin, which measurement would best tell you its species?**
+=== md
+## 2. Prediction
+Look back at your charts from the lab. Double-click and write your guess: bill length, bill depth, flipper length, or body mass? Why?
+
+*My prediction:* ...
+=== md
+## 3. Run
+We test each measurement with a simple rule: work out each species' average, then guess that every penguin belongs to the species whose average is **closest** to its own value.
+The **score** is the fraction of penguins this rule gets right (1.0 means all of them).
+=== code
+df = bp.load_penguins(dropna=True)
+measurements = ["bill_length_mm", "bill_depth_mm", "flipper_length_mm", "body_mass_g"]
+
+def closest_average_score(column):
+    averages = df.groupby("species")[column].mean()
+    distance = (df[column].to_numpy()[:, None] - averages.to_numpy()) ** 2
+    guesses = averages.index[distance.argmin(axis=1)]
+    return (guesses == df["species"]).mean()
+=== md
+Now score every measurement and draw the results.
+=== code
+import matplotlib.pyplot as plt
+
+scores = {m: closest_average_score(m) for m in measurements}
+fig, ax = plt.subplots()
+ax.barh(list(scores.keys()), list(scores.values()))
+ax.set_xlim(0, 1)
+ax.set_title("How well does one measurement tell species apart?")
+ax.set_xlabel("fraction of penguins guessed correctly (0 to 1)")
+ax.set_ylabel("measurement used")
+plt.show()
+scores
+=== md
+## Try changing it
+What if you used the **median** (middle value) instead of the average? Change `.mean()` to `.median()` above and run both cells again.
+=== md
+## 4. Explain
+Double-click and write 2 or 3 sentences. Which measurement won? Was your prediction right? Why do you think no single measurement gets everything right? (Hint: look at the scatter plot from the lab. Some species overlap on one measurement but not on another.)
+
+*What happened:* ...
