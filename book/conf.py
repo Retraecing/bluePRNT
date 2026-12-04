@@ -1,5 +1,5 @@
 # sphinx cfg for blueprnt.tech
-import sys
+import re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "_ext"))
@@ -67,3 +67,10 @@ redirects = {
 def setup(app):
     # jupyterlite-sphinx always adds a google fonts css; drop it (no 3rd-party reqs)
     app.registry.css_files[:] = [c for c in app.registry.css_files if "googleapis" not in c[0]]
+    app.connect("html-page-context", fix_lite_paths)
+
+
+def fix_lite_paths(app, pagename, templatename, ctx, doctree):
+    # jupyterlite-sphinx builds iframe urls w/ os.path.relpath -> "..\..\lite" on windows (js eats the "\")
+    if "body" in ctx:
+        ctx["body"] = re.sub(r"(?:\.\.\\)+lite", lambda m: m.group().replace("\\", "/"), ctx["body"])

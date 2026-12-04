@@ -96,3 +96,9 @@ def test_quiz_code_rendered():
         html = p.read_text(encoding="utf-8")
         assert not re.search(r'<(p class="q"|button[^>]*data-choice)[^>]*>[^<]*`', html), p
     assert '<pre class="q-code">' in (SITE / "start-here.html").read_text(encoding="utf-8")
+
+
+def test_lite_urls_use_slashes():
+    # windows builds once emitted "..\..\lite", which breaks the try-it console
+    for p in PAGES:
+        assert "..\\" not in p.read_text(encoding="utf-8"), p
