@@ -9,13 +9,14 @@ BluePRNT is a free, self-paced machine-learning course for high-school students 
 | [00 Start Here: Your First Code](modules/00/index.md) | about 2 hours | A tiny program and a first chart, from zero coding experience |
 | [01 Data Is the Fuel](modules/01/index.md) | about 2 hours | An exploration of 344 real penguins with 3 charts |
 | [02 What Is a Model?](modules/02/index.md) | about 2 hours | A species guesser, checked against a simple baseline |
+| [03 Learning by Walking Downhill](modules/03/index.md) | about 2 hours | A line that learns its own slope by gradient descent, with no calculus |
 
-Modules 03 to 10 and the final project are being written. The [syllabus](syllabus.md) shows the full plan and what is ready.
+Modules 04 to 10 and the final project are being written. The [syllabus](syllabus.md) shows the full plan and what is ready.
 
 ## Three ways to assign it
 
-- **One lesson (about 1 to 2 class periods): Module 02.** Students train their first model and learn why you test on data the model has never seen. If your class has never coded, do Module 00 first.
-- **A 4-week unit: Modules 01 to 05.** Data, models, learning, boundaries and honest testing. Modules 01 and 02 are ready now; 03 to 05 are coming.
+- **One lesson (about 1 to 2 class periods): Module 02 or 03.** In 02, students train their first model and learn why you test on data the model has never seen. In 03, they watch a model learn by gradient descent. If your class has never coded, do Module 00 first.
+- **A 4-week unit: Modules 01 to 05.** Data, models, learning, boundaries and honest testing. Modules 01 to 03 are ready now; 04 and 05 are coming.
 - **Independent study or club track: the whole course.** About 2 hours a week. Students go at their own pace and pick a track with the [placement check](start-here.md).
 
 Every module has the same parts: a short lesson, an in-page Python console, a guided lab, an open-ended experiment, and self-check questions with instant feedback. Labs check each step and give hints, so students can work without waiting for help.

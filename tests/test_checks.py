@@ -91,3 +91,24 @@ def test_accuracy(capsys, split):
 def test_load_penguins():
     assert len(bp.load_penguins()) == 344
     assert not bp.load_penguins(dropna=True)[bp.PENGUIN_FEATURES].isna().any().any()
+
+
+def test_mse(capsys):
+    assert ok(capsys, bp.check_mse, lambda t, p: ((t - p) ** 2).mean())
+    assert "None" in hint(capsys, bp.check_mse, lambda t, p: None)
+    assert "total" in hint(capsys, bp.check_mse, lambda t, p: ((t - p) ** 2).sum())
+    assert "square root" in hint(capsys, bp.check_mse, lambda t, p: ((t - p) ** 2).mean() ** 0.5)
+    assert "cancel" in hint(capsys, bp.check_mse, lambda t, p: (t - p).mean())
+    assert "crashed" in hint(capsys, bp.check_mse, lambda t, p: 1 / 0)
+
+
+def test_trained(capsys):
+    import numpy as np
+
+    x, y = bp.make_line_data()
+    w, b = np.polyfit(x, y, 1)
+    assert ok(capsys, bp.check_trained, w, b, x, y)
+    assert "still 0" in hint(capsys, bp.check_trained, 0.0, 0.0, x, y)
+    assert "blew up" in hint(capsys, bp.check_trained, 1e30, -1e29, x, y)
+    assert "not at the bottom" in hint(capsys, bp.check_trained, 3.5, 0.7, x, y)
+    assert "went up" in hint(capsys, bp.check_trained, -5.0, -5.0, x, y)

@@ -10,7 +10,7 @@ Three ways to take the course. Every page shows its estimated time, so you can a
 | 1 (1) | [00 Start Here: Your First Code](modules/00/index.md) | A tiny program in the in-page console | Ready <span class="done-mark" data-module="00"></span> |
 | 2 (1) | [01 Data Is the Fuel](modules/01/index.md) | An exploration of Palmer Penguins with 3 charts | Ready <span class="done-mark" data-module="01"></span> |
 | 3 (2) | [02 What Is a Model?](modules/02/index.md) | A penguin species guesser | Ready <span class="done-mark" data-module="02"></span> |
-| 4 (2) | [03 Learning by Walking Downhill](modules/03/index.md) | An animated line that fits itself to data | Coming soon |
+| 4 (2) | [03 Learning by Walking Downhill](modules/03/index.md) | An animated line that fits itself to data | Ready <span class="done-mark" data-module="03"></span> |
 | 5 (3) | [04 Drawing Boundaries](modules/04/index.md) | A decision-boundary explorer with sliders | Coming soon |
 | 6 (3) | [05 Don't Fool Yourself](modules/05/index.md) | An overfitting demo where a model memorises | Coming soon |
 | 7 (4) | [06 Trees and Forests](modules/06/index.md) | A readable tree, then a forest that beats it | Coming soon |
@@ -20,6 +20,6 @@ Three ways to take the course. Every page shows its estimated time, so you can a
 | 11 (6) | [10 How AI Writes](modules/10/index.md) | A character-level text generator | Coming soon |
 | 12 (6) | [Final project](project/brief.md) | Your own model, honestly evaluated | Coming soon |
 
-Modules 00 to 02 are ready. Modules 03 to 10 and the final project are being written now.
+Modules 00 to 03 are ready. Modules 04 to 10 and the final project are being written now.
 
 <p class="progress-count"></p>

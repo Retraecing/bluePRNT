@@ -18,8 +18,9 @@ Each module takes about 2 hours and ends with something you made.
 | [00 Start Here: Your First Code](modules/00/index.md) <span class="done-mark" data-module="00"></span> | A tiny program and your first chart. No coding experience needed. |
 | [01 Data Is the Fuel](modules/01/index.md) <span class="done-mark" data-module="01"></span> | An exploration of 344 real penguins, with 3 charts. |
 | [02 What Is a Model?](modules/02/index.md) <span class="done-mark" data-module="02"></span> | A penguin species guesser, right about 99% of the time on penguins it has never seen. |
+| [03 Learning by Walking Downhill](modules/03/index.md) <span class="done-mark" data-module="03"></span> | A line that fits itself to data, and a slider to replay every step of its learning. |
 
-Modules 03 to 10 and the final project are being written. See the full plan in the [syllabus](syllabus.md).
+Modules 04 to 10 and the final project are being written. See the full plan in the [syllabus](syllabus.md).
 
 ## Where the course goes
 
@@ -30,7 +31,7 @@ Modules 03 to 10 and the final project are being written. See the full plan in t
 <img src="_static/fig/home_text.png" alt="Tile reading: next letter, question mark. Built in Module 10.">
 </div>
 
-Coming in Modules 03 to 10: a line that fits itself to data, a decision boundary, a digit recognizer, and a tiny text generator.
+Where the course goes: a line that fits itself to data (Module 03, ready now), a decision boundary, a digit recognizer, and a tiny text generator.
 
 ## How it works
 
@@ -66,13 +67,13 @@ syllabus
 modules/00/index
 modules/01/index
 modules/02/index
+modules/03/index
 ```
 
 ```{toctree}
 :hidden:
 :caption: Coming soon
 
-03 Learning by Walking Downhill <modules/03/index>
 04 Drawing Boundaries <modules/04/index>
 05 Don't Fool Yourself <modules/05/index>
 06 Trees and Forests <modules/06/index>

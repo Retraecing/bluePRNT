@@ -42,11 +42,20 @@ fit
 function
   A named, reusable recipe of code. You give it inputs, and it can `return` a result.
 
+gradient
+  How steeply the loss changes when you nudge a number in the model, and in which direction. Stepping against the gradient lowers the loss.
+
+gradient descent
+  Training by repeated small steps downhill: work out the gradient, step the other way, repeat.
+
 histogram
   A chart that shows how often values fall into each range, so you can see the shape of the data.
 
 index
   An item's position in a list. Python counts from 0, so index 0 is the first item.
+
+intercept
+  Where a line crosses x = 0; the `b` in y = w × x + b.
 
 k-nearest neighbours
   A model that guesses by finding the *k* training examples most similar to the new one and taking the most common answer among them. Short form: kNN.
@@ -57,14 +66,23 @@ kernel
 label
   The answer the model learns to guess, such as a penguin's species. Labels are usually called `y`.
 
+learning rate
+  How big each gradient-descent step is. Too small learns slowly; too big overshoots and can blow up.
+
 list
   Many values stored in order, inside square brackets: `[18, 21, 19]`.
 
 loop
   Code that repeats, for example once for every item in a list (`for t in temps:`).
 
+loss
+  One number for how wrong a model is on some data. Training tries to make it as small as possible.
+
 machine learning
   Getting a computer to learn a pattern from examples, instead of a person writing every rule by hand.
+
+mean squared error
+  A loss: square each difference between the true value and the guess, then take the mean.
 
 median
   The middle value when numbers are sorted. Less affected by a few extreme values than the average.
@@ -74,6 +92,9 @@ missing value
 
 model
   A program that learns a pattern from examples and uses it to make guesses about new examples.
+
+noise
+  Random wobble in data that no rule can predict.
 
 notebook
   A document that mixes text and code cells you can run. The labs in this course are notebooks.
@@ -101,6 +122,9 @@ scatter plot
 
 scikit-learn
   A popular Python library of ready-made machine-learning models and tools.
+
+slope
+  How steep a line is: how much y goes up when x goes up by 1. The `w` in y = w × x + b.
 
 test set
   Examples kept aside and never shown to the model while it learns. Used to check how well it does on new data.

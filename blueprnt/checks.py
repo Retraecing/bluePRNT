@@ -3,6 +3,7 @@ __all__ = [
     "check_average", "check_double", "check_count_vowels",
     "check_clean", "check_mean_mass",
     "check_split", "check_accuracy",
+    "check_mse", "check_trained",
 ]
 
 
@@ -143,3 +144,45 @@ def check_accuracy(acc, model, X_test, y_test):
             return _hint(f"{acc:.2f} is random guessing for 3 classes. did you fit before predicting?")
         return _hint("your number doesn't match the test accuracy. compare model.predict(X_test) with y_test.")
     return _ok(f"test accuracy is {acc:.2f}.")
+
+
+# --- module 03 ---
+
+def check_mse(fn):
+    import numpy as np
+
+    t, p = np.array([1.0, 2.0, 3.0]), np.array([1.0, 2.0, 5.0])  # right answer: 4/3
+    got, err = _call(fn, t, p)
+    if err:
+        return _hint(f"your function crashed: {err}")
+    if got is None:
+        return _hint("mse gave back None. end it with return and your calculation.")
+    if _close(got, 4):
+        return _hint("that's the total of the squared differences. take the mean instead (.mean()).")
+    if _close(got, (4 / 3) ** 0.5):
+        return _hint("that's the square root. mean squared error stops before the square root.")
+    if _close(got, 2 / 3) or _close(got, -2 / 3):
+        return _hint("square each difference before averaging, so misses above and below don't cancel out.")
+    if not _close(got, 4 / 3):
+        return _hint("for true [1, 2, 3] and guesses [1, 2, 5] the answer should be 1.33. subtract, square, then mean.")
+    return _ok("mse([1, 2, 3], [1, 2, 5]) = 1.33: only the last guess is off, by 2, and 2 squared is 4, over 3 points.")
+
+
+def check_trained(w, b, x, y):
+    import numpy as np
+
+    best_w, best_b = np.polyfit(x, y, 1)
+    loss = lambda w_, b_: float(((y - (w_ * x + b_)) ** 2).mean())
+    try:
+        w, b = float(w), float(b)
+    except (TypeError, ValueError):
+        return _hint("w and b should be single numbers.")
+    if w == 0 and b == 0:
+        return _hint("w and b are still 0. inside the loop, update them: w = w - lr * dw (and the same for b).")
+    if not (np.isfinite(w) and np.isfinite(b)) or abs(w) > 1e6 or abs(b) > 1e6:
+        return _hint("w and b blew up to huge numbers. subtract the step (w = w - lr * dw) and keep lr at 0.02.")
+    if loss(w, b) > loss(best_w, best_b) * 1.05:
+        if loss(w, b) > loss(0, 0):
+            return _hint("the loss went up, not down. you need w = w - lr * dw: the minus sign walks downhill.")
+        return _hint("going the right way, but not at the bottom yet. run all 1000 steps with lr = 0.02.")
+    return _ok(f"w = {w:.2f}, b = {b:.2f}. the data was made with 3 and 4; the noise moves the best line a little.")

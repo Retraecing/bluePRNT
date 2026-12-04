@@ -1,0 +1,159 @@
+=== md
+# Module 03 lab: a line that fits itself
+In Module 02 the model just stored examples. Most models instead **learn numbers**: they start with a bad guess and improve it, step by step.
+Here you watch that happen with the simplest model there is: a straight line.
+=== md
+## 1. The data
+These points are made up on purpose. They were created from the rule *y = 3 × x + 4*, plus some random wobble (**noise**). Because we know the rule, we can check whether learning finds it.
+=== code
+import matplotlib.pyplot as plt
+
+x, y = bp.make_line_data()
+fig, ax = plt.subplots()
+ax.scatter(x, y)
+ax.set_title("40 made-up points")
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+plt.show()
+=== md
+## 2. A line is two numbers
+A line is *y = w × x + b*. The **slope** `w` says how steep it is; the **intercept** `b` says where it crosses x = 0. The model's whole job is to find good values for `w` and `b`.
+Here is a first guess. Change the two numbers and rerun the cell to see the line move.
+=== code
+w, b = 1.0, 2.0
+fig, ax = plt.subplots()
+ax.scatter(x, y, label="data")
+ax.plot(x, w * x + b, color=bp.PALETTE[1], label=f"guess: w = {w}, b = {b}")
+ax.set_title("A guessed line")
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+ax.legend()
+plt.show()
+=== md
+## 3. Your turn: measure how wrong a line is
+We need one number that says how bad a line is. This number is called the **loss**. A common loss is the **mean squared error**: for every point, take the difference between the true `y` and the line's guess, square it, then take the mean.
+Squaring makes every miss positive, so misses above and below the line can't cancel out. It also punishes big misses much more than small ones.
+Write `mse(y_true, y_pred)`. Both inputs are numpy arrays, so `(y_true - y_pred) ** 2` squares every difference at once, and `.mean()` averages them.
+=== task
+# your code here
+def mse(y_true, y_pred):
+    return None
+=== solution
+def mse(y_true, y_pred):
+    return ((y_true - y_pred) ** 2).mean()
+=== code
+bp.check_mse(mse)
+=== md
+So everyone continues with a working `mse`, the next cell defines the standard version. (It matches the right answer above.) Then it measures the guessed line from step 2. Lower is better; 0 would mean every point sits exactly on the line.
+=== code
+def mse(y_true, y_pred):
+    return ((y_true - y_pred) ** 2).mean()
+
+print("loss of your guess:", round(mse(y, w * x + b), 2))
+=== md
+## 4. The loss is a hill
+Keep `b` at 5 and try 100 different slopes. For each one, work out the loss. The plot is a valley: the lowest point is the best slope.
+=== code
+import numpy as np
+
+slopes = np.linspace(0, 6, 100)
+losses = [mse(y, s * x + 5) for s in slopes]
+fig, ax = plt.subplots()
+ax.plot(slopes, losses)
+ax.set_title("Loss for different slopes (b = 5)")
+ax.set_xlabel("slope w")
+ax.set_ylabel("loss (mean squared error)")
+plt.show()
+=== md
+## 5. Which way is downhill?
+Imagine standing on that curve in thick fog. You can't see the bottom, but you can feel which way the ground slopes under your feet. Step the other way, and repeat.
+The steepness under your feet is called the **gradient**. This function works it out for `w` and for `b`. You don't need to know where the formula comes from; "Go deeper" on the lesson page shows the maths.
+=== code
+def gradients(x, y, w, b):
+    error = (w * x + b) - y
+    dw = 2 * (error * x).mean()
+    db = 2 * error.mean()
+    return dw, db
+
+print(gradients(x, y, 1.0, 2.0))
+=== md
+Both numbers are negative, which means the loss goes *down* if `w` and `b` go *up*. So we should increase them.
+=== md
+## 6. Your turn: walk downhill
+This is **gradient descent**: repeat "work out the gradient, take a small step the other way" many times.
+The size of each step is the **learning rate**, `lr`. Each step is `w = w - lr * dw`, and the same for `b`. The minus sign is what makes it go downhill.
+Fill in the two update lines inside the loop.
+=== task
+# your code here
+w, b, lr = 0.0, 0.0, 0.02
+history = []
+for step in range(1000):
+    dw, db = gradients(x, y, w, b)
+    # update w and b here
+    history.append((w, b))
+=== solution
+w, b, lr = 0.0, 0.0, 0.02
+history = []
+for step in range(1000):
+    dw, db = gradients(x, y, w, b)
+    w = w - lr * dw
+    b = b - lr * db
+    history.append((w, b))
+=== code
+bp.check_trained(w, b, x, y)
+=== md
+So everyone continues with the same result, the next cell runs the standard version. (It matches the right answer above.)
+=== code
+w, b, lr = 0.0, 0.0, 0.02
+history = []
+for step in range(1000):
+    dw, db = gradients(x, y, w, b)
+    w, b = w - lr * dw, b - lr * db
+    history.append((w, b))
+print(f"w = {w:.2f}, b = {b:.2f}, loss = {mse(y, w * x + b):.2f}")
+=== md
+## 7. Watch it learn
+Drag the slider to replay the learning, step by step. Notice how fast it moves at first, then how it slows down near the bottom of the valley, where the ground is flatter.
+=== code
+from ipywidgets import interact
+
+def show(step=0):
+    sw, sb = history[step]
+    fig, ax = plt.subplots()
+    ax.scatter(x, y)
+    ax.plot(x, sw * x + sb, color=bp.PALETTE[1])
+    ax.set_title(f"step {step}: loss {mse(y, sw * x + sb):.1f}")
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.set_ylim(-5, 40)
+    plt.show()
+
+interact(show, step=(0, 999, 5));
+=== md
+## 8. Check against the exact answer
+For a straight line, there is a formula that finds the best `w` and `b` directly. Gradient descent got to the same place by walking. That matters because most models (like the neural networks in Module 07) have no such formula: walking downhill is the only way.
+=== code
+best_w, best_b = np.polyfit(x, y, 1)
+print(f"exact:    w = {best_w:.2f}, b = {best_b:.2f}")
+print(f"learned:  w = {w:.2f}, b = {b:.2f}")
+=== md
+## You built this
+This chart shows the line at four moments while it learned. Each moment has its own colour **and** line style.
+=== code
+fig, ax = plt.subplots()
+ax.scatter(x, y, color="grey", label="data")
+for step, colour, style in zip([0, 10, 50, 999], bp.PALETTE[1:], [":", "-.", "--", "-"]):
+    sw, sb = history[step]
+    ax.plot(x, sw * x + sb, color=colour, linestyle=style, label=f"step {step}")
+ax.set_title("A line fitting itself to data")
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+ax.legend()
+plt.show()
+bp.save_figure(fig, "m03_line_fit.png")
+=== md
+## Recap
+- A **loss** is one number for how wrong a model is. Mean squared error averages the squared misses.
+- The **gradient** says which way is uphill; stepping the other way lowers the loss.
+- **Gradient descent** repeats small steps downhill. The **learning rate** sets the step size.
+- The same idea trains almost every modern model, including the network you build in Module 07.

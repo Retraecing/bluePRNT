@@ -1,3 +1,128 @@
-# 03 Learning by Walking Downhill (coming soon)
+# 03 Learning by Walking Downhill
 
-This module is being written. See the [syllabus](../../syllabus.md) for what's coming, or go back to [Module 02](../02/index.md).
+```{admonition} At a glance
+:class: at-a-glance
+**Time:** about 2 hours · **Level:** beginner · **Prerequisites:** [Module 02](../02/index.md) (models, fit and predict). No calculus needed.
+
+**You'll build:** a line that fits itself to data, and a slider to replay every step of its learning.
+```
+
+## Why this matters
+
+In Module 02 the model just remembered examples. Most models, from spam filters to the networks behind chatbots, instead start with bad guesses for their numbers and improve them step by step. This module shows that step-by-step learning on the simplest model there is: a straight line.
+
+## Concept
+
+A line is *y = w × x + b*. The {term}`slope` `w` says how steep it is, and the {term}`intercept` `b` says where it crosses x = 0. Learning means finding good values for `w` and `b`.
+
+To improve, the model needs to know how wrong it is. That is the {term}`loss`: one number, lower is better. We use the {term}`mean squared error`: square each miss, then average.
+
+Picture the loss as a valley, with one point for every possible slope. The best line is at the bottom. The {term}`gradient` tells you which way is uphill under your feet, so you step the other way. Repeating that is {term}`gradient descent`. The size of each step is the {term}`learning rate`.
+
+```{image} ../../_static/fig/m03_downhill.png
+:alt: A U-shaped curve of loss against slope w, lowest near w = 3. Orange dots mark gradient descent steps starting at w = 0 with a loss of about 330, then taking smaller and smaller steps down the curve towards the bottom.
+```
+
+The steps get smaller near the bottom on their own, because the valley is flatter there.
+
+The data in this module is made up from the rule y = 3x + 4, plus random {term}`noise`. Because we know the rule, we can check that learning finds it.
+
+## Try it
+
+```{replite}
+:kernel: python
+:height: 300px
+:prompt: Start the Python console
+
+w = 0.0
+for step in range(6):
+    gradient = 2 * (w - 3)
+    w = w - 0.2 * gradient
+    print(step, round(w, 3))
+```
+
+This walks downhill on the loss (w - 3)², whose bottom is at w = 3. Change the learning rate `0.2` to `0.9`, then to `1.1`. What happens?
+
+## Lab (guided)
+
+Write a loss function, then write the two lines of gradient descent and watch a line fit itself. After 1,000 steps it lands on w = 2.92, b = 5.04, the same answer as the exact formula.
+
+<p><a class="lab-button" href="../../lite/lab/index.html?path=03_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_lab.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
+<p class="lab-note">First time? Your browser downloads Python once (about 50 MB), then it loads faster. Works best on a laptop or Chromebook. Stuck? See <a href="../../troubleshooting.html">troubleshooting</a>.</p>
+
+## Experiment (open-ended)
+
+**Learning rate: too small, too big, just right.** Train with learning rates of 0.001, 0.02 and 0.03 and plot the loss after every step.
+
+<p><a class="lab-button" href="../../lite/lab/index.html?path=03_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_experiment.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
+
+## Check yourself
+
+```{quiz}
+:explain: The loss measures how wrong the model is, so training tries to make it as small as possible.
+During training, what should happen to the loss?
+- It should go up
+- It should go down *
+- It should stay the same
+- It should reach exactly 1
+```
+
+```{quiz}
+:explain: Squaring makes every miss positive, so a miss above the line can't cancel a miss below it.
+Why does mean squared error square the misses?
+- To make the numbers smaller
+- So misses above and below the line can't cancel out *
+- Because Python needs whole numbers
+- To make training slower
+```
+
+```{quiz}
+:explain: The gradient points uphill. Subtracting it moves the number downhill, so the loss drops.
+In `w = w - lr * dw`, why is there a minus sign?
+- It's a typo
+- To step against the gradient, which is downhill *
+- To make w negative
+- To undo the last step
+```
+
+```{quiz}
+:explain: Big steps overshoot the bottom of the valley and land higher up on the other side, again and again, so the loss grows instead of shrinking.
+With a learning rate of 0.03, the loss explodes to a huge number. Why?
+- The data is wrong
+- Each step overshoots the bottom and lands higher on the other side *
+- 200 steps is too many
+- The gradient formula only works for small numbers
+```
+
+## Challenge (optional)
+
+Start gradient descent from `w, b = 10.0, -10.0` instead of zeros. Does it still find the same line? About how many steps does it need?
+
+## Go deeper (optional)
+
+Where does the gradient come from? The loss is L = mean((w × x + b − y)²). Calculus gives its slope with respect to w: dL/dw = mean(2 × (w × x + b − y) × x), and with respect to b: dL/db = mean(2 × (w × x + b − y)). Those are exactly the two lines inside `gradients` in the lab. Check one: nudge `w` by 0.0001, see how much the loss changes, divide by 0.0001, and compare it with `dw`.
+
+## Recap
+
+- A **loss** is one number for how wrong a model is; **mean squared error** averages the squared misses.
+- The **gradient** points uphill, so stepping against it lowers the loss.
+- **Gradient descent** repeats small steps downhill; the **learning rate** sets the step size.
+- Too small a learning rate is slow; too big overshoots and can blow up.
+
+## You built this
+
+The lab saves a chart of the line at four moments while it learns (steps 0, 10, 50 and 999) as `m03_line_fit.png`.
+
+## Finished?
+
+<div class="progress-box" data-module="03">
+<label><input type="checkbox"> I finished this module</label>
+<p class="progress-note">Saved only in this browser, so you can see your progress next time. Nothing is sent anywhere.</p>
+<p><a class="start-button" href="../../syllabus.html">See what's coming next</a></p>
+</div>
+
+How did it go? Tell us with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m03/) (no names, about 1 minute). Module 04 is being written now.
+
+## Stuck?
+
+Try [Troubleshooting](../../troubleshooting.md), or ask with the [anonymous question form](https://blueprnt.tech/forms/question/).

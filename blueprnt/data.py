@@ -10,3 +10,12 @@ def load_penguins(dropna=False):
 
     df = pd.read_csv(files("blueprnt") / "data" / "penguins.csv")
     return df.dropna(subset=PENGUIN_FEATURES + ["sex"]).reset_index(drop=True) if dropna else df
+
+
+def make_line_data(n=40, seed=0):
+    # synthetic, so the true rule is known: y = 3x + 4 plus noise. ret (x, y) numpy arrays
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    x = np.sort(rng.uniform(0, 10, n))
+    return x, 3 * x + 4 + rng.normal(0, 2, n)

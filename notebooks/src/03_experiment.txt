@@ -1,0 +1,54 @@
+=== md
+# Module 03 experiment: learning rate too small, too big, just right
+=== md
+## 1. Question
+**How does the learning rate change how quickly the line learns, and can it be too big?**
+=== md
+## 2. Prediction
+You'll try three learning rates: 0.001, 0.02 and 0.03. Double-click and write what you expect to happen to the loss for each one over 200 steps.
+
+*My prediction:* ...
+=== md
+## 3. Run
+Same data and gradient as the lab.
+=== code
+import numpy as np
+import matplotlib.pyplot as plt
+
+x, y = bp.make_line_data()
+
+def gradients(x, y, w, b):
+    error = (w * x + b) - y
+    return 2 * (error * x).mean(), 2 * error.mean()
+=== md
+This function runs gradient descent with one learning rate and records the loss after every step.
+=== code
+def train(lr, steps=200):
+    w, b, losses = 0.0, 0.0, []
+    for step in range(steps):
+        losses.append(((y - (w * x + b)) ** 2).mean())
+        dw, db = gradients(x, y, w, b)
+        w, b = w - lr * dw, b - lr * db
+    return losses
+=== md
+Run all three and plot the loss curves. The y axis is a **log scale**: each grid line is 10 times the one below, so tiny and enormous losses fit on one chart.
+=== code
+fig, ax = plt.subplots()
+for lr, style in zip([0.001, 0.02, 0.03], ["-", "--", ":"]):
+    losses = train(lr)
+    ax.plot(losses, linestyle=style, label=f"lr = {lr}")
+    print(f"lr = {lr}: loss after 200 steps = {losses[-1]:.3g}")
+ax.set_yscale("log")
+ax.set_title("Loss while learning, for three learning rates")
+ax.set_xlabel("step")
+ax.set_ylabel("loss (mean squared error, log scale)")
+ax.legend()
+plt.show()
+=== md
+## Try more
+Change the list of learning rates and rerun. Can you find the largest one that still works? What about 0.025?
+=== md
+## 4. Explain
+Double-click and write 2 or 3 sentences. Why does a tiny learning rate learn so slowly? What happens to the steps when it's too big? Was your prediction right?
+
+*What happened:* ...

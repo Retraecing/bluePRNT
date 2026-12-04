@@ -108,6 +108,25 @@ def m02_knn():
     save(fig, "m02_knn.png")
 
 
+def m03_downhill():
+    x, y = bp.make_line_data()
+    b = np.polyfit(x, y, 1)[1]  # hold b at its best value so the hill is 1-d
+    loss = lambda w: ((y - (w * x + b)) ** 2).mean()
+    ws = np.linspace(-0.5, 6, 200)
+    steps, w = [], 0.0
+    for _ in range(6):
+        steps.append(w)
+        w -= 0.006 * 2 * (((w * x + b) - y) * x).mean()
+    fig, ax = plt.subplots(figsize=(6, 3.6))
+    ax.plot(ws, [loss(v) for v in ws], color=bp.PALETTE[0], label="loss for each slope")
+    ax.plot(steps, [loss(v) for v in steps], "o--", color=bp.PALETTE[1], label="gradient descent steps")
+    for i, v in enumerate(steps[:3]):
+        ax.annotate(f"step {i}", (v, loss(v)), textcoords="offset points", xytext=(8, 4), fontsize=9)
+    ax.set(title="Walking downhill: each step lowers the loss", xlabel="slope w", ylabel="loss (mean squared error)")
+    ax.legend()
+    save(fig, "m03_downhill.png")
+
+
 if __name__ == "__main__":
-    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn):
+    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill):
         f()
