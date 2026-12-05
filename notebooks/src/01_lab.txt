@@ -120,7 +120,7 @@ fig.suptitle("Flipper length by species")
 fig.tight_layout()
 plt.show()
 === try
-In the cell above, try `bins=5` and then `bins=50`. Which shows the species most clearly? Could you name a penguin's species from its flipper length alone?
+In the cell above, change `bins=20` to `bins=5`, and then to `bins=50`. Which shows the species most clearly? Could you name a penguin's species from its flipper length alone?
 
 *Your answer:* ...
 === md

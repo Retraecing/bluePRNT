@@ -52,7 +52,7 @@ def my_rule(penguin):
 === code
 bp.check_my_rule(my_rule, X_test, y_test)
 === try
-Change `206` to `195` and run the check again. Predict first: better or worse? Then put it back to `206`.
+In your `my_rule` two cells up, change `206` to `195`, then rerun that cell and the check. Predict first: better or worse? Then put it back to `206`.
 
 *Your answer:* ...
 === md
