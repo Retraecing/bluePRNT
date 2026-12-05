@@ -112,3 +112,38 @@ def test_trained(capsys):
     assert "blew up" in hint(capsys, bp.check_trained, 1e30, -1e29, x, y)
     assert "not at the bottom" in hint(capsys, bp.check_trained, 3.5, 0.7, x, y)
     assert "went up" in hint(capsys, bp.check_trained, -5.0, -5.0, x, y)
+
+
+def test_sigmoid(capsys):
+    import math
+
+    import numpy as np
+
+    assert ok(capsys, bp.check_sigmoid, lambda z: 1 / (1 + np.exp(-z)))
+    assert "None" in hint(capsys, bp.check_sigmoid, lambda z: None)
+    assert "flipped" in hint(capsys, bp.check_sigmoid, lambda z: 1 / (1 + np.exp(z)))
+    assert "1 +" in hint(capsys, bp.check_sigmoid, lambda z: 1 / np.exp(-z))
+    assert "np.exp" in hint(capsys, bp.check_sigmoid, lambda z: 1 / (1 + math.exp(-z)))
+
+
+def test_plot_boundary():
+    import matplotlib
+    matplotlib.use("Agg")
+    import numpy as np
+    import pandas as pd
+    from sklearn.linear_model import LogisticRegression
+
+    rng = np.random.default_rng(0)
+    X = pd.DataFrame(np.vstack([rng.normal(0, 1, (30, 2)), rng.normal(4, 1, (30, 2))]), columns=["bill_length_mm", "b"])
+    y = np.r_[["a"] * 30, ["c"] * 30]
+    ax = bp.plot_boundary(LogisticRegression().fit(X, y), X, y)
+    assert ax.get_xlabel() == "bill length (mm)"
+    assert [t.get_text() for t in ax.get_legend().get_texts()] == ["a", "c"]
+
+
+def test_decide(capsys):
+    assert ok(capsys, bp.check_decide, lambda p: "Chinstrap" if p > 0.5 else "Adelie")
+    assert "None" in hint(capsys, bp.check_decide, lambda p: None)
+    assert "flipped" in hint(capsys, bp.check_decide, lambda p: "Adelie" if p > 0.5 else "Chinstrap")
+    assert "not True" in hint(capsys, bp.check_decide, lambda p: p > 0.5)
+    assert "cut-off" in hint(capsys, bp.check_decide, lambda p: "Chinstrap" if p > 0.7 else "Adelie")

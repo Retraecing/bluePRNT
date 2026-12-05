@@ -19,8 +19,9 @@ Each module is about 2 hours, and you finish every one with something you made y
 | [01 Data Is the Fuel](modules/01/index.md) <span class="done-mark" data-module="01"></span> | A look at 344 real penguins, in 3 charts. |
 | [02 What Is a Model?](modules/02/index.md) <span class="done-mark" data-module="02"></span> | A model that guesses a penguin's species, and gets it right about 99% of the time on penguins it has never seen. |
 | [03 Learning by Walking Downhill](modules/03/index.md) <span class="done-mark" data-module="03"></span> | A line that fits itself to data, plus a slider to replay every step it took. |
+| [04 Drawing Boundaries](modules/04/index.md) <span class="done-mark" data-module="04"></span> | A line you drag with sliders to tell two penguin species apart, then a model that draws a better one. |
 
-We're still writing Modules 04 to 10 and the final project. The [syllabus](syllabus.md) has the whole plan.
+We're still writing Modules 05 to 10 and the final project. The [syllabus](syllabus.md) has the whole plan.
 
 ## Where it's heading
 
@@ -31,7 +32,7 @@ We're still writing Modules 04 to 10 and the final project. The [syllabus](sylla
 <img src="_static/fig/home_text.png" alt="Tile reading: next letter, question mark. Built in Module 10.">
 </div>
 
-A line that fits itself (that's Module 03, ready now), then a decision boundary, a digit recognizer, and a tiny text generator of your own.
+A line that fits itself and a decision boundary (Modules 03 and 04, both ready now), then a digit recognizer, and a tiny text generator of your own.
 
 ## How it works
 
@@ -68,13 +69,13 @@ modules/00/index
 modules/01/index
 modules/02/index
 modules/03/index
+modules/04/index
 ```
 
 ```{toctree}
 :hidden:
 :caption: Coming soon
 
-04 Drawing Boundaries <modules/04/index>
 05 Don't Fool Yourself <modules/05/index>
 06 Trees and Forests <modules/06/index>
 07 Build a Brain <modules/07/index>

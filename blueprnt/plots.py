@@ -23,3 +23,39 @@ def save_figure(fig, filename):
     fig.savefig(filename, dpi=150, bbox_inches="tight")
     print(f"saved {filename}. find it in the file browser on the left, then right-click > download.")
     return filename
+
+
+def _axis_label(name):
+    # "bill_length_mm" -> "bill length (mm)"
+    name = str(name)
+    return name[:-3].replace("_", " ") + " (mm)" if name.endswith("_mm") else name.replace("_", " ")
+
+
+def plot_boundary(model, X, y, ax=None):
+    # shade each class region of a fitted 2-feature classifier, draw the boundary, scatter the points. ret ax
+    import matplotlib.pyplot as plt
+    import numpy as np
+    import pandas as pd
+
+    ax = ax or plt.subplots()[1]
+    xs = np.asarray(X, dtype=float)
+    lo, hi = xs.min(0), xs.max(0)
+    pad = (hi - lo) * 0.05
+    g0, g1 = np.meshgrid(np.linspace(lo[0] - pad[0], hi[0] + pad[0], 200), np.linspace(lo[1] - pad[1], hi[1] + pad[1], 200))
+    grid = np.c_[g0.ravel(), g1.ravel()]
+    if hasattr(X, "columns"):
+        grid = pd.DataFrame(grid, columns=X.columns)  # keep feature names so sklearn doesn't warn
+    classes = list(model.classes_)
+    z = pd.Series(model.predict(grid)).map({c: i for i, c in enumerate(classes)}).to_numpy(float).reshape(g0.shape)
+    n = len(classes)
+    ax.contourf(g0, g1, z, levels=np.arange(n + 1) - 0.5, colors=PALETTE[:n], alpha=0.12)
+    ax.contour(g0, g1, z, levels=np.arange(n - 1) + 0.5, colors="black", linewidths=1)
+    labels = np.asarray(y)
+    for i, c in enumerate(classes):
+        m = labels == c
+        ax.scatter(xs[m, 0], xs[m, 1], c=PALETTE[i], marker=MARKERS[i], label=str(c), edgecolors="white", linewidths=0.4)
+    if hasattr(X, "columns"):
+        ax.set_xlabel(_axis_label(X.columns[0]))
+        ax.set_ylabel(_axis_label(X.columns[1]))
+    ax.legend()
+    return ax

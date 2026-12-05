@@ -21,6 +21,9 @@ baseline
 cell
   A box in a notebook that holds code or text. Run a code cell with Shift + Enter.
 
+classifier
+  A model that sorts examples into groups, like guessing whether a penguin is Adelie or Chinstrap.
+
 column
   One kind of measurement in a table, such as "bill length". Every row has a value for it (or a gap).
 
@@ -29,6 +32,9 @@ data
 
 DataFrame
   A table of data in pandas, with named columns and one row per example.
+
+decision boundary
+  The line (or curve) where a classifier's guess switches from one group to another.
 
 error
   Python's message that something went wrong, with the kind of problem and the line where it happened. Also called an **exception**.
@@ -72,6 +78,9 @@ learning rate
 list
   Many values stored in order, inside square brackets: `[18, 21, 19]`.
 
+logistic regression
+  A classifier that gives each example a score from a straight-line formula, then turns it into a probability with the sigmoid.
+
 loop
   Code that repeats, for example once for every item in a list (`for t in temps:`).
 
@@ -108,6 +117,9 @@ pandas
 predict
   Ask a trained model for its guesses about examples. In scikit-learn: `model.predict(X_test)`.
 
+probability
+  How likely something is, from 0 (impossible) to 1 (certain). 0.5 means a coin flip.
+
 random seed
   A number that fixes what "random" choices come out, so results are the same every run. In scikit-learn it is called `random_state`.
 
@@ -122,6 +134,9 @@ scatter plot
 
 scikit-learn
   A popular Python library of ready-made machine-learning models and tools.
+
+sigmoid
+  A function that squashes any number into the range 0 to 1: `1 / (1 + np.exp(-z))`. It turns a score into a probability.
 
 slope
   How steep a line is: how much y goes up when x goes up by 1. The `w` in y = w × x + b.

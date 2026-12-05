@@ -118,10 +118,10 @@ The lab saves a chart of the line at four moments while it learns (steps 0, 10, 
 <div class="progress-box" data-module="03">
 <label><input type="checkbox"> I finished this module</label>
 <p class="progress-note">This is saved in your browser so you can pick up where you left off. It isn't sent anywhere.</p>
-<p><a class="start-button" href="../../syllabus.html">See what's coming next</a></p>
+<p><a class="start-button" href="../04/index.html">Next: Module 04, Drawing Boundaries</a></p>
 </div>
 
-How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m03/) (no names, takes about a minute). Module 04 is being written now.
+How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m03/) (no names, takes about a minute).
 
 ## Stuck?
 

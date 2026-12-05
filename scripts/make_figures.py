@@ -127,6 +127,24 @@ def m03_downhill():
     save(fig, "m03_downhill.png")
 
 
+def m04_boundary():
+    from sklearn.linear_model import LogisticRegression
+    df = bp.load_penguins(dropna=True)
+    two = df[df.species.isin(["Adelie", "Chinstrap"])]
+    X, y = two[["bill_length_mm", "bill_depth_mm"]], two.species
+    model = LogisticRegression().fit(X, y)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.8))
+    bp.plot_boundary(model, X, y, ax=a)
+    a.set_title("1. A line splits the chart in two")
+    z = np.linspace(-6, 6, 200)
+    b.plot(z, 1 / (1 + np.exp(-z)), color=bp.PALETTE[0])
+    b.axhline(0.5, ls="--", color="grey"); b.axvline(0, ls=":", color="grey")
+    b.annotate("on the line: 50/50", (0, 0.5), xytext=(0.6, 0.3), fontsize=9, arrowprops={"arrowstyle": "->"})
+    b.set(title="2. The sigmoid turns a score into a probability", xlabel="score (distance past the line)", ylabel="probability of Chinstrap")
+    fig.tight_layout()
+    save(fig, "m04_boundary.png")
+
+
 if __name__ == "__main__":
-    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill):
+    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary):
         f()

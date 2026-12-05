@@ -4,6 +4,7 @@ __all__ = [
     "check_clean", "check_mean_mass",
     "check_split", "check_accuracy",
     "check_mse", "check_trained",
+    "check_sigmoid", "check_decide",
 ]
 
 
@@ -186,3 +187,53 @@ def check_trained(w, b, x, y):
             return _hint("the loss went up, not down. you need w = w - lr * dw: the minus sign walks downhill.")
         return _hint("going the right way, but not at the bottom yet. run all 1000 steps with lr = 0.02.")
     return _ok(f"w = {w:.2f}, b = {b:.2f}. the data was made with 3 and 4; the noise moves the best line a little.")
+
+
+# --- module 04 ---
+
+def check_sigmoid(fn):
+    import numpy as np
+
+    z = np.array([-2.0, 0.0, 2.0])
+    want = 1 / (1 + np.exp(-z))
+    got, err = _call(fn, z)
+    if err:
+        if "only" in err or "size-1" in err or "length-1" in err:
+            return _hint("math.exp only takes one number. use np.exp so it works on a whole array at once.")
+        return _hint(f"your function crashed: {err}")
+    if got is None:
+        return _hint("sigmoid gave back None. end it with return and your calculation.")
+    try:
+        got = np.asarray(got, dtype=float)
+    except (TypeError, ValueError):
+        return _hint("sigmoid should give back numbers.")
+    if got.shape != want.shape:
+        return _hint("give back one answer per input number: use np.exp on the whole array, no loop needed.")
+    if np.allclose(got, 1 - want):
+        return _hint("it's flipped: big inputs should give answers near 1. use np.exp(-z), with the minus sign.")
+    if np.allclose(got, np.exp(z)) or np.allclose(got, np.exp(-z)):
+        return _hint("close! the formula is 1 / (1 + np.exp(-z)). don't forget the 1 + on the bottom.")
+    if not np.allclose(got, want):
+        return _hint("sigmoid(0) should be 0.5 and sigmoid(2) about 0.88. the formula is 1 / (1 + np.exp(-z)).")
+    return _ok("sigmoid(-2), sigmoid(0), sigmoid(2) = 0.12, 0.5, 0.88. any number goes in, a value between 0 and 1 comes out.")
+
+
+def check_decide(fn):
+    tests = [(0.9, "Chinstrap"), (0.1, "Adelie"), (0.51, "Chinstrap"), (0.49, "Adelie")]
+    got = []
+    for p, _ in tests:
+        g, err = _call(fn, p)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        got.append(g)
+    if all(g is None for g in got):
+        return _hint("decide gave back None. use return to hand back the species name.")
+    if any(isinstance(g, bool) for g in got):
+        return _hint("give back the species name as text, \"Chinstrap\" or \"Adelie\", not True or False.")
+    if got == ["Adelie", "Chinstrap", "Adelie", "Chinstrap"]:
+        return _hint("it's flipped: a high probability of Chinstrap should give \"Chinstrap\".")
+    if got[:2] == ["Chinstrap", "Adelie"] and got[2:] != ["Chinstrap", "Adelie"]:
+        return _hint("right idea, but the cut-off is 0.5: 0.51 should be Chinstrap and 0.49 Adelie.")
+    if got != [w for _, w in tests]:
+        return _hint("decide(0.9) should give \"Chinstrap\" and decide(0.1) \"Adelie\". check the spelling too.")
+    return _ok("above 0.5 means Chinstrap, below means Adelie. the boundary is exactly where the model is 50/50.")
