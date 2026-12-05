@@ -1,4 +1,6 @@
 # plain-language help under python errors learners hit by running cells out of order
+import textwrap
+
 def name_error_hint(name):
     if name == "bp":
         return "👉 the course helpers aren't loaded. run the first code cell at the top (it prints \"ready\"), then this one again."
@@ -18,8 +20,12 @@ def install():
         return
 
     def on_name_error(shell, etype, value, tb, tb_offset=None):
-        # ret the normal traceback + the hint as its last line: jupyterlite's kernel only shows what's returned
+        # ipython ignores the return value here, so show it ourselves: the normal traceback + the hint as its last line.
+        # _showtraceback is the per-kernel display hook (jupyterlite, ipykernel and the terminal each define it)
         stb = shell.InteractiveTB.structured_traceback(etype, value, tb, tb_offset=tb_offset)
-        return stb + ["", name_error_hint(getattr(value, "name", None) or str(value))]
+        hint = textwrap.fill(name_error_hint(getattr(value, "name", None) or str(value)), 64)  # error boxes don't wrap
+        stb = stb + ["", hint]
+        shell._showtraceback(etype, value, stb)
+        return stb
 
     ip.set_custom_exc((NameError,), on_name_error)

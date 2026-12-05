@@ -19,7 +19,7 @@ extensions = [
     "quiz",
     "course",
 ]
-exclude_patterns = ["_build", "_ext", "jupyter_lite_config.json", "jupyter-lite.json", "**/.ipynb_checkpoints", "_contents"]
+exclude_patterns = ["_build", "_ext", "jupyter_lite_config.json", "jupyter-lite.json", "**/.ipynb_checkpoints", "_contents", ".labs"]
 nb_execution_mode = "off"  # notebooks run in ci via nbmake, not at build
 
 myst_enable_extensions = ["colon_fence", "deflist", "attrs_block", "attrs_inline", "substitution", "html_image"]
@@ -52,7 +52,10 @@ html_last_updated_fmt = None
 # --- jupyterlite: self-hosted pyodide + local wheels (scripts/build_lite_assets.py) ---
 jupyterlite_config = "jupyter_lite_config.json"
 jupyterlite_dir = str(Path(__file__).parent)
-jupyterlite_contents = ["../notebooks/*.ipynb"]  # lab urls: lite/notebooks/index.html?path=NN_lab.ipynb (single-notebook view)
+from course import LABS, stage_labs  # noqa: E402
+
+stage_labs(Path(__file__).parent / ".labs")  # git-ignored; jupyterlite-sphinx wipes _contents itself
+jupyterlite_contents = [f".labs/{LABS}"]  # copied in under its own name; lesson links are rewritten to lite/notebooks/index.html?path=<LABS>/NN_lab.ipynb
 replite_show_banner = False
 replite_auto_execute = False  # code lands in the editable prompt; learner edits, then shift+enter runs it
 replite_prompt_cell_position = "top"  # code box on top, results underneath: same shape as a notebook cell

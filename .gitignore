@@ -18,6 +18,7 @@ _output/
 dist/
 build/
 book/_contents/
+book/.labs/
 book/.jupyterlite.doit.db
 book/.cache/
 

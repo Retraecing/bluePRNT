@@ -112,3 +112,13 @@ def test_course_map():
     nxt = re.search(r'rel="next"[^>]*href="([^"]+)"', (SITE / "modules" / "04" / "index.html").read_text(encoding="utf-8"))
     assert nxt and nxt[1].endswith("coming-soon.html")  # the chain stops before the unwritten modules
     assert 'class="introduced"' in (SITE / "glossary.html").read_text(encoding="utf-8")
+
+
+def test_lab_links_resolve():
+    # every lab button opens a notebook that the jupyterlite build actually contains
+    for i in range(5):
+        html = (SITE / "modules" / f"{i:02d}" / "index.html").read_text(encoding="utf-8")
+        paths = re.findall(r'lite/notebooks/index\.html\?path=([^"&]+)', html)
+        assert len(paths) == 2, i
+        for p in paths:
+            assert (SITE / "lite" / "files" / p).exists(), p

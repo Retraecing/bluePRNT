@@ -228,3 +228,16 @@ def test_name_error_hint():
     from blueprnt.hints import name_error_hint
     assert "Run All Above" in name_error_hint("x")
     assert "first code cell" in name_error_hint("bp")
+
+
+def test_name_error_shown_with_hint():
+    # the handler must display the error itself (ipython ignores its return value)
+    from IPython.core.interactiveshell import InteractiveShell
+    from blueprnt import hints
+
+    shown = []
+    ip = InteractiveShell.instance()
+    ip._showtraceback = lambda etype, value, stb: shown.append(stb)
+    hints.install()
+    ip.run_cell("not_made_yet + 1")
+    assert shown and "not_made_yet" in shown[-1][-1] and "Run All" in shown[-1][-1]

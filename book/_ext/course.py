@@ -25,6 +25,27 @@ def load(src):
     return mods
 
 
+def labs_folder():
+    # labs are served from a folder named after their content: jupyterlite keeps a learner's saved copy per path,
+    # so a new folder whenever any notebook changes means everyone opens the updated lab (old copies stay under File > Open)
+    import hashlib
+    nbs = sorted((Path(__file__).parents[2] / "notebooks").glob("*.ipynb"))
+    h = hashlib.sha256(b"".join(p.read_bytes() for p in nbs)).hexdigest()[:6]
+    return f"labs-{h}", nbs
+
+
+LABS, _NBS = labs_folder()
+
+
+def stage_labs(contents_dir):
+    # copy the notebooks into jupyterlite's contents under LABS (book/_contents is git-ignored, rebuilt every time)
+    import shutil
+    shutil.rmtree(contents_dir, ignore_errors=True)
+    (contents_dir / LABS).mkdir(parents=True)
+    for p in _NBS:
+        shutil.copy2(p, contents_dir / LABS / p.name)
+
+
 MODS = load((Path(__file__).parents[1] / "index.md").read_text(encoding="utf-8"))
 assert len(MODS) == 12 and MODS[0]["id"] == "00" and MODS[-1]["id"] == "project", "home course table changed shape"
 STAGES = max(m["stage_no"] for m in MODS)
@@ -81,6 +102,7 @@ def page(app, pagename, templatename, ctx, doctree):
         else:
             body = body.replace("</h1>", "</h1>" + goal, 1)
         ctx["body"] = body
+    ctx["body"] = re.sub(r"\?path=(\d\d_(?:lab|experiment)\.ipynb)", rf"?path={LABS}/\1", ctx["body"])
     # try-it: show the console's starter code as a plain block, readable before (or without) starting python
     ctx["body"] = re.sub(r'<div[^>]*?class="jupyterlite_sphinx_iframe_container".*?&code=([^&\']*)',
                          lambda x: static_code(unquote(x[1])) + x[0], ctx["body"], flags=re.S)
