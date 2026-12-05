@@ -27,7 +27,7 @@ Each module builds on the one before, so it's worth going in order. Modules 00 t
 <thead><tr><th scope="col">Week</th><th scope="col">Module</th><th scope="col">By the end, you can</th><th scope="col">Status</th></tr></thead>
 <tbody>
 <tr class="stage"><th colspan="4" scope="rowgroup">Foundations</th></tr>
-<tr><td class="wk">1</td><td><a href="modules/00/index.html"><span class="num">00</span>Start Here: Your First Code</a></td><td>Run Python in your browser: store values, make lists, write a function, and draw your first chart. You don't need to have coded before.</td><td class="st">Ready <span class="done-mark" data-module="00"></span></td></tr>
+<tr><td class="wk">1</td><td><a href="modules/00/index.html"><span class="num">00</span>Your First Code</a></td><td>Run Python in your browser: store values, make lists, write a function, and draw your first chart. You don't need to have coded before.</td><td class="st">Ready <span class="done-mark" data-module="00"></span></td></tr>
 <tr><td class="wk">2</td><td><a href="modules/01/index.html"><span class="num">01</span>Data Is the Fuel</a></td><td>Load a real dataset of 344 penguins, find and clean the gaps, and answer questions about it with charts.</td><td class="st">Ready <span class="done-mark" data-module="01"></span></td></tr>
 <tr><td class="wk">3</td><td><a href="modules/02/index.html"><span class="num">02</span>What Is a Model?</a></td><td>Train your first model, test it fairly on penguins it has never seen, and check it beats a simple guess.</td><td class="st">Ready <span class="done-mark" data-module="02"></span></td></tr>
 <tr class="stage"><th colspan="4" scope="rowgroup">How models learn</th></tr>
@@ -107,11 +107,17 @@ syllabus
 
 ```{toctree}
 :hidden:
-:caption: Modules
+:caption: Foundations
 
 modules/00/index
 modules/01/index
 modules/02/index
+```
+
+```{toctree}
+:hidden:
+:caption: How models learn
+
 modules/03/index
 modules/04/index
 ```
@@ -120,13 +126,7 @@ modules/04/index
 :hidden:
 :caption: Coming soon
 
-05 Don't Fool Yourself <modules/05/index>
-06 Trees and Forests <modules/06/index>
-07 Build a Brain <modules/07/index>
-08 Teaching Computers to See <modules/08/index>
-09 ML in the Real World <modules/09/index>
-10 How AI Writes <modules/10/index>
-Final project <project/brief>
+coming-soon
 ```
 
 ```{toctree}

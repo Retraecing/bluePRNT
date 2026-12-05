@@ -17,6 +17,7 @@ extensions = [
     "sphinx_reredirects",
     "sphinx.ext.githubpages",  # writes .nojekyll + CNAME from html_baseurl
     "quiz",
+    "course",
 ]
 exclude_patterns = ["_build", "_ext", "jupyter_lite_config.json", "jupyter-lite.json", "**/.ipynb_checkpoints", "_contents"]
 nb_execution_mode = "off"  # notebooks run in ci via nbmake, not at build

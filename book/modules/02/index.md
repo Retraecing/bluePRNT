@@ -7,11 +7,13 @@
 **You'll build:** a penguin species guesser that is right about 99% of the time on penguins it has never seen.
 ```
 
-## Why this matters
+## Learn
+
+### Why this matters
 
 A {term}`model` turns examples into a rule you never had to write yourself. Music apps suggest songs based on what similar listeners played. Phones group photos of the same face. This module builds the same idea at its simplest, and shows how to test it honestly.
 
-## Concept
+### Concept
 
 We want to guess a penguin's species from three measurements.
 
@@ -33,9 +35,13 @@ Two steps, the same for almost every model in scikit-learn:
 
 Then we measure {term}`accuracy` on the test set and compare it with a {term}`baseline`.
 
-## Try it
+## Do
 
-**How to use the console:** click **Start the Python console** and give Python a few seconds to load (up to a minute the first time). The code appears in the box at the top. Click into the box to change anything, then press **Shift + Enter** to run it. The result appears under the box, and your code stays there so you can change it and run it again.
+### Try it
+
+<details class="howto"><summary>How the console works</summary>
+<p>click <strong>Start the Python console</strong> and give Python a few seconds to load (up to a minute the first time). The code appears in the box at the top. Click into the box to change anything, then press <strong>Shift + Enter</strong> to run it. The result appears under the box, and your code stays there so you can change it and run it again.</p>
+</details>
 
 ```{replite}
 :kernel: python
@@ -52,20 +58,23 @@ model.predict([[45.0, 15.0, 215.0]])
 
 Change the three numbers (bill length, bill depth, flipper length) and see how the guess changes.
 
-## Lab (guided)
+### Lab (guided)
 
 You'll split the data, fit a kNN model, measure its accuracy and compare it with a baseline. Spoiler: the model scores about 0.99 on the test set, while always guessing the most common species gets 0.50.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=02_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/02_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
-<p class="lab-note">First time? Your browser downloads Python once (about 50 MB), so give it a minute. It's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>.</p>
+<p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
 
-## Experiment (open-ended)
+### Experiment (open-ended)
 
 **How does k change accuracy?** Try every k from 1 to 60 and plot training and test accuracy.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=02_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/02_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p class="lab-note">Opens in a new tab. Best after the lab: it builds on what you did there.</p>
 
-## Check yourself
+## Check
+
+### Check yourself
 
 ```{quiz}
 :explain: The label is the answer the model learns to guess.
@@ -103,26 +112,28 @@ Always guessing "Adelie" scores 0.50. Our model scores 0.99. What is 0.50 called
 - The training set
 ```
 
-## Challenge (optional)
+### Challenge (optional)
 
 Add `body_mass_g` as a fourth feature. Does accuracy go up or down? (Hint: body mass is in grams, so its numbers are about 20 times bigger than the others. kNN measures distance, so big numbers dominate.)
 
-## Go deeper (optional)
+## Wrap up
+
+### Go deeper (optional)
 
 kNN measures "similar" with straight-line (Euclidean) distance: the square root of the sum of squared differences across features. Scale the features first with `sklearn.preprocessing.StandardScaler` and redo the challenge. Why does scaling change the result?
 
-## Recap
+### Recap
 
 - A **model** learns a pattern from examples; **features** go in, a **label** comes out.
 - **Split** the data and grade the model only on the **test set**.
 - **kNN** guesses using the k most similar training examples.
 - Always compare with a **baseline**.
 
-## You built this
+### You built this
 
 The lab saves a chart of the model's test guesses, with wrong guesses circled, as `m02_species_guesser.png`.
 
-## Finished?
+### Finished?
 
 <div class="progress-box" data-module="02">
 <label><input type="checkbox"> I finished this module</label>
@@ -132,6 +143,3 @@ The lab saves a chart of the model's test guesses, with wrong guesses circled, a
 
 How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m02/) (no names, takes about a minute).
 
-## Stuck?
-
-Happens to everyone. Have a look at [troubleshooting](../../troubleshooting.md), or ask us with the [anonymous question form](https://blueprnt.tech/forms/question/).

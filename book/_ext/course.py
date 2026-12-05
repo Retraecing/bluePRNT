@@ -1,0 +1,99 @@
+# course map from the home table (book/index.md is the one source for stage, week, outcome, status)
+# adds to each module page: a "where am i" breadcrumb, the outcome in the at-a-glance box,
+# and on unwritten modules the outcome + a way back. also fills the coming-soon list.
+import re
+from pathlib import Path
+from urllib.parse import unquote
+
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import PythonLexer
+
+ROW = re.compile(r'<tr(?: class="later")?><td class="wk">(\d+)</td><td><a href="([^"]+)">(?:<span class="num">(\d\d)</span>)?'
+                 r'([^<]+)</a></td><td>([^<]+)</td><td class="st">(\w*)')
+
+
+def load(src):
+    # ret [{id, title, stage, stage_no, outcome, ready, href}] in course order
+    mods, stage, no = [], None, 0
+    for line in src.splitlines():
+        if m := re.search(r'<tr class="stage"><th[^>]*>([^<]+)</th>', line):
+            stage, no = m[1], no + 1
+        elif m := ROW.search(line):
+            mods.append({"id": m[3] or "project", "title": m[4], "stage": stage, "stage_no": no, "outcome": m[5],
+                         "ready": m[6] == "Ready", "href": m[2]})
+    return mods
+
+
+MODS = load((Path(__file__).parents[1] / "index.md").read_text(encoding="utf-8"))
+assert len(MODS) == 12 and MODS[0]["id"] == "00" and MODS[-1]["id"] == "project", "home course table changed shape"
+STAGES = max(m["stage_no"] for m in MODS)
+
+
+def static_code(src):
+    code = highlight(src, PythonLexer(), HtmlFormatter(nowrap=True))
+    return (f'<div class="highlight-python notranslate try-code"><div class="highlight"><pre>{code}</pre></div></div>'
+            '<p class="lab-note">Start the console below to run this code and change it. Running code works best on a laptop or Chromebook.</p>')
+
+
+def first_use():
+    # ret {term: module id} for the first ready module whose lesson links the term
+    seen = {}
+    for m in MODS:
+        if m["ready"]:
+            src = (Path(__file__).parents[1] / "modules" / m["id"] / "index.md").read_text(encoding="utf-8")
+            for text, target in re.findall(r"\{term\}`([^`<]+?)(?:\s*<([^>]+)>)?`", src):
+                seen.setdefault((target or text).strip().lower(), m["id"])
+    return seen
+
+
+def glossary(body):
+    seen, letters = first_use(), {}
+
+    def dt(x):
+        tid, term = x[1], x[2]
+        letters.setdefault(term[0].upper(), tid)
+        mid = seen.get(term.strip().lower())
+        intro = f'<p class="introduced">Introduced in <a href="modules/{mid}/index.html">Module {mid}</a></p>' if mid else ""
+        return x[0] + intro
+    body = re.sub(r'<dt id="([^"]+)">([^<]+)<a.*?</dt><dd>', dt, body)
+    jump = "".join(f'<a href="#{t}">{c}</a>' for c, t in letters.items())
+    return body.replace('<dl class="', f'<nav class="az" aria-label="Jump to letter">{jump}</nav><dl class="', 1)
+
+
+def crumb(m, root):
+    pos = f"Module {m['id']} of 11" if m["id"] != "project" else "Final project"
+    return (f'<nav class="kicker" aria-label="Breadcrumb"><a href="{root}index.html#the-course">Course</a>'
+            f'<span>Stage {m["stage_no"]} of {STAGES}: {m["stage"]}</span><span>{pos}</span></nav>')
+
+
+def page(app, pagename, templatename, ctx, doctree):
+    if "body" not in ctx:
+        return
+    root = "../" * pagename.count("/")
+    m = next((m for m in MODS if m["href"] == pagename + ".html"), None)
+    if m:
+        body = ctx["body"].replace("<h1", crumb(m, root) + "<h1", 1)
+        goal = f'<p class="goal"><strong>By the end, you can:</strong> {m["outcome"]}</p>'
+        if m["ready"]:  # goal goes first in the at-a-glance box
+            body = re.sub(r'(<div class="at-a-glance admonition">\s*<p class="admonition-title">[^<]*</p>)',
+                          lambda x: x[1] + goal, body, count=1)
+        else:
+            body = body.replace("</h1>", "</h1>" + goal, 1)
+        ctx["body"] = body
+    # try-it: show the console's starter code as a plain block, readable before (or without) starting python
+    ctx["body"] = re.sub(r'<div[^>]*?class="jupyterlite_sphinx_iframe_container".*?&code=([^&\']*)',
+                         lambda x: static_code(unquote(x[1])) + x[0], ctx["body"], flags=re.S)
+    if pagename == "glossary":
+        ctx["body"] = glossary(ctx["body"])
+    if pagename == "coming-soon":
+        items = "".join(f'<li><a href="{root}{m["href"]}">{(m["id"] + " ") if m["id"] != "project" else ""}{m["title"]}</a>'
+                        f' <span class="stage-name">{m["stage"]}</span><br>{m["outcome"]}</li>' for m in MODS if not m["ready"])
+        ctx["body"] = ctx["body"].replace('<div class="upcoming"></div>', f'<ol class="upcoming">{items}</ol>')
+
+
+def setup(app):
+    app.connect("html-page-context", page)
+    # these pages are built from other files (home table, lesson sources), so never trust the incremental cache
+    app.connect("env-get-outdated", lambda *a: ["glossary", "coming-soon", *(m["href"][:-5] for m in MODS)])
+    return {"parallel_read_safe": True}

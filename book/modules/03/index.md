@@ -7,11 +7,13 @@
 **You'll build:** a line that fits itself to data, and a slider to replay every step of its learning.
 ```
 
-## Why this matters
+## Learn
+
+### Why this matters
 
 In Module 02 the model just remembered examples. Most models, from spam filters to the networks behind chatbots, instead start with bad guesses for their numbers and improve them step by step. This module shows that step-by-step learning on the simplest model there is: a straight line.
 
-## Concept
+### Concept
 
 A line is *y = w × x + b*. The {term}`slope` `w` says how steep it is, and the {term}`intercept` `b` says where it crosses x = 0. Learning means finding good values for `w` and `b`.
 
@@ -27,9 +29,13 @@ The steps get smaller near the bottom on their own, because the valley is flatte
 
 The data in this module is made up from the rule y = 3x + 4, plus random {term}`noise`. Because we know the rule, we can check that learning finds it.
 
-## Try it
+## Do
 
-**How to use the console:** click **Start the Python console** and give Python a few seconds to load (up to a minute the first time). The code appears in the box at the top. Click into the box to change anything, then press **Shift + Enter** to run it. The result appears under the box, and your code stays there so you can change it and run it again.
+### Try it
+
+<details class="howto"><summary>How the console works</summary>
+<p>click <strong>Start the Python console</strong> and give Python a few seconds to load (up to a minute the first time). The code appears in the box at the top. Click into the box to change anything, then press <strong>Shift + Enter</strong> to run it. The result appears under the box, and your code stays there so you can change it and run it again.</p>
+</details>
 
 ```{replite}
 :kernel: python
@@ -45,20 +51,23 @@ for step in range(6):
 
 This code walks downhill on the loss (w - 3)², whose bottom is at w = 3. Change the learning rate `0.2` to `0.9`, then to `1.1`. What happens?
 
-## Lab (guided)
+### Lab (guided)
 
 You'll write a loss function, then the two lines of gradient descent, and watch a line fit itself. After 1,000 steps it lands on w = 2.92, b = 5.04, which is exactly what the formula gives.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=03_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
-<p class="lab-note">First time? Your browser downloads Python once (about 50 MB), so give it a minute. It's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>.</p>
+<p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
 
-## Experiment (open-ended)
+### Experiment (open-ended)
 
 **Learning rate: too small, too big, just right.** Train with learning rates of 0.001, 0.02 and 0.03 and plot the loss after every step.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=03_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p class="lab-note">Opens in a new tab. Best after the lab: it builds on what you did there.</p>
 
-## Check yourself
+## Check
+
+### Check yourself
 
 ```{quiz}
 :explain: The loss measures how wrong the model is, so training tries to make it as small as possible.
@@ -96,26 +105,28 @@ With a learning rate of 0.03, the loss explodes to a huge number. Why?
 - The gradient formula only works for small numbers
 ```
 
-## Challenge (optional)
+### Challenge (optional)
 
 Start gradient descent from `w, b = 10.0, -10.0` instead of zeros. Does it still find the same line? About how many steps does it need?
 
-## Go deeper (optional)
+## Wrap up
+
+### Go deeper (optional)
 
 Where does the gradient come from? The loss is L = mean((w × x + b − y)²). Calculus gives its slope with respect to w: dL/dw = mean(2 × (w × x + b − y) × x), and with respect to b: dL/db = mean(2 × (w × x + b − y)). Those are exactly the two lines inside `gradients` in the lab. Check one: nudge `w` by 0.0001, see how much the loss changes, divide by 0.0001, and compare it with `dw`.
 
-## Recap
+### Recap
 
 - A **loss** is one number for how wrong a model is; **mean squared error** averages the squared misses.
 - The **gradient** points uphill, so stepping against it lowers the loss.
 - **Gradient descent** repeats small steps downhill; the **learning rate** sets the step size.
 - Too small a learning rate is slow; too big overshoots and can blow up.
 
-## You built this
+### You built this
 
 The lab saves a chart of the line at four moments while it learns (steps 0, 10, 50 and 999) as `m03_line_fit.png`.
 
-## Finished?
+### Finished?
 
 <div class="progress-box" data-module="03">
 <label><input type="checkbox"> I finished this module</label>
@@ -125,6 +136,3 @@ The lab saves a chart of the line at four moments while it learns (steps 0, 10, 
 
 How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m03/) (no names, takes about a minute).
 
-## Stuck?
-
-Happens to everyone. Have a look at [troubleshooting](../../troubleshooting.md), or ask us with the [anonymous question form](https://blueprnt.tech/forms/question/).

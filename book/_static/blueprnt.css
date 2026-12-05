@@ -200,3 +200,28 @@ ol.steps strong { display: block; font-weight: 600; }
   background: var(--pst-color-surface); color: inherit; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* course map: where-am-i line above each module title, goal in the header card, sidebar progress marks */
+.kicker { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; margin: 0 0 0.6rem; font-family: var(--bp-mono);
+  font-size: 0.78rem; letter-spacing: 0.04em; color: var(--bp-label); }
+.kicker > span::before { content: "/"; margin-right: 0.6rem; color: var(--pst-color-text-muted); }
+.bd-article p.goal { margin: 0 0 0.75rem; }
+.nav-mark { font-family: var(--bp-mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--pst-color-primary); margin-left: 0.3rem; }
+.nav-mark.done { color: var(--bp-ok); }
+.nav-mark.done::before { content: "✓ "; }
+ol.upcoming { padding-left: 1.25rem; }
+ol.upcoming li { margin: 0 0 1rem; color: var(--pst-color-text-muted); }
+ol.upcoming a { font-weight: 600; }
+.stage-name { font-family: var(--bp-mono); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--bp-label); margin-left: 0.4rem; }
+
+/* lesson helpers: folded how-to, static try-it code, quiz score, glossary a-z + where a term is first taught */
+details.howto { margin: 0 0 1rem; font-size: 0.95rem; }
+details.howto summary { cursor: pointer; color: var(--pst-color-link); }
+details.howto[open] summary { margin-bottom: 0.5rem; }
+.try-code { margin: 0 0 0.4rem; }
+.quiz-score { font-weight: 600; margin: 0 0 0.75rem; }
+nav.az { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin: 1rem 0 2rem; font-family: var(--bp-mono); font-size: 0.95rem; }
+.bd-article p.introduced { margin: 0 0 0.2rem; font-family: var(--bp-mono); font-size: 0.75rem; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--bp-label); }

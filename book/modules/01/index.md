@@ -7,11 +7,13 @@
 **You'll build:** an exploration of 344 real penguins, with 3 charts.
 ```
 
-## Why this matters
+## Learn
+
+### Why this matters
 
 A model can only be as good as the {term}`data` it learns from. A spam filter learns from emails people marked as spam; a weather model learns from years of measurements. Before building anything, people who work in {term}`machine learning` spend a lot of time just looking at their data.
 
-## Concept
+### Concept
 
 Data usually comes as a table. In Python, the {term}`pandas` library stores tables as a {term}`DataFrame`:
 
@@ -35,9 +37,13 @@ In this scatter plot each dot is one row of the table. The three species form cl
 
 The data: the [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/) dataset, collected by Dr. Kristen Gorman at Palmer Station, Antarctica, and shared freely (CC0).
 
-## Try it
+## Do
 
-**How to use the console:** click **Start the Python console** and give Python a few seconds to load (up to a minute the first time). The code appears in the box at the top. Click into the box to change anything, then press **Shift + Enter** to run it. The result appears under the box, and your code stays there so you can change it and run it again.
+### Try it
+
+<details class="howto"><summary>How the console works</summary>
+<p>click <strong>Start the Python console</strong> and give Python a few seconds to load (up to a minute the first time). The code appears in the box at the top. Click into the box to change anything, then press <strong>Shift + Enter</strong> to run it. The result appears under the box, and your code stays there so you can change it and run it again.</p>
+</details>
 
 ```{replite}
 :kernel: python
@@ -52,20 +58,23 @@ df.groupby("species")["flipper_length_mm"].mean()
 
 Try changing `"flipper_length_mm"` to `"body_mass_g"`, or `.mean()` to `.max()`.
 
-## Lab (guided)
+### Lab (guided)
 
 You'll load the penguins, find and remove the missing values, then make a histogram, a scatter plot and a bar chart.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=01_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
-<p class="lab-note">First time? Your browser downloads Python once (about 50 MB), so give it a minute. It's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>.</p>
+<p class="lab-note">Opens in a new tab: come back here afterwards. First time? Your browser downloads Python once (about 50 MB), so give it a minute; it's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
 
-## Experiment (open-ended)
+### Experiment (open-ended)
 
 **Which single measurement best separates the species?** Predict first, then score each measurement with a simple "closest average" rule.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=01_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p class="lab-note">Opens in a new tab. Best after the lab: it builds on what you did there.</p>
 
-## Check yourself
+## Check
+
+### Check yourself
 
 ```{quiz}
 :explain: Each row is one example; each column is one kind of measurement.
@@ -103,26 +112,28 @@ Why do our charts use different marker shapes as well as colours?
 - To make the file smaller
 ```
 
-## Challenge (optional)
+### Challenge (optional)
 
 Make a scatter plot of flipper length against body mass. Do the species overlap more or less than in the bill plot?
 
-## Go deeper (optional)
+## Wrap up
+
+### Go deeper (optional)
 
 Look at `df.describe()`. The **standard deviation** (`std`) measures how spread out a column is: roughly, the typical distance of a value from the average. Which measurement varies most? Why is it unfair to compare spreads of columns measured in different units (mm vs g)?
 
-## Recap
+### Recap
 
 - A **DataFrame** is a table: rows are examples, columns are measurements.
 - Real data has **missing values**; removing those rows is the simplest fix.
 - **Histograms**, **scatter plots** and **bar charts** answer different questions.
 - Good charts have a title, labelled axes with units, and don't rely on colour alone.
 
-## You built this
+### You built this
 
 The lab saves your scatter plot as `m01_penguins.png`. Click the **Download** link under that cell to keep it.
 
-## Finished?
+### Finished?
 
 <div class="progress-box" data-module="01">
 <label><input type="checkbox"> I finished this module</label>
@@ -132,6 +143,3 @@ The lab saves your scatter plot as `m01_penguins.png`. Click the **Download** li
 
 How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m01/) (no names, takes about a minute).
 
-## Stuck?
-
-Happens to everyone. Have a look at [troubleshooting](../../troubleshooting.md), or ask us with the [anonymous question form](https://blueprnt.tech/forms/question/).

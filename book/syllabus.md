@@ -7,7 +7,7 @@ There's no fixed schedule. Pick a pace that suits you, or ignore the weeks and g
 
 | Week (fast track) | Module | What you'll build | Status |
 |---|---|---|---|
-| 1 (1) | [00 Start Here: Your First Code](modules/00/index.md) | A tiny program in the in-page console | Ready <span class="done-mark" data-module="00"></span> |
+| 1 (1) | [00 Your First Code](modules/00/index.md) | A tiny program in the in-page console | Ready <span class="done-mark" data-module="00"></span> |
 | 2 (1) | [01 Data Is the Fuel](modules/01/index.md) | An exploration of Palmer Penguins with 3 charts | Ready <span class="done-mark" data-module="01"></span> |
 | 3 (2) | [02 What Is a Model?](modules/02/index.md) | A penguin species guesser | Ready <span class="done-mark" data-module="02"></span> |
 | 4 (2) | [03 Learning by Walking Downhill](modules/03/index.md) | An animated line that fits itself to data | Ready <span class="done-mark" data-module="03"></span> |

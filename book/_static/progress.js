@@ -48,6 +48,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (done.includes(el.dataset.module)) el.textContent = "Done";
   });
 
+  // sidebar = course map: tick what's done, mark the first ready module not done yet
+  const next = BP_READY.find((m) => !done.includes(m));
+  document.querySelectorAll(".bd-sidebar-primary .toctree-l1 > a").forEach((a) => {
+    const id = a.href.match(/\/modules\/(\d\d)\/index\.html/)?.[1];  // resolved url: the current page's link is "#"
+    if (done.includes(id)) a.insertAdjacentHTML("beforeend", ' <span class="nav-mark done">done</span>');
+    else if (id === next) a.insertAdjacentHTML("beforeend", ' <span class="nav-mark">next</span>');
+  });
+
   // privacy page: clear everything (shared chromebooks)
   document.querySelectorAll(".reset-progress").forEach((b) => b.addEventListener("click", () => {
     try { localStorage.removeItem(BP_KEY); } catch {}

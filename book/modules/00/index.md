@@ -1,4 +1,4 @@
-# 00 Start Here: Your First Code
+# 00 Your First Code
 
 ```{admonition} At a glance
 :class: at-a-glance
@@ -7,11 +7,13 @@
 **You'll build:** a tiny program that works out an average, doubles numbers and counts vowels, plus your first chart.
 ```
 
-## Why this matters
+## Learn
+
+### Why this matters
 
 Every machine-learning model is code. Before a computer can learn to recognise a digit or write text, someone has to type instructions for it. This module gives you the handful of building blocks you'll use in every lab after this one.
 
-## Concept
+### Concept
 
 Code lives in a {term}`notebook`, split into boxes called {term}`cells <cell>`. When you run a cell, Python does what it says and shows the result underneath.
 
@@ -27,7 +29,7 @@ You only need five ideas for now:
 - A {term}`function` is a reusable recipe. It hands back a result with {term}`return`.
 - An {term}`error` is a clue about what went wrong, not a failure.
 
-### How to use notebooks
+#### How to use notebooks
 
 The labs open in **JupyterLite**: Jupyter running inside your browser.
 
@@ -56,7 +58,9 @@ Useful shortcuts:
 
 **Prefer Colab?** Every lab has an optional "Open in Colab" badge at the top. Colab works the same way (Shift + Enter runs a cell) but needs a Google account; its menu says **Runtime** where JupyterLite says **Kernel**.
 
-## Try it
+## Do
+
+### Try it
 
 Click **Start the Python console** and give Python a few seconds to load (up to a minute the first time). The code appears in the box at the top. Click into the box to change anything, then press **Shift + Enter** to run it. The result appears under the box, and your code stays there so you can change it and run it again.
 
@@ -73,20 +77,23 @@ for t in temps:
 print("days:", len(temps))
 ```
 
-## Lab (guided)
+### Lab (guided)
 
 You'll write a tiny program, one small step at a time. After each "your turn" cell there's a check that tells you if you've got it, and gives you a hint if not.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=00_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
-<p class="lab-note">First time? Your browser downloads Python once (about 50 MB), so give it a minute. It's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>.</p>
+<p class="lab-note">Opens in a new tab: come back here afterwards. First time? Your browser downloads Python once (about 50 MB), so give it a minute; it's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
 
-## Experiment (open-ended)
+### Experiment (open-ended)
 
 **Break code on purpose.** You get six broken bits of code. Run each one, read the error message, and fix it. Reading errors calmly is a real skill, and this is where you practise it.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=00_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p class="lab-note">Opens in a new tab. Best after the lab: it builds on what you did there.</p>
 
-## Check yourself
+## Check
+
+### Check yourself
 
 ```{quiz}
 :explain: Python starts counting at 0, so index 1 is the second item.
@@ -124,15 +131,17 @@ You see `NameError: name 'tmeps' is not defined`. What should you check first?
 - Nothing: errors mean the computer is broken
 ```
 
-## Challenge (optional)
+### Challenge (optional)
 
 Write a function `longest_word(words)` that takes a list of words and returns the longest one. Test it on `["cat", "giraffe", "dog"]`.
 
-## Go deeper (optional)
+## Wrap up
+
+### Go deeper (optional)
 
 Python has a shortcut for building lists, called a *list comprehension*: `[t * 2 for t in temps]` doubles every item in one line. Try rewriting your vowel counter as `sum(1 for letter in word.lower() if letter in "aeiou")`. Is it easier or harder to read?
 
-## Recap
+### Recap
 
 - Notebooks are made of **cells**; run one with Shift + Enter.
 - **Variables** store values and **lists** store many in order, counted from 0.
@@ -140,11 +149,11 @@ Python has a shortcut for building lists, called a *list comprehension*: `[t * 2
 - **Error messages** say what kind of problem happened and where.
 - If things get weird: restart the kernel and run all cells.
 
-## You built this
+### You built this
 
 The lab ends by saving your chart as `m00_my_first_chart.png`. Click the **Download** link under that cell to keep it.
 
-## Finished?
+### Finished?
 
 <div class="progress-box" data-module="00">
 <label><input type="checkbox"> I finished this module</label>
@@ -154,6 +163,3 @@ The lab ends by saving your chart as `m00_my_first_chart.png`. Click the **Downl
 
 How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m00/) (no names, takes about a minute).
 
-## Stuck?
-
-Happens to everyone. Have a look at [troubleshooting](../../troubleshooting.md), or ask us with the [anonymous question form](https://blueprnt.tech/forms/question/).

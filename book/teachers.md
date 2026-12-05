@@ -6,7 +6,7 @@ BluePRNT is a free, self-paced machine-learning course for high-school students 
 
 | Module | Time | Students build |
 |---|---|---|
-| [00 Start Here: Your First Code](modules/00/index.md) | about 2 hours | A tiny program and a first chart, from zero coding experience |
+| [00 Your First Code](modules/00/index.md) | about 2 hours | A tiny program and a first chart, from zero coding experience |
 | [01 Data Is the Fuel](modules/01/index.md) | about 2 hours | An exploration of 344 real penguins with 3 charts |
 | [02 What Is a Model?](modules/02/index.md) | about 2 hours | A species guesser, checked against a simple baseline |
 | [03 Learning by Walking Downhill](modules/03/index.md) | about 2 hours | A line that learns its own slope by gradient descent, with no calculus |
