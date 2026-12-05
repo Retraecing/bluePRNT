@@ -11,14 +11,15 @@ BluePRNT is a free, self-paced machine-learning course for high-school students 
 | [02 What Is a Model?](modules/02/index.md) | about 2½ hours | A species guesser, checked against a simple baseline |
 | [03 Learning by Walking Downhill](modules/03/index.md) | about 2½ hours | A line that learns its own slope by gradient descent, with no calculus |
 | [04 Drawing Boundaries](modules/04/index.md) | about 2½ hours | A hand-drawn boundary with sliders, then logistic regression |
+| [05 Don't Fool Yourself](modules/05/index.md) | about 2½ hours | An overfitting curve that catches a model memorising, plus precision and recall |
 
-We're writing Modules 05 to 10 and the final project now. The [syllabus](syllabus.md) shows the whole plan and what's ready.
+We're writing Modules 06 to 10 and the final project now. The [syllabus](syllabus.md) shows the whole plan and what's ready.
 
 ## Three ways to use it
 
 - **One lesson (about 1 to 2 class periods): Module 02 or 03.** In 02, students train their first model and learn why you test on data the model has never seen. In 03, they watch a model learn by gradient descent. If your class has never coded, start with Module 00.
-- **A 4-week unit: Modules 01 to 05.** Data, models, how models learn, boundaries, and testing honestly. Modules 01 to 04 are ready now; 05 is coming.
-- **Independent study or club track: the whole course.** About 2½ hours a week. Students go at their own pace, and the [placement check](start-here.md) helps them pick where to start.
+- **A 4-week unit: Modules 01 to 05.** Data, models, how models learn, boundaries, and testing honestly. All five are ready now.
+- **Independent study or club track: the whole course.** About 2½ hours a week. Students go at their own pace, and the [placement check](placement.md) helps them pick where to start.
 
 Every module has the same shape: a short lesson, a Python console right in the page, a guided lab, an open-ended experiment, and self-check questions with instant feedback. The labs check each step and give specific hints, so students can keep going without waiting for you.
 

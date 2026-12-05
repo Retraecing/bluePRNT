@@ -1,20 +1,4 @@
-# Start here
-
-Hi! BluePRNT teaches machine learning from the very beginning. There's nothing to install and nothing to sign up for, so you can start right now.
-
-## What you need
-
-- A laptop or Chromebook with an up-to-date browser (Chrome, Edge, Firefox or Safari). You can read lessons on a phone, but the labs are fiddly on a small screen.
-- About 2½ hours a week, give or take.
-- That's it. You don't need to know how to code; Module 00 starts from zero.
-
-## How each module works
-
-Every module follows the same pattern, so you always know what's coming: a short lesson, a **Try it** console to play with, a guided **lab**, an open-ended **experiment**, a few **Check yourself** questions, and a recap. Your answers to the questions are never recorded or sent anywhere.
-
-One heads-up: the first time you open a lab, your browser downloads Python (about 50 MB), so give it a minute. After that it loads much faster.
-
-## Placement check
+# Placement check
 
 Six quick questions, no pressure. Click an answer to see if you're right. Once you've answered all six, we'll suggest where to start. Nothing is saved.
 
@@ -81,7 +65,7 @@ What does gradient descent do?
 <p class="placement-result" aria-live="polite">Answer all six to see your suggested track.</p>
 </div>
 
-## Ready?
+## Where to go next
 
 - **Starter:** go to [Module 00: Your First Code](modules/00/index.md).
 - **Builder:** skim Module 00, then start [Module 01: Data Is the Fuel](modules/01/index.md).

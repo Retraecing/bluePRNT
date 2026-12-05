@@ -62,7 +62,8 @@ replite_prompt_cell_position = "top"  # code box on top, results underneath: sam
 
 # --- short links: blueprnt.tech/<key> ---
 redirects = {
-    "start/index": "../start-here.html",
+    "start/index": "../index.html",
+    "start-here": "placement.html",  # the old start page: the home page does its job now
     "project/index": "../project/brief.html",
     "teachers/index": "../teachers.html",
     **{f"m{i:02d}/index": f"../modules/{i:02d}/index.html" for i in range(11)},

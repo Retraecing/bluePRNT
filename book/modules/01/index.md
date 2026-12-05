@@ -64,16 +64,16 @@ df.groupby("species")["flipper_length_mm"].mean()
 
 Try changing `"flipper_length_mm"` to `"body_mass_g"`, or `.mean()` to `.max()`.
 
-### Lab (guided)
+### Lab (guided) – Exploring the Palmer Penguins
 
 You'll load the penguins, find and remove the missing values, summarise and filter the table, make a histogram, a scatter plot and a bar chart, build a new feature of your own, and answer questions with code. Allow about 80 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=01_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab: come back here afterwards. First time? Your browser downloads Python once (about 50 MB), so give it a minute; it's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
 
-### Experiment (open-ended)
+### Experiment (open-ended) – Which measurement best separates the species?
 
-**Which single measurement best separates the species?** Predict first, then score each measurement with a simple "closest average" rule. Then try two measurements at once, and see why units matter. Allow about 30 minutes.
+Predict first, then score each measurement with a simple "closest average" rule. Then try two measurements at once, and see why units matter. Allow about 30 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=01_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab. Best after the lab: it builds on what you did there.</p>

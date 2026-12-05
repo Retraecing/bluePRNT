@@ -39,6 +39,12 @@ decision boundary
 error
   Python's message that something went wrong, with the kind of problem and the line where it happened. Also called an **exception**.
 
+false negative
+  A real positive the model missed: it said no, but the answer was yes.
+
+false positive
+  A false alarm: the model said yes, but the answer was no.
+
 feature
   A measurement the model uses to make a guess, such as flipper length. Features are usually called `X`.
 
@@ -111,8 +117,14 @@ notebook
 numpy
   The Python library for fast maths on lots of numbers at once.
 
+overfitting
+  When a model learns its training examples so closely, noise and all, that it does worse on new examples. A perfect training score can be a sign of it.
+
 pandas
   The Python library for working with tables of data (DataFrames).
+
+precision
+  Of the times a model says yes, the fraction that are right: tp / (tp + fp).
 
 predict
   Ask a trained model for its guesses about examples. In scikit-learn: `model.predict(X_test)`.
@@ -122,6 +134,9 @@ probability
 
 random seed
   A number that fixes what "random" choices come out, so results are the same every run. In scikit-learn it is called `random_state`.
+
+recall
+  Of the real yeses, the fraction the model found: tp / (tp + fn).
 
 return
   The word that makes a function hand back a value to whoever called it.
@@ -149,6 +164,15 @@ train/test split
 
 training set
   The examples a model learns from.
+
+true positive
+  A correct yes: the model said yes, and the answer was yes.
+
+underfitting
+  When a model is too simple to follow the real pattern in the data, so it does badly even on its training examples.
+
+validation set
+  Examples kept aside from training and used to compare and choose between models. The test set is then saved for one final, honest score.
 
 variable
   A name that stores a value, like a labelled box: `temperature = 21`.

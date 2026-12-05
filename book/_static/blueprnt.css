@@ -168,10 +168,10 @@ body.bp-hide-sidebar .bd-sidebar-primary { display: none !important; }
 .bd-article section:is(#learn, #do, #check, #wrap-up) > section:first-of-type > h3 { margin-top: 0.5rem; }
 
 /* doing: consoles, labs and experiments sit on the operate surface, full border, no side bars */
-.bd-article section:is(#try-it, #lab-guided, #experiment-open-ended) { background: var(--bp-surface);
+.bd-article section:is(#try-it, [id^="lab-guided"], [id^="experiment-open-ended"]) { background: var(--bp-surface);
   border: 1px solid var(--bp-rule); border-radius: 4px; padding: 1.1rem 1.4rem 0.5rem; margin: 1.5rem 0; }
-.bd-article section:is(#try-it, #lab-guided, #experiment-open-ended) > h3 { margin-top: 0.2rem; }
-.bd-article section:is(#try-it, #lab-guided, #experiment-open-ended) div.highlight pre { background: var(--bp-sheet); }
+.bd-article section:is(#try-it, [id^="lab-guided"], [id^="experiment-open-ended"]) > h3 { margin-top: 0.2rem; }
+.bd-article section:is(#try-it, [id^="lab-guided"], [id^="experiment-open-ended"]) div.highlight pre { background: var(--bp-sheet); }
 .jupyterlite_sphinx_iframe_container { border: 1px solid var(--bp-rule) !important; border-radius: 4px; box-shadow: none !important;
   background: var(--bp-sheet); overflow: hidden; }
 .jupyterlite_sphinx_try_it_button { width: auto !important; height: auto !important; line-height: 1.4 !important;
@@ -338,7 +338,7 @@ ol.steps strong { display: block; font-weight: 600; }
   .bd-article:has(table.course) > section > h1 { font-size: 2.1rem; }
   .prev-next-area { grid-template-columns: 1fr; }
   .prev-next-area a.right-next { grid-column: 1; }
-  .bd-article section:is(#try-it, #lab-guided, #experiment-open-ended), .bd-article section#you-built-this { padding: 0.9rem 1rem 0.4rem; }
+  .bd-article section:is(#try-it, [id^="lab-guided"], [id^="experiment-open-ended"]), .bd-article section#you-built-this { padding: 0.9rem 1rem 0.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -347,3 +347,18 @@ ol.steps strong { display: block; font-weight: 600; }
 .bd-article figure.result figcaption { font-size: 0.85rem; color: var(--bp-ink-2); margin-top: 0.4rem; }
 .bd-article section:target > h3, .bd-article section:target > h2 { background: none; }  /* no highlight band on jump links */
 .bd-search-container { padding: 1.5rem 1.75rem; }  /* search page: keep results off the sheet edges */
+
+/* small comforts: copy code, gentle feedback, smooth jumps (all off for reduced motion) */
+.copy-code { position: absolute; top: 0.45rem; right: 0.45rem; padding: 0.15rem 0.55rem; font-family: var(--bp-mono); font-size: 0.72rem;
+  color: var(--bp-ink-2); background: var(--bp-sheet); border: 1px solid var(--bp-rule); border-radius: 3px; cursor: pointer; opacity: 0.85;
+  transition: opacity 0.15s ease-out, border-color 0.15s ease-out; }
+.copy-code:hover, .copy-code:focus-visible { opacity: 1; border-color: var(--bp-cobalt); color: var(--bp-cobalt); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .quiz .feedback:not(:empty) { animation: bp-rise 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+  table.course tr:not(.stage) td.wk { transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease-out; }
+  table.course tr:not(.stage):hover td.wk { transform: scale(1.08); border-color: var(--bp-cobalt); }
+}
+@keyframes bp-rise { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+table.course tr:not(.stage):hover td:nth-child(2) a { color: var(--bp-cobalt); }
+.progress-box input:checked + * , .progress-box label:has(input:checked) { color: var(--bp-ok); }

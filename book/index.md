@@ -12,7 +12,7 @@ html_theme.sidebar_secondary.remove: true
 
 <p class="lede">BluePRNT is a complete course in machine learning for beginners. Over 11 modules you write real Python, train real models, and learn to tell when a model is right and when it's fooling you. Everything runs inside this website, so there's nothing to install.</p>
 
-<p class="actions"><a class="start-button" data-continue href="start-here.html">Start here</a> <a class="secondary-link" href="start-here.html#placement-check">Not sure where to begin? Take the 2-minute placement check</a></p>
+<p class="actions"><a class="start-button" data-continue href="modules/00/index.html">Start learning: Module 00</a> <a class="secondary-link" href="placement.html">Not sure where to begin? Take the 2-minute placement check</a></p>
 <p class="progress-count"></p>
 </div>
 
@@ -26,7 +26,7 @@ html_theme.sidebar_secondary.remove: true
 
 ## The course
 
-Each module builds on the one before, so it's worth going in order. Modules 00 to 04 are ready now; we're writing the rest. The weeks assume about 2½ hours a week, but there are no deadlines.
+Each module builds on the one before, so it's worth going in order. Modules 00 to 05 are ready now; we're writing the rest. The weeks assume about 2½ hours a week, but there are no deadlines.
 
 <div class="table-scroll">
 <table class="course">
@@ -40,7 +40,7 @@ Each module builds on the one before, so it's worth going in order. Modules 00 t
 <tr><td class="wk">4</td><td><a href="modules/03/index.html"><span class="num">03</span>Learning by Walking Downhill</a></td><td>Measure how wrong a model is with a loss, then use gradient descent to walk the error downhill until a line fits the data.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="03"></span></td></tr>
 <tr><td class="wk">5</td><td><a href="modules/04/index.html"><span class="num">04</span>Drawing Boundaries</a></td><td>Sort examples into groups with logistic regression, and read the decision boundary and the probabilities behind each guess.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="04"></span></td></tr>
 <tr class="stage"><th colspan="4" scope="rowgroup">Models you can trust</th></tr>
-<tr class="later"><td class="wk">6</td><td><a href="modules/05/index.html"><span class="num">05</span>Don't Fool Yourself</a></td><td>Spot a model that memorises instead of learning, keep a fair validation set, and measure precision and recall.</td><td class="st"><span class="soon">Coming soon</span></td></tr>
+<tr><td class="wk">6</td><td><a href="modules/05/index.html"><span class="num">05</span>Don't Fool Yourself</a></td><td>Spot a model that memorises instead of learning, keep a fair validation set, and measure precision and recall.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="05"></span></td></tr>
 <tr class="later"><td class="wk">7</td><td><a href="modules/06/index.html"><span class="num">06</span>Trees and Forests</a></td><td>Build a decision tree you can read like a flowchart, then a random forest that beats it.</td><td class="st"><span class="soon">Coming soon</span></td></tr>
 <tr class="stage"><th colspan="4" scope="rowgroup">Neural networks</th></tr>
 <tr class="later"><td class="wk">8</td><td><a href="modules/07/index.html"><span class="num">07</span>Build a Brain</a></td><td>Build a small neural network from neurons and layers, and watch it learn a curved boundary no straight line can draw.</td><td class="st"><span class="soon">Coming soon</span></td></tr>
@@ -90,7 +90,7 @@ Everyone can begin at Module 00, but you don't have to. Pick the track that soun
 | **Builder** | already know some Python | Skim Module 00, then work properly from [Module 01](modules/01/index.md) to the final project. |
 | **Hero** | are comfortable with Python and some ML | Jump in wherever you like, and do every "Go deeper" section and the final project. |
 
-Not sure which you are? The [placement check](start-here.md) is six questions, takes about 2 minutes, and nothing is recorded.
+Not sure which you are? The [placement check](placement.md) is six questions, takes about 2 minutes, and nothing is recorded.
 
 ## Good to know
 
@@ -111,7 +111,7 @@ Share one link and your students can start: no student accounts, no student data
 :hidden:
 :caption: Start
 
-start-here
+placement
 syllabus
 ```
 
@@ -130,6 +130,13 @@ modules/02/index
 
 modules/03/index
 modules/04/index
+```
+
+```{toctree}
+:hidden:
+:caption: Models you can trust
+
+modules/05/index
 ```
 
 ```{toctree}

@@ -12,7 +12,7 @@ There's no fixed schedule. Pick a pace that suits you, or ignore the weeks and g
 | 3 (2) | [02 What Is a Model?](modules/02/index.md) | A penguin species guesser | Ready <span class="done-mark" data-module="02"></span> |
 | 4 (2) | [03 Learning by Walking Downhill](modules/03/index.md) | An animated line that fits itself to data | Ready <span class="done-mark" data-module="03"></span> |
 | 5 (3) | [04 Drawing Boundaries](modules/04/index.md) | A decision-boundary explorer with sliders | Ready <span class="done-mark" data-module="04"></span> |
-| 6 (3) | [05 Don't Fool Yourself](modules/05/index.md) | An overfitting demo where a model memorises | Coming soon |
+| 6 (3) | [05 Don't Fool Yourself](modules/05/index.md) | An overfitting curve that catches a model memorising | Ready <span class="done-mark" data-module="05"></span> |
 | 7 (4) | [06 Trees and Forests](modules/06/index.md) | A readable tree, then a forest that beats it | Coming soon |
 | 8 (4) | [07 Build a Brain](modules/07/index.md) | A small network that learns a curvy boundary | Coming soon |
 | 9 (5) | [08 Teaching Computers to See](modules/08/index.md) | A digit recognizer, tested on a digit you draw | Coming soon |
@@ -20,6 +20,6 @@ There's no fixed schedule. Pick a pace that suits you, or ignore the weeks and g
 | 11 (6) | [10 How AI Writes](modules/10/index.md) | A character-level text generator | Coming soon |
 | 12 (6) | [Final project](project/brief.md) | Your own model, honestly evaluated | Coming soon |
 
-Modules 00 to 04 are ready to go. We're writing Modules 05 to 10 and the final project now.
+Modules 00 to 05 are ready to go. We're writing Modules 06 to 10 and the final project now.
 
 <p class="progress-count"></p>

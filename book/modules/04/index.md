@@ -48,16 +48,16 @@ for score in [-4, -1, 0, 1, 4]:
 
 Try a score of 10, or -10. How close to 1 and 0 does it get?
 
-### Lab (guided)
+### Lab (guided) – Drawing boundaries
 
 You'll draw your own boundary with two sliders, write the sigmoid, then let logistic regression find the line. It gets 0.98 on the test penguins, while always guessing the more common species gets 0.70. Can your hand-drawn line get close? Then you'll work out the model's score by hand, write the log loss it learns from, move the cut-off to trade one mistake for another, and sort all three species. Allow about 85 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=04_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/04_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
 
-### Experiment (open-ended)
+### Experiment (open-ended) – When the groups overlap
 
-**When the groups overlap.** Make two clouds of points, slide them closer and closer together, and watch what happens to the best accuracy a straight line can get. Then test whether more data can beat overlap. Allow about 30 minutes.
+Make two clouds of points, slide them closer and closer together, and watch what happens to the best accuracy a straight line can get. Then test whether more data can beat overlap. Allow about 30 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=04_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/04_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab. Best after the lab: it builds on what you did there.</p>
@@ -130,8 +130,8 @@ The lab saves your boundary over every penguin, with the shaded areas showing wh
 <div class="progress-box" data-module="04">
 <label><input type="checkbox"> I finished this module</label>
 <p class="progress-note">This is saved in your browser so you can pick up where you left off. It isn't sent anywhere.</p>
-<p><a class="start-button" href="../../coming-soon.html">See what's coming next</a></p>
+<p><a class="start-button" href="../05/index.html">Next: Module 05, Don't Fool Yourself</a></p>
 </div>
 
-How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m04/) (no names, takes about a minute). Module 05 is being written now.
+How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m04/) (no names, takes about a minute).
 

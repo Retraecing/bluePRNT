@@ -1,6 +1,6 @@
 // progress kept only in this browser (localStorage). nothing is sent anywhere.
 // shortcut: ready list is hardcoded, add a module id here when its lesson ships
-const BP_READY = ["00", "01", "02", "03", "04"];
+const BP_READY = ["00", "01", "02", "03", "04", "05"];
 const BP_KEY = "bp-progress";
 
 function bpLoad() {
@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // home: swap "Start here" for "Continue" once someone has opened a lesson
+  // home: swap "Start learning" for "Continue" once someone has opened a lesson
   const start = document.querySelector(".start-button[data-continue]");
   if (start && p.last) {
     // finished the last one opened? point at the next ready module instead
@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     start.href = `${root}modules/${go}/index.html`;
     start.textContent = `Continue: Module ${go}`;
     if (!start.parentElement.querySelector(".secondary-link"))  // home already links back to start here
-      start.insertAdjacentHTML("afterend", ` <a class="start-over" href="${root}start-here.html">or go to Start here</a>`);
+      start.insertAdjacentHTML("afterend", ` <a class="start-over" href="${root}modules/00/index.html">or start again from Module 00</a>`);
   }
 
   // counts and per-module marks (home + syllabus)

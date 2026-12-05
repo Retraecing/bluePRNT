@@ -95,7 +95,7 @@ def test_quiz_code_rendered():
     for p in PAGES:
         html = p.read_text(encoding="utf-8")
         assert not re.search(r'<(p class="q"|button[^>]*data-choice)[^>]*>[^<]*`', html), p
-    assert '<pre class="q-code">' in (SITE / "start-here.html").read_text(encoding="utf-8")
+    assert '<pre class="q-code">' in (SITE / "placement.html").read_text(encoding="utf-8")
 
 
 def test_lite_urls_use_slashes():
@@ -106,17 +106,17 @@ def test_lite_urls_use_slashes():
 
 def test_course_map():
     # every ready lesson says where it sits, states its goal, and shows its try-it code before python starts
-    for i in range(5):
+    for i in range(6):
         html = (SITE / "modules" / f"{i:02d}" / "index.html").read_text(encoding="utf-8")
         assert f"Module {i:02d} of 11" in html and 'class="goal"' in html and "try-code" in html, i
-    nxt = re.search(r'rel="next"[^>]*href="([^"]+)"', (SITE / "modules" / "04" / "index.html").read_text(encoding="utf-8"))
+    nxt = re.search(r'rel="next"[^>]*href="([^"]+)"', (SITE / "modules" / "05" / "index.html").read_text(encoding="utf-8"))
     assert nxt and nxt[1].endswith("coming-soon.html")  # the chain stops before the unwritten modules
     assert 'class="introduced"' in (SITE / "glossary.html").read_text(encoding="utf-8")
 
 
 def test_lab_links_resolve():
     # every lab button opens a notebook that the jupyterlite build actually contains
-    for i in range(5):
+    for i in range(6):
         html = (SITE / "modules" / f"{i:02d}" / "index.html").read_text(encoding="utf-8")
         paths = re.findall(r'lite/notebooks/index\.html\?path=([^"&]+)', html)
         assert len(paths) == 2, i

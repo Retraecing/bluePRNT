@@ -20,4 +20,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const m = t && t.nodeType === 3 && t.data.match(/^(\d\d) (.+)$/);
     if (m) { t.data = m[2]; a.insertAdjacentHTML("afterbegin", `<span class="nav-num">${m[1]}</span>`); }
   });
+
+  // copy button on lesson code, so examples move into the console or a lab without retyping
+  document.querySelectorAll(".bd-article div.highlight").forEach((box) => {
+    if (!navigator.clipboard) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "copy-code"; b.textContent = "Copy";
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(box.querySelector("pre").innerText); b.textContent = "Copied"; }
+      catch { b.textContent = "Select and copy"; }
+      setTimeout(() => (b.textContent = "Copy"), 1600);
+    });
+    box.style.position = "relative";
+    box.append(b);
+  });
 });

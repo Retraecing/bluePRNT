@@ -58,16 +58,16 @@ model.predict([[45.0, 15.0, 215.0]])
 
 Change the three numbers (bill length, bill depth, flipper length) and see how the guess changes.
 
-### Lab (guided)
+### Lab (guided) – A penguin species guesser
 
 You'll split the data, fit a kNN model, measure its accuracy and compare it with a baseline. Spoiler: the model scores about 0.99 on the test set, while always guessing the most common species gets 0.50. Then you'll look inside its mistakes with a confusion matrix, build kNN yourself from scratch, and see why measurements need a fair scale. Allow about 80 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=02_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/02_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
 
-### Experiment (open-ended)
+### Experiment (open-ended) – How does k change accuracy?
 
-**How does k change accuracy?** Try every k from 1 to 60 and plot training and test accuracy. Then find out how much one lucky split can change the score. Allow about 30 minutes.
+Try every k from 1 to 60 and plot training and test accuracy. Then find out how much one lucky split can change the score. Allow about 30 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=02_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/02_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab. Best after the lab: it builds on what you did there.</p>

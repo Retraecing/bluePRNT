@@ -150,6 +150,31 @@ def m04_boundary():
     save(fig, "m04_boundary.png")
 
 
+def m05_data():
+    # the lab's own data and split (notebooks/src/05_lab.txt), so the lesson shows what the learner will see
+    from sklearn.model_selection import train_test_split
+    rng_ = np.random.default_rng(1)
+    x = np.sort(rng_.uniform(0, 1, 30)); y = np.sin(2 * np.pi * x) + rng_.normal(0, 0.25, 30)
+    xf, xv, yf, yv = train_test_split(x, y, test_size=10, random_state=0)
+    err = lambda d, xe, ye: ((ye - np.polyval(np.polyfit(xf, yf, d), xe)) ** 2).mean()
+    degrees = list(range(1, 13))
+    return x, y, degrees, [err(d, xf, yf) for d in degrees], [err(d, xv, yv) for d in degrees]
+
+
+def m05_overfit():
+    import warnings
+    warnings.simplefilter("ignore")  # degree 15 is meant to be badly conditioned
+    x, y, degrees, tr, va = m05_data()
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.8))
+    xs = np.linspace(0, 1, 200); a.scatter(x, y, color=MUTED, s=15, label="data")
+    for d, ls in [(1, ":"), (3, "--"), (15, "-")]:
+        a.plot(xs, np.polyval(np.polyfit(x, y, d), xs), linestyle=ls, label=f"degree {d}")
+    a.set(ylim=(-2, 2), title="1. More bends fit the points more closely", xlabel="x", ylabel="y"); a.legend(fontsize=8)
+    b.plot(degrees, tr, marker="o", label="training error"); b.plot(degrees, va, marker="s", linestyle="--", label="validation error")
+    b.set(yscale="log", title="2. Validation error finds the sweet spot", xlabel="degree (how bendy the curve is)", ylabel="error (log scale)"); b.legend(fontsize=8)
+    fig.tight_layout(); save(fig, "m05_overfit.png")
+
+
 # --- "you built this": each lab's final chart, made with the lab's own code, shown at the end of the lesson ---
 def results():
     from sklearn.linear_model import LogisticRegression
@@ -194,7 +219,14 @@ def results():
     ax.set_title("Where the model draws the line between Adelie and Chinstrap")
     save(fig, "result_m04.png")
 
+    _, _, degrees, tr, va = m05_data(); best = degrees[int(np.argmin(va))]
+    fig, ax = plt.subplots()
+    ax.plot(degrees, tr, marker="o", label="training error"); ax.plot(degrees, va, marker="s", linestyle="--", label="validation error")
+    ax.axvline(best, color="grey", linestyle=":", label=f"chosen: degree {best}")
+    ax.set(yscale="log", title="Catching a model memorising", xlabel="degree (how bendy the curve is)", ylabel="mean squared error (log scale)"); ax.legend()
+    save(fig, "result_m05.png")
+
 
 if __name__ == "__main__":
-    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, results):
+    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, m05_overfit, results):
         f()

@@ -92,16 +92,16 @@ for t in temps:
 print("days:", len(temps))
 ```
 
-### Lab (guided)
+### Lab (guided) – Your first code
 
 You'll write a tiny program, one small step at a time, then go further: make decisions with `if`, write your own version of `max`, and fix a classmate's buggy code. After each Allow about 75 minutes. "your turn" cell there's a check that tells you if you've got it, and gives you a hint if not.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=00_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab: come back here afterwards. First time? Your browser downloads Python once (about 50 MB), so give it a minute; it's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
 
-### Experiment (open-ended)
+### Experiment (open-ended) – Break code on purpose
 
-**Break code on purpose.** You get six broken bits of code. Run each one, read the error message, and fix it. Reading errors calmly is a real skill, and this is where you practice it. Then read a real traceback and make a function that refuses to crash. Allow about 30 minutes.
+You get six broken bits of code. Run each one, read the error message, and fix it. Reading errors calmly is a real skill, and this is where you practice it. Then read a real traceback and make a function that refuses to crash. Allow about 30 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=00_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab. Best after the lab: it builds on what you did there.</p>
