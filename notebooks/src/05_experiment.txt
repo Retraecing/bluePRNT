@@ -1,0 +1,65 @@
+=== md
+# Module 05 experiment: how to fool yourself
+**Time:** about 30 minutes.
+=== md
+## 1. Question
+**If you try lots of models and keep the one with the best test score, can you trust that score?**
+=== md
+## 2. Prediction
+Here's the twist: the labels below are pure coin flips, so *no* model can genuinely do better than 0.5. You'll try 200 random models and keep whichever scores best on the test set. Double-click this cell and write: what test score do you expect the winner to get? And on brand-new data?
+
+*My prediction:* ...
+=== md
+## 3. Run
+Make 100 made-up examples with 20 random measurements each, and labels from a coin flip. Then split them into training and test sets, like always. We also make 1,000 fresh examples the same way, to see the truth at the end.
+=== code
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+
+rng = np.random.default_rng(0)
+X = rng.normal(size=(100, 20))
+y = rng.integers(0, 2, 100)  # coin flips: there's nothing to learn
+X_fresh, y_fresh = rng.normal(size=(1000, 20)), rng.integers(0, 2, 1000)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)
+=== md
+Now try 200 models. Each one looks at only 3 of the 20 measurements, picked at random. We keep the one with the best test score, then try that winner on the fresh examples.
+=== code
+best_score, best_cols = 0, None
+for trial in range(200):
+    cols = rng.choice(20, 3, replace=False)
+    m = LogisticRegression().fit(X_train[:, cols], y_train)
+    score = m.score(X_test[:, cols], y_test)
+    if score > best_score:
+        best_score, best_cols = score, cols
+winner = LogisticRegression().fit(X_train[:, best_cols], y_train)
+print(f"winner's test score:             {best_score:.2f}")
+print(f"winner on 1,000 fresh examples:  {winner.score(X_fresh[:, best_cols], y_fresh):.2f}")
+=== md
+The winner looked good on the test set, but on fresh data it falls back to about a coin flip. It never learned anything: out of 200 tries, one simply got lucky on those 30 test examples. By choosing with the test set, we turned it into a validation set, and its score stopped being honest.
+## Part 2: more tries, more luck
+The more models you try, the luckier the best one looks. Watch the winner's test score climb as you try more models, while the truth stays at 0.5.
+=== code
+tries = [1, 5, 20, 100, 300]
+winners = []
+for n in tries:
+    picks = [rng.choice(20, 3, replace=False) for _ in range(n)]
+    winners.append(max(LogisticRegression().fit(X_train[:, c], y_train).score(X_test[:, c], y_test) for c in picks))
+fig, ax = plt.subplots()
+ax.plot(tries, winners, marker="o", label="best test score")
+ax.axhline(0.5, color="grey", linestyle="--", label="the truth: a coin flip")
+ax.set_xscale("log")
+ax.set_title("Try more models, fool yourself more")
+ax.set_xlabel("models tried (log scale)")
+ax.set_ylabel("best test score")
+ax.legend()
+plt.show()
+=== md
+## Try more
+Change `test_size=0.3` to `0.7` in the first cell and run everything again. A bigger test set is harder to get lucky on. Does the winner's score come closer to 0.5?
+=== md
+## 4. Explain
+Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why did the winner look better than a coin flip? Why does trying more models make it worse? How would a test set used only once, at the very end, have protected you?
+
+*What happened:* ...

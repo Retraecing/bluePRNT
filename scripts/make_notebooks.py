@@ -60,9 +60,24 @@ def md_cell(body):
     return cell
 
 
+def reveal(solution):
+    # a folded worked answer under a task's check: try first, check, then peek if still stuck
+    return nbf.v4.new_markdown_cell(
+        "<details><summary><b>Stuck? Show one way to do it</b></summary>\n\n"
+        "Try it yourself first and run the check: you'll remember it much better. Then compare.\n\n"
+        f"```python\n{solution}\n```\n\n</details>")
+
+
 def build(blocks, path, solutions):
-    cells = []
+    cells, pending = [], None  # pending: the solution to reveal under the next check
     for i, (kind, body) in enumerate(blocks):
+        if kind == "code" and pending and "bp.check_" in body:
+            cells.append(nbf.v4.new_code_cell(body))
+            cells.append(reveal(pending))
+            pending = None
+            continue
+        if kind == "solution" and not solutions:
+            pending = body
         if kind == "md":
             first = not cells
             if first:

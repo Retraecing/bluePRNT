@@ -1,0 +1,185 @@
+=== md
+# Module 05 lab: catch a model memorising
+A model that scores perfectly on the examples it learned from might just have memorised them. In this lab you watch that happen, catch it with a validation set, and learn two scores that tell you more than accuracy does.
+**Time:** about 85 minutes. **You'll practice:** spotting overfitting, keeping data aside to choose fairly, reading an overfitting curve, and measuring precision and recall.
+=== md
+## 1. Warm-up: a perfect score that means nothing
+Remember k = 1 in Module 02? The model copies the single closest training penguin. On the training penguins, the closest one is the penguin itself, so it can't miss. Run this and compare the two scores.
+=== code
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+
+df = bp.load_penguins(dropna=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    df[bp.PENGUIN_FEATURES], df["species"], test_size=0.25, random_state=0)
+knn1 = KNeighborsClassifier(n_neighbors=1).fit(X_train, y_train)
+print(f"on the penguins it learned from: {knn1.score(X_train, y_train):.2f}")
+print(f"on new penguins:                 {knn1.score(X_test, y_test):.2f}")
+=== md
+Here both scores are high, because the three species are easy to tell apart, so memorising does no harm. But the perfect 1.00 on training penguins proves nothing by itself: it only shows the model can repeat what it saw. **Overfitting** is when a model fits its training examples so closely, noise and all, that it does worse on new ones. This lab makes it happen on purpose, so you can see it clearly.
+## 2. Some wiggly data
+These 30 points follow a smooth wave (a **sine curve**) plus random noise. The wave is the real pattern; the noise is just chance.
+=== code
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(1)
+x = np.sort(rng.uniform(0, 1, 30))
+y = np.sin(2 * np.pi * x) + rng.normal(0, 0.25, 30)
+fig, ax = plt.subplots()
+ax.scatter(x, y)
+ax.set_title("30 noisy points from a wave")
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+plt.show()
+=== md
+## 3. Curves with more and more bends
+A straight line can't follow a wave. A **polynomial** can bend: degree 1 is a straight line, degree 3 can bend twice, degree 15 can bend fourteen times.
+`np.polyfit(x, y, degree)` finds the best curve of that degree (the same job as your gradient descent in Module 03, done with a formula), and `np.polyval(coeffs, x)` uses the curve to make predictions.
+=== code
+xs = np.linspace(0, 1, 200)
+fig, ax = plt.subplots()
+ax.scatter(x, y, color="grey", label="data")
+for degree, style in [(1, ":"), (3, "--"), (15, "-")]:
+    coeffs = np.polyfit(x, y, degree)
+    ax.plot(xs, np.polyval(coeffs, xs), linestyle=style, label=f"degree {degree}")
+ax.set_ylim(-2, 2)
+ax.set_title("Three curves fitted to the same points")
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+ax.legend()
+plt.show()
+=== md
+Look at degree 15: it bends to pass close to every point, noise included. It has memorised the points instead of learning the wave, and between the points it does strange things. That's exactly where a new point would land.
+(If you see a warning that the fit "may be poorly conditioned", that's numpy noticing the same thing. You can ignore it.)
+## 4. Keep some points aside
+To catch memorising, we hide some points from the model, just like the test set in Module 02. Here we keep 10 of the 30 aside as a **validation set**: points we use to *choose* between models.
+=== code
+x_fit, x_val, y_fit, y_val = train_test_split(x, y, test_size=10, random_state=0)
+print(len(x_fit), "points to fit the curve,", len(x_val), "points to check it")
+=== md
+## 5. Your turn: score a curve on points it hasn't seen
+Write `poly_error(degree, x_fit, y_fit, x_eval, y_eval)`. It fits a curve to the fit points, then returns the mean squared error on the *eval* points. The first line is written for you; fill in the other two.
+=== task
+# your code here
+def poly_error(degree, x_fit, y_fit, x_eval, y_eval):
+    coeffs = np.polyfit(x_fit, y_fit, degree)
+    preds = None  # 1. predict y for x_eval, using np.polyval
+    return None  # 2. the mean of the squared differences between y_eval and preds
+=== solution
+def poly_error(degree, x_fit, y_fit, x_eval, y_eval):
+    coeffs = np.polyfit(x_fit, y_fit, degree)
+    preds = np.polyval(coeffs, x_eval)
+    return ((y_eval - preds) ** 2).mean()
+=== code
+bp.check_poly_error(poly_error)
+=== md
+Whatever you got above, the next cell defines the standard `poly_error` (the same as the right answer), so everyone carries on with a working one.
+=== code
+def poly_error(degree, x_fit, y_fit, x_eval, y_eval):
+    coeffs = np.polyfit(x_fit, y_fit, degree)
+    return ((y_eval - np.polyval(coeffs, x_eval)) ** 2).mean()
+=== md
+## 6. The overfitting curve
+Now score every degree from 1 to 12 twice: on the points the curve was fitted to (the **training error**) and on the validation points. Read the chart from left to right.
+=== code
+degrees = list(range(1, 13))
+train_errors = [poly_error(d, x_fit, y_fit, x_fit, y_fit) for d in degrees]
+val_errors = [poly_error(d, x_fit, y_fit, x_val, y_val) for d in degrees]
+fig, ax = plt.subplots()
+ax.plot(degrees, train_errors, marker="o", label="training error")
+ax.plot(degrees, val_errors, marker="s", linestyle="--", label="validation error")
+ax.set_yscale("log")
+ax.set_title("More bends: training error falls, validation error doesn't")
+ax.set_xlabel("degree (how bendy the curve is)")
+ax.set_ylabel("mean squared error (log scale)")
+ax.legend()
+plt.show()
+=== md
+Training error keeps falling as the curve gets bendier: more bends, more points hit. Validation error falls at first, because a straight line was too simple (that's **underfitting**), then climbs once the curve starts memorising noise. The best model sits at the bottom of the validation curve.
+## 7. Your turn: choose the best degree
+`np.argmin(val_errors)` gives the *position* of the smallest validation error. Use that position to look up the matching degree in `degrees`, and store it in `best_degree`.
+=== task
+# your code here
+best_degree = None
+=== solution
+best_degree = degrees[np.argmin(val_errors)]
+=== code
+bp.check_best_degree(best_degree, degrees, val_errors)
+=== md
+## 8. Why we still need a test set
+We used the validation points to *choose* the degree, so they helped pick the winner. Their score is now a little too hopeful, like marking your own homework. That's why a careful project keeps three sets:
+- **Training set:** the model learns from it.
+- **Validation set:** you compare models and choose with it.
+- **Test set:** locked away until the very end, then used once for an honest final score.
+
+The experiment notebook shows how badly you can fool yourself when you skip this.
+## 9. When accuracy lies
+Back to penguins. Suppose the job is to find Chinstraps, the rarest species here. A lazy model that answers "not Chinstrap" for every penguin is still right most of the time. Run this.
+=== code
+is_chinstrap = (y_test == "Chinstrap").to_numpy()
+lazy = np.zeros(len(y_test), dtype=bool)  # never says Chinstrap
+print(f"Chinstraps in the test set: {is_chinstrap.sum()} of {len(y_test)}")
+print(f"lazy model accuracy: {(lazy == is_chinstrap).mean():.2f}")
+=== md
+High accuracy, and it never finds a single Chinstrap. Two better scores look only at what we care about. First, sort the guesses into three groups:
+- **True positives (tp):** it said Chinstrap, and it was one.
+- **False positives (fp):** it said Chinstrap, but it wasn't (a false alarm).
+- **False negatives (fn):** it was a Chinstrap, but the model missed it.
+
+Then **precision** = tp / (tp + fp): when the model says Chinstrap, how often is it right? And **recall** = tp / (tp + fn): of the real Chinstraps, how many did it find?
+## 10. Your turn: precision and recall
+Write both functions. Each one is a single line after `return`.
+=== task
+# your code here
+def precision(tp, fp):
+    return None
+
+def recall(tp, fn):
+    return None
+=== solution
+def precision(tp, fp):
+    return tp / (tp + fp)
+
+def recall(tp, fn):
+    return tp / (tp + fn)
+=== code
+bp.check_precision_recall(precision, recall)
+=== md
+Whatever you got above, the next cell defines the standard versions (they also handle 0 / 0, which happens when a model never says yes). Then it scores a real model, logistic regression from Module 04, on finding Chinstraps, next to the lazy one.
+=== code
+from sklearn.linear_model import LogisticRegression
+
+def precision(tp, fp):
+    return tp / (tp + fp) if tp + fp else 0.0
+
+def recall(tp, fn):
+    return tp / (tp + fn) if tp + fn else 0.0
+
+model = LogisticRegression(max_iter=1000).fit(X_train, y_train == "Chinstrap")
+said = model.predict(X_test)
+tp, fp, fn = (said & is_chinstrap).sum(), (said & ~is_chinstrap).sum(), (~said & is_chinstrap).sum()
+print(f"model: precision {precision(tp, fp):.2f}, recall {recall(tp, fn):.2f}, accuracy {(said == is_chinstrap).mean():.2f}")
+print(f"lazy:  precision {precision(0, 0):.2f}, recall {recall(0, is_chinstrap.sum()):.2f}")
+=== md
+## You built this
+The overfitting curve is how you catch a model memorising, so it's worth keeping. The dotted line marks the degree the validation set chose. Click the **Download** link under the cell to save it.
+=== code
+best = degrees[int(np.argmin(val_errors))]
+fig, ax = plt.subplots()
+ax.plot(degrees, train_errors, marker="o", label="training error")
+ax.plot(degrees, val_errors, marker="s", linestyle="--", label="validation error")
+ax.axvline(best, color="grey", linestyle=":", label=f"chosen: degree {best}")
+ax.set_yscale("log")
+ax.set_title("Catching a model memorising")
+ax.set_xlabel("degree (how bendy the curve is)")
+ax.set_ylabel("mean squared error (log scale)")
+ax.legend()
+plt.show()
+bp.save_figure(fig, "m05_overfitting.png")
+=== md
+## Recap
+- **Overfitting:** a model fits its training examples, noise and all, and does worse on new ones. A perfect training score is a warning sign, not a prize.
+- **Underfitting:** a model too simple to follow the real pattern.
+- Use a **validation set** to choose between models, and keep a **test set** for one final, honest score.
+- When one group is rare, accuracy can lie. **Precision** asks how often a "yes" is right; **recall** asks how many real yeses were found.
