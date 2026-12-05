@@ -36,6 +36,10 @@ def _call(fn, *args):
     # run learner fn; ret (val, err msg)
     try:
         return fn(*args), None
+    except NameError as e:
+        name = getattr(e, "name", None) or str(e)
+        return None, (f"NameError: `{name}` is used in your function before it's made. make it first, "
+                      f"with = or a loop like `for {name} in ...:`. if it comes from an earlier cell, run the cells above.")
     except Exception as e:
         return None, f"{type(e).__name__}: {e}"
 

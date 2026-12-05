@@ -319,3 +319,13 @@ def test_module_08(capsys):
     assert "0 to 1" in hint(capsys, bp.check_drawing, lambda d: [16 if c == "#" else 0 for row in d.split() for c in row])
     assert "8 rows" in hint(capsys, bp.check_drawing, lambda d: [[1 if c == "#" else 0 for c in row] for row in d.split()])
     assert "64" in hint(capsys, bp.check_drawing, lambda d: [1 if c == "#" else 0 for c in d])
+
+
+def test_name_error_inside_fn(capsys):
+    def flatten(image):
+        pixels = []
+        for row in image:
+            pixels.append(value)  # noqa: F821
+        return pixels
+    out = hint(capsys, bp.check_flatten, flatten)
+    assert "`value`" in out and "for value in" in out
