@@ -13,6 +13,7 @@ __all__ = [
     "check_poly_error", "check_best_degree", "check_precision_recall",
     "check_my_rule", "check_gini", "check_split_score", "check_vote",
     "check_relu", "check_neuron", "check_band_net", "check_n_params",
+    "check_flatten", "check_closest", "check_drawing",
 ]
 
 
@@ -645,3 +646,69 @@ def check_n_params(fn):
         if got != want:
             return _hint(f"n_params({sizes}) should be {want}. between each pair of layers: a × b weights, plus b biases.")
     return _ok("33 numbers for the lab's network. big language models have billions, but each one is the same kind of number.")
+
+
+# --- module 08 ---
+
+def check_flatten(fn):
+    import numpy as np
+    for grid, want in (([[1, 2, 3], [4, 5, 6]], [1, 2, 3, 4, 5, 6]), (np.arange(64).reshape(8, 8), list(range(64)))):
+        got, err = _call(fn, grid)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if got is None:
+            return _hint("flatten gave back None. end it with return pixels.")
+        a = np.asarray(got, dtype=object)
+        if a.ndim != 1:
+            return _hint("that's still a grid. add each value on its own, so you get one long list.")
+        if len(a) == len(want) and list(a) == list(np.asarray(want).reshape(len(grid), -1).T.ravel()) and list(a) != list(want):
+            return _hint("you've gone down the columns. go along each row first: the whole first row, then the second.")
+        if list(a) != list(want):
+            return _hint(f"flatten({np.asarray(grid).tolist()}) should start {list(want)[:6]}: every value, row by row.")
+    return _ok("64 numbers in a row. to a model, that's all a picture is.")
+
+
+def check_closest(fn):
+    import numpy as np
+    rng = np.random.default_rng(8)
+    averages = rng.random((10, 64))
+    for k in (3, 0, 9, 6):
+        pixels = averages[k] + rng.normal(0, 0.05, 64)
+        got, err = _call(fn, pixels, averages)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if got is None:
+            return _hint("closest_average gave back None. return the position of the smallest distance.")
+        d = ((averages - pixels) ** 2).sum(axis=1)
+        if got == int(np.argmax(d)) and got != k:
+            return _hint("that's the farthest average. use np.argmin to find the smallest distance.")
+        if isinstance(got, (float, np.floating)) and not float(got).is_integer():
+            return _hint("that looks like a distance. return its position (np.argmin), which is the digit.")
+        if got != k:
+            return _hint(f"this image is closest to the average {k}, but you said {got}. distance = ((pixels - avg) ** 2).sum().")
+    return _ok("closest average wins. no training loop at all, and it still reads most digits.")
+
+
+def check_drawing(fn):
+    rows = ["..##....", ".#..#...", "....#...", "...#....", "..#.....", ".####...", "........", "........"]
+    drawing = "\n" + "\n".join(rows) + "\n"  # like a triple-quoted string
+    want = [1 if c == "#" else 0 for c in "".join(rows)]
+    got, err = _call(fn, drawing)
+    if err:
+        return _hint(f"your function crashed: {err}")
+    if got is None:
+        return _hint("drawing_to_pixels gave back None. end it with return pixels.")
+    a = list(got)
+    if len(a) == 8:
+        return _hint("that's 8 rows. add every character to one list, so you get 64 numbers.")
+    if len(a) != 64:
+        return _hint(f"expected 64 numbers but got {len(a)}. loop over drawing.split(), which skips the line breaks.")
+    if None in a:
+        return _hint('some pixels are still None. append 1 for "#" and 0 for ".".')
+    if a == [1 - v for v in want]:
+        return _hint('it\'s inside out: "#" is ink, so it should be 1, and "." should be 0.')
+    if a == [16 * v for v in want]:
+        return _hint("the lab's pixels go from 0 to 1, not 0 to 16, so use 1 for ink.")
+    if a != want:
+        return _hint('every "#" should become 1 and every "." 0, row by row.')
+    return _ok("your drawing is 64 numbers now, the same shape as every digit the network learned from.")

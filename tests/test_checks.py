@@ -300,3 +300,22 @@ def test_module_07(capsys):
         return sum(a * b + b for a, b in zip(sizes, sizes[1:]))
     assert ok(capsys, bp.check_n_params, n_params)
     assert "bias" in hint(capsys, bp.check_n_params, lambda s: sum(a * b for a, b in zip(s, s[1:])))
+
+
+def test_module_08(capsys):
+    import numpy as np
+    assert ok(capsys, bp.check_flatten, lambda g: [v for row in g for v in row])
+    assert "grid" in hint(capsys, bp.check_flatten, lambda g: [list(r) for r in g])
+    assert "columns" in hint(capsys, bp.check_flatten, lambda g: [v for col in zip(*g) for v in col])
+    closest = lambda p, a: int(np.argmin(((np.asarray(a) - p) ** 2).sum(axis=1)))
+    assert ok(capsys, bp.check_closest, closest)
+    assert "farthest" in hint(capsys, bp.check_closest, lambda p, a: int(np.argmax(((a - p) ** 2).sum(axis=1))))
+    assert "distance" in hint(capsys, bp.check_closest, lambda p, a: float(((a - p) ** 2).sum(axis=1).min()))
+
+    def draw(d):
+        return [1 if c == "#" else 0 for row in d.split() for c in row]
+    assert ok(capsys, bp.check_drawing, draw)
+    assert "inside out" in hint(capsys, bp.check_drawing, lambda d: [0 if c == "#" else 1 for row in d.split() for c in row])
+    assert "0 to 1" in hint(capsys, bp.check_drawing, lambda d: [16 if c == "#" else 0 for row in d.split() for c in row])
+    assert "8 rows" in hint(capsys, bp.check_drawing, lambda d: [[1 if c == "#" else 0 for c in row] for row in d.split()])
+    assert "64" in hint(capsys, bp.check_drawing, lambda d: [1 if c == "#" else 0 for c in d])
