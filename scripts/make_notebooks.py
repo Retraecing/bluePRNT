@@ -27,7 +27,10 @@ def parse(text):
 def badge(path):
     url = f"https://colab.research.google.com/github/{REPO}/blob/main/{path}"
     # text link, not the badge image: the image would be a 3rd-party req inside jupyterlite
-    return f"[Open in Colab]({url}) (optional; Colab needs a Google account)"
+    howto = ("**How to use this notebook:** click a grey code cell and press **Shift + Enter** to run it. "
+             "To change code, click inside the cell and type. To write in a text cell like this one, double-click it, "
+             "type, then press Shift + Enter. Start with the first cell, it loads the course helpers.")
+    return f"{howto}\n\n[Open in Colab]({url}) (optional, needs a Google account)"
 
 
 def build(blocks, path, solutions):
@@ -35,7 +38,7 @@ def build(blocks, path, solutions):
     for i, (kind, body) in enumerate(blocks):
         if kind == "md":
             if not any(c.cell_type == "markdown" for c in cells):
-                body = body.replace("\n", f"\n\n{badge(path)}\n", 1) if "\n" in body else f"{body}\n\n{badge(path)}"
+                body = body.replace("\n", f"\n\n{badge(path)}\n\n", 1) if "\n" in body else f"{body}\n\n{badge(path)}"
             cells.append(nbf.v4.new_markdown_cell(body))
         elif kind == "code":
             cells.append(nbf.v4.new_code_cell(body))

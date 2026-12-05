@@ -48,7 +48,7 @@ model = KNeighborsClassifier(n_neighbors=5).fit(df[bp.PENGUIN_FEATURES], df["spe
 model.predict([[45.0, 15.0, 215.0]])
 ```
 
-Change the three numbers (bill length, bill depth, flipper length) and see how the guess changes.
+Click **Start the Python console**, then edit the code in the box and press **Shift + Enter** to run it. Change the three numbers (bill length, bill depth, flipper length) and see how the guess changes.
 
 ## Lab (guided)
 

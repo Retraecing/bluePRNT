@@ -48,7 +48,7 @@ df = bp.load_penguins()
 df.groupby("species")["flipper_length_mm"].mean()
 ```
 
-Try changing `"flipper_length_mm"` to `"body_mass_g"`, or `.mean()` to `.max()`.
+Click **Start the Python console**, then edit the code in the box and press **Shift + Enter** to run it. Try changing `"flipper_length_mm"` to `"body_mass_g"`, or `.mean()` to `.max()`.
 
 ## Lab (guided)
 

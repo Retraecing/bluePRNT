@@ -50,6 +50,7 @@ jupyterlite_config = "jupyter_lite_config.json"
 jupyterlite_dir = str(Path(__file__).parent)
 jupyterlite_contents = ["../notebooks/*.ipynb"]  # lab urls: lite/lab/index.html?path=NN_lab.ipynb
 replite_show_banner = False
+replite_auto_execute = False  # code lands in the editable prompt; learner edits, then shift+enter runs it
 
 # --- short links: blueprnt.tech/<key> ---
 redirects = {

@@ -37,8 +37,8 @@ The labs open in **JupyterLite**: Jupyter running inside your browser.
 
 1. **File browser:** your notebooks and saved pictures. Right-click a file to download it.
 2. **Run button** (▶): runs the selected cell. The shortcut is **Shift + Enter**.
-3. **Text cells** explain what to do. Read them first.
-4. **Code cells** hold Python. Click inside to edit.
+3. **Text cells** explain what to do. To write in one (you'll do this for predictions in the experiments), double-click it, type, then press **Shift + Enter**.
+4. **Code cells** hold Python. Click inside one and just start typing to change it, then press **Shift + Enter** to run it.
 5. **Output** appears under the cell after it runs.
 
 Useful shortcuts:
@@ -56,7 +56,9 @@ Useful shortcuts:
 
 ## Try it
 
-Run the code below, then change it. Try another list of numbers, or misspell `print` and see what happens.
+Click **Start the Python console** and give it a few seconds. The code appears in an editable box: click into it, change anything you like, then press **Shift + Enter** to run it. The result shows up above the box, and your code stays put, so you can tweak it and run it again as often as you want.
+
+Some ideas: try another list of numbers, or misspell `print` and see what happens.
 
 ```{replite}
 :kernel: python

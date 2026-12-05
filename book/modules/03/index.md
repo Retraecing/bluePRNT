@@ -41,7 +41,7 @@ for step in range(6):
     print(step, round(w, 3))
 ```
 
-This walks downhill on the loss (w - 3)², whose bottom is at w = 3. Change the learning rate `0.2` to `0.9`, then to `1.1`. What happens?
+Click **Start the Python console**, then edit the code in the box and press **Shift + Enter** to run it. This code walks downhill on the loss (w - 3)², whose bottom is at w = 3. Change the learning rate `0.2` to `0.9`, then to `1.1`. What happens?
 
 ## Lab (guided)
 
