@@ -112,6 +112,8 @@ Swap `bill_depth_mm` for `flipper_length_mm` and redo the lab. Does the boundary
 
 Logistic regression's score is z = w₁ × bill length + w₂ × bill depth + b, the same kind of formula as the line in Module 03, just with two inputs. After fitting, the numbers are in `model.coef_` (w₁ and w₂) and `model.intercept_` (b). The boundary is where z = 0. Rearrange that to get bill depth = −(w₁ × bill length + b) / w₂, then plot it on top of `bp.plot_boundary` and check it lands exactly on the black line. Training uses a loss called log loss, which punishes confident wrong guesses much harder than unsure ones.
 
+<div class="formula"><p class="eq">z = w₁ × bill length + w₂ × bill depth + b</p><p class="eq">boundary: bill depth = −(w₁ × bill length + b) / w₂</p><p class="where">where <em>w₁, w₂</em> are <code>model.coef_</code>, <em>b</em> is <code>model.intercept_</code>, and <em>z</em> is the score the sigmoid turns into a probability.</p></div>
+
 ### Recap
 
 - A **classifier** sorts examples into groups, and its **decision boundary** is where its guess switches.
