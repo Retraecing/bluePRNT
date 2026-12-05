@@ -346,3 +346,4 @@ ol.steps strong { display: block; font-weight: 600; }
 .bd-article figure.result img { width: 100%; border: 1px solid #dcc39c; background: var(--bp-sheet); }
 .bd-article figure.result figcaption { font-size: 0.85rem; color: var(--bp-ink-2); margin-top: 0.4rem; }
 .bd-article section:target > h3, .bd-article section:target > h2 { background: none; }  /* no highlight band on jump links */
+.bd-search-container { padding: 1.5rem 1.75rem; }  /* search page: keep results off the sheet edges */
