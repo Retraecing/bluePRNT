@@ -48,9 +48,10 @@ html_last_updated_fmt = None
 # --- jupyterlite: self-hosted pyodide + local wheels (scripts/build_lite_assets.py) ---
 jupyterlite_config = "jupyter_lite_config.json"
 jupyterlite_dir = str(Path(__file__).parent)
-jupyterlite_contents = ["../notebooks/*.ipynb"]  # lab urls: lite/lab/index.html?path=NN_lab.ipynb
+jupyterlite_contents = ["../notebooks/*.ipynb"]  # lab urls: lite/notebooks/index.html?path=NN_lab.ipynb (single-notebook view)
 replite_show_banner = False
 replite_auto_execute = False  # code lands in the editable prompt; learner edits, then shift+enter runs it
+replite_prompt_cell_position = "top"  # code box on top, results underneath: same shape as a notebook cell
 
 # --- short links: blueprnt.tech/<key> ---
 redirects = {

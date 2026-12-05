@@ -37,9 +37,11 @@ The data: the [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/) 
 
 ## Try it
 
+**How to use the console:** click **Start the Python console** and give Python a few seconds to load (up to a minute the first time). The code appears in the box at the top. Click into the box to change anything, then press **Shift + Enter** to run it. The result appears under the box, and your code stays there so you can change it and run it again.
+
 ```{replite}
 :kernel: python
-:height: 300px
+:height: 440px
 :prompt: Start the Python console
 
 %pip install -q blueprnt
@@ -48,20 +50,20 @@ df = bp.load_penguins()
 df.groupby("species")["flipper_length_mm"].mean()
 ```
 
-Click **Start the Python console**, then edit the code in the box and press **Shift + Enter** to run it. Try changing `"flipper_length_mm"` to `"body_mass_g"`, or `.mean()` to `.max()`.
+Try changing `"flipper_length_mm"` to `"body_mass_g"`, or `.mean()` to `.max()`.
 
 ## Lab (guided)
 
 You'll load the penguins, find and remove the missing values, then make a histogram, a scatter plot and a bar chart.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=01_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p><a class="lab-button" href="../../lite/notebooks/index.html?path=01_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">First time? Your browser downloads Python once (about 50 MB), so give it a minute. It's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>.</p>
 
 ## Experiment (open-ended)
 
 **Which single measurement best separates the species?** Predict first, then score each measurement with a simple "closest average" rule.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=01_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p><a class="lab-button" href="../../lite/notebooks/index.html?path=01_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 
 ## Check yourself
 
@@ -118,7 +120,7 @@ Look at `df.describe()`. The **standard deviation** (`std`) measures how spread 
 
 ## You built this
 
-The lab saves your scatter plot as `m01_penguins.png`. Right-click it in the JupyterLite file browser to download it.
+The lab saves your scatter plot as `m01_penguins.png`. Click the **Download** link under that cell to keep it.
 
 ## Finished?
 

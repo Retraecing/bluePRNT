@@ -35,9 +35,11 @@ Then we measure {term}`accuracy` on the test set and compare it with a {term}`ba
 
 ## Try it
 
+**How to use the console:** click **Start the Python console** and give Python a few seconds to load (up to a minute the first time). The code appears in the box at the top. Click into the box to change anything, then press **Shift + Enter** to run it. The result appears under the box, and your code stays there so you can change it and run it again.
+
 ```{replite}
 :kernel: python
-:height: 300px
+:height: 440px
 :prompt: Start the Python console
 
 %pip install -q blueprnt
@@ -48,20 +50,20 @@ model = KNeighborsClassifier(n_neighbors=5).fit(df[bp.PENGUIN_FEATURES], df["spe
 model.predict([[45.0, 15.0, 215.0]])
 ```
 
-Click **Start the Python console**, then edit the code in the box and press **Shift + Enter** to run it. Change the three numbers (bill length, bill depth, flipper length) and see how the guess changes.
+Change the three numbers (bill length, bill depth, flipper length) and see how the guess changes.
 
 ## Lab (guided)
 
 You'll split the data, fit a kNN model, measure its accuracy and compare it with a baseline. Spoiler: the model scores about 0.99 on the test set, while always guessing the most common species gets 0.50.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=02_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/02_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p><a class="lab-button" href="../../lite/notebooks/index.html?path=02_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/02_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">First time? Your browser downloads Python once (about 50 MB), so give it a minute. It's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>.</p>
 
 ## Experiment (open-ended)
 
 **How does k change accuracy?** Try every k from 1 to 60 and plot training and test accuracy.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=02_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/02_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p><a class="lab-button" href="../../lite/notebooks/index.html?path=02_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/02_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 
 ## Check yourself
 

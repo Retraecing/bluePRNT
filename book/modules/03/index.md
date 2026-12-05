@@ -29,9 +29,11 @@ The data in this module is made up from the rule y = 3x + 4, plus random {term}`
 
 ## Try it
 
+**How to use the console:** click **Start the Python console** and give Python a few seconds to load (up to a minute the first time). The code appears in the box at the top. Click into the box to change anything, then press **Shift + Enter** to run it. The result appears under the box, and your code stays there so you can change it and run it again.
+
 ```{replite}
 :kernel: python
-:height: 300px
+:height: 440px
 :prompt: Start the Python console
 
 w = 0.0
@@ -41,20 +43,20 @@ for step in range(6):
     print(step, round(w, 3))
 ```
 
-Click **Start the Python console**, then edit the code in the box and press **Shift + Enter** to run it. This code walks downhill on the loss (w - 3)², whose bottom is at w = 3. Change the learning rate `0.2` to `0.9`, then to `1.1`. What happens?
+This code walks downhill on the loss (w - 3)², whose bottom is at w = 3. Change the learning rate `0.2` to `0.9`, then to `1.1`. What happens?
 
 ## Lab (guided)
 
 You'll write a loss function, then the two lines of gradient descent, and watch a line fit itself. After 1,000 steps it lands on w = 2.92, b = 5.04, which is exactly what the formula gives.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=03_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p><a class="lab-button" href="../../lite/notebooks/index.html?path=03_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">First time? Your browser downloads Python once (about 50 MB), so give it a minute. It's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>.</p>
 
 ## Experiment (open-ended)
 
 **Learning rate: too small, too big, just right.** Train with learning rates of 0.001, 0.02 and 0.03 and plot the loss after every step.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=03_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p><a class="lab-button" href="../../lite/notebooks/index.html?path=03_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 
 ## Check yourself
 

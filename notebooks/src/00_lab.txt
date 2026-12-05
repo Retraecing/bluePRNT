@@ -101,7 +101,7 @@ ax.set_ylabel("temperature (°C)")
 plt.show()
 === md
 ## You built this
-Save your chart as a picture. It appears in the file browser on the left; right-click it to download.
+Save your chart as a picture. A **Download** link appears under the cell: click it to keep the picture.
 === code
 bp.save_figure(fig, "m00_my_first_chart.png")
 === md

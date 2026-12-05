@@ -27,7 +27,7 @@ jobs:
       - name: pkg + notebook standards + solutions pass checks
         run: pytest -q tests
       - name: run every notebook top to bottom
-        run: pytest -q --nbmake notebooks solutions
+        run: pytest -q --nbmake --nbmake-kernel=python3 notebooks solutions
 
   build:
     runs-on: ubuntu-latest

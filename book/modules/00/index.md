@@ -32,14 +32,16 @@ You only need five ideas for now:
 The labs open in **JupyterLite**: Jupyter running inside your browser.
 
 ```{image} ../../_static/fig/m00_jupyterlite.png
-:alt: Screenshot of a lab open in JupyterLite. Numbered labels mark 1 the file browser on the left, 2 the Run button in the toolbar, 3 a text cell, 4 a code cell, and 5 the output under it.
+:alt: Screenshot of a lab open in JupyterLite. Numbered labels mark 1 the Run button in the toolbar, 2 the Python (Pyodide) status at the top right, 3 a text cell, 4 a code cell that has run, and 5 its output underneath.
 ```
 
-1. **File browser:** your notebooks and saved pictures. Right-click a file to download it.
-2. **Run button** (▶): runs the selected cell. The shortcut is **Shift + Enter**.
+1. **Run button** (▶): runs the selected cell. The shortcut is **Shift + Enter**.
+2. **Python status:** it says **Python (Pyodide)**. While Python is busy the circle next to it is filled; when it's empty, Python is ready for the next cell.
 3. **Text cells** explain what to do. To write in one (you'll do this for predictions in the experiments), double-click it, type, then press **Shift + Enter**.
-4. **Code cells** hold Python. Click inside one and just start typing to change it, then press **Shift + Enter** to run it.
+4. **Code cells** hold Python. Click inside one and just start typing to change it, then press **Shift + Enter** to run it. The brackets on the left show `[*]` while it runs and a number like `[2]` when it's done.
 5. **Output** appears under the cell after it runs.
+
+Start at the top and run the cells in order. The first grey cell, just under the title, loads the course helpers: run it first and wait until it prints `ready`.
 
 Useful shortcuts:
 
@@ -56,13 +58,13 @@ Useful shortcuts:
 
 ## Try it
 
-Click **Start the Python console** and give it a few seconds. The code appears in an editable box: click into it, change anything you like, then press **Shift + Enter** to run it. The result shows up above the box, and your code stays put, so you can tweak it and run it again as often as you want.
+Click **Start the Python console** and give Python a few seconds to load (up to a minute the first time). The code appears in the box at the top. Click into the box to change anything, then press **Shift + Enter** to run it. The result appears under the box, and your code stays there so you can change it and run it again.
 
 Some ideas: try another list of numbers, or misspell `print` and see what happens.
 
 ```{replite}
 :kernel: python
-:height: 280px
+:height: 440px
 :prompt: Start the Python console
 
 temps = [18, 21, 19, 24]
@@ -75,14 +77,14 @@ print("days:", len(temps))
 
 You'll write a tiny program, one small step at a time. After each "your turn" cell there's a check that tells you if you've got it, and gives you a hint if not.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=00_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p><a class="lab-button" href="../../lite/notebooks/index.html?path=00_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">First time? Your browser downloads Python once (about 50 MB), so give it a minute. It's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>.</p>
 
 ## Experiment (open-ended)
 
 **Break code on purpose.** You get six broken bits of code. Run each one, read the error message, and fix it. Reading errors calmly is a real skill, and this is where you practise it.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=00_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p><a class="lab-button" href="../../lite/notebooks/index.html?path=00_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 
 ## Check yourself
 
@@ -140,7 +142,7 @@ Python has a shortcut for building lists, called a *list comprehension*: `[t * 2
 
 ## You built this
 
-The lab ends by saving your chart as `m00_my_first_chart.png`. Find it in the JupyterLite file browser, right-click it and choose **Download**.
+The lab ends by saving your chart as `m00_my_first_chart.png`. Click the **Download** link under that cell to keep it.
 
 ## Finished?
 

@@ -19,9 +19,20 @@ def style():
 
 
 def save_figure(fig, filename):
-    # save png next to the notebook; in jupyterlite it lands in the file browser
+    # save png next to the notebook + show a one-click download link (data url: no server, works offline)
+    import base64, io
+    from html import escape
+
     fig.savefig(filename, dpi=150, bbox_inches="tight")
-    print(f"saved {filename}. find it in the file browser on the left, then right-click > download.")
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=150, bbox_inches="tight")
+    href = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+    try:
+        from IPython.display import HTML, display
+        display(HTML(f'<a download="{escape(filename)}" href="{href}">Download {escape(filename)}</a>'))
+    except ImportError:  # plain python: the file is saved, nothing to click
+        pass
+    print(f"saved {filename}.")
     return filename
 
 

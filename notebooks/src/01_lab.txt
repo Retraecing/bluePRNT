@@ -97,7 +97,7 @@ means = df_clean.groupby("species")["body_mass_g"].mean()
 bp.check_mean_mass(means, df_clean)
 === md
 ## You built this
-Save your scatter plot. It appears in the file browser on the left; right-click it to download.
+Save your scatter plot. Click the **Download** link under the cell to keep it.
 === code
 bp.save_figure(fig2, "m01_penguins.png")
 === md

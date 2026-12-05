@@ -11,11 +11,16 @@ import nbformat as nbf
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "Retraecing/BluePRNT"
-SETUP = '''# run me first: this loads the course helpers (about 20 seconds the first time)
-import sys, subprocess
-if sys.platform == "emscripten": await __import__("piplite").install("blueprnt")
-elif "google.colab" in sys.modules: subprocess.run(["pip", "install", "-q", "git+https://github.com/{repo}"])
-import blueprnt as bp; bp.style()'''.format(repo=REPO)
+SETUP = '''# run this cell first: it loads the course helpers (about 20 seconds the first time)
+import sys
+if sys.platform == "emscripten":  # jupyterlite, in the browser
+    await __import__("piplite").install("blueprnt")
+elif "google.colab" in sys.modules:  # colab
+    import subprocess
+    subprocess.run(["pip", "install", "-q", "git+https://github.com/{repo}"])
+import blueprnt as bp
+bp.style()
+print("ready")'''.format(repo=REPO)
 
 
 def parse(text):
@@ -27,19 +32,24 @@ def parse(text):
 def badge(path):
     url = f"https://colab.research.google.com/github/{REPO}/blob/main/{path}"
     # text link, not the badge image: the image would be a 3rd-party req inside jupyterlite
-    howto = ("**How to use this notebook:** click a grey code cell and press **Shift + Enter** to run it. "
-             "To change code, click inside the cell and type. To write in a text cell like this one, double-click it, "
-             "type, then press Shift + Enter. Start with the first cell, it loads the course helpers.")
+    howto = ("**How to use this notebook:** run the cells in order, from the top. To run a cell, click it and press "
+             "**Shift + Enter**, or click the ▶ button in the toolbar. While a cell runs you'll see `[*]` beside it; "
+             "when it's done, a number appears and any result shows underneath. To change code, click inside a grey cell and type. "
+             "To write in a text cell, double-click it, type, then press Shift + Enter. "
+             "If something goes wrong, choose **Kernel > Restart Kernel and Run All Cells**.")
     return f"{howto}\n\n[Open in Colab]({url}) (optional, needs a Google account)"
 
 
 def build(blocks, path, solutions):
-    cells = [nbf.v4.new_code_cell(SETUP)]
+    cells = []
     for i, (kind, body) in enumerate(blocks):
         if kind == "md":
-            if not any(c.cell_type == "markdown" for c in cells):
+            first = not cells
+            if first:
                 body = body.replace("\n", f"\n\n{badge(path)}\n\n", 1) if "\n" in body else f"{body}\n\n{badge(path)}"
             cells.append(nbf.v4.new_markdown_cell(body))
+            if first:  # title + how-to come first, then the setup cell: the page opens with words, not code
+                cells.append(nbf.v4.new_code_cell(SETUP))
         elif kind == "code":
             cells.append(nbf.v4.new_code_cell(body))
         elif kind == "task" and not (solutions and i + 1 < len(blocks) and blocks[i + 1][0] == "solution"):
@@ -48,7 +58,7 @@ def build(blocks, path, solutions):
             cells.append(nbf.v4.new_code_cell(body, metadata={"tags": ["solution"]}))
     nb = nbf.v4.new_notebook(cells=cells)
     nb.metadata.update({
-        "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
+        "kernelspec": {"name": "python", "display_name": "Python (Pyodide)", "language": "python"},  # jupyterlite's name; "python3" pops a select-kernel dialog
         "language_info": {"name": "python"},
     })
     return nb

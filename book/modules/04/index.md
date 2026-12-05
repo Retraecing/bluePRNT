@@ -25,9 +25,11 @@ The model guesses whichever species is more likely, so the boundary is exactly w
 
 ## Try it
 
+**How to use the console:** click **Start the Python console** and give Python a few seconds to load (up to a minute the first time). The code appears in the box at the top. Click into the box to change anything, then press **Shift + Enter** to run it. The result appears under the box, and your code stays there so you can change it and run it again.
+
 ```{replite}
 :kernel: python
-:height: 300px
+:height: 440px
 :prompt: Start the Python console
 
 import math
@@ -38,20 +40,20 @@ for score in [-4, -1, 0, 1, 4]:
     print(score, round(sigmoid(score), 3))
 ```
 
-Click **Start the Python console**, then edit the code in the box and press **Shift + Enter** to run it. Try a score of 10, or -10. How close to 1 and 0 does it get?
+Try a score of 10, or -10. How close to 1 and 0 does it get?
 
 ## Lab (guided)
 
 You'll draw your own boundary with two sliders, write the sigmoid, then let logistic regression find the line. It gets 0.98 on the test penguins, while always guessing the more common species gets 0.70. Can your hand-drawn line get close?
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=04_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/04_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p><a class="lab-button" href="../../lite/notebooks/index.html?path=04_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/04_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">First time? Your browser downloads Python once (about 50 MB), so give it a minute. It's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>.</p>
 
 ## Experiment (open-ended)
 
 **When the groups overlap.** Make two clouds of points, slide them closer and closer together, and watch what happens to the best accuracy a straight line can get.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=04_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/04_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p><a class="lab-button" href="../../lite/notebooks/index.html?path=04_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/04_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 
 ## Check yourself
 

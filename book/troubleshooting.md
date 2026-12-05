@@ -2,10 +2,17 @@
 
 Something not working? Don't worry, most problems are fixed by one of the first three steps below.
 
+## Nothing happens when I run a cell
+
+- **Check Python is ready.** Top right of the lab it should say **Python (Pyodide)** with a small circle next to it. A filled circle means Python is busy; wait for it to empty.
+- **Use Shift + Enter, not just Enter.** Enter on its own adds a new line inside the cell. Shift + Enter runs it.
+- **Look at the brackets on the left of the cell.** `[*]` means it's still running. A number like `[3]` means it finished; any result is right under the cell.
+- **A box asks you to "Select Kernel"?** Pick **Python (Pyodide)** and click **Select**. If you chose "No Kernel" by mistake, use **Kernel > Change Kernel…** to fix it.
+
 ## The lab is stuck or acting strangely
 
 1. **Restart and run everything.** In the menu: **Kernel > Restart Kernel and Run All Cells**. It clears everything and runs each cell again from the top, which fixes a surprising amount.
-2. **Run the first cell first.** It loads the course helpers. If you see `NameError: name 'bp' is not defined`, that first cell just hasn't run yet.
+2. **Run the setup cell first.** It's the first grey cell, just under the title, and it loads the course helpers. Wait until it prints `ready`. If you see `NameError: name 'bp' is not defined`, that first cell just hasn't run yet.
 3. **Reload the page.** JupyterLite saves your edits in your browser, so reloading won't lose your work.
 
 ## The first load is slow
@@ -26,7 +33,7 @@ That's normal, and the hint is there to help: it tells you what to look at. Chan
 
 ## I want to start a lab over
 
-In JupyterLite, right-click the notebook in the file browser and choose **Delete**, then reopen the lab from the lesson page. You get a fresh copy.
+In the lab, choose **File > Open…** to see your files. Click the notebook once, then click the red **Delete** button. Reopen the lab from the lesson page and you get a fresh copy. Do this too if a lab looks different from what the lesson describes: you may have an older copy saved from before the lab was updated.
 
 ## The lab won't load at all
 
@@ -36,7 +43,7 @@ In JupyterLite, right-click the notebook in the file browser and choose **Delete
 
 ## Saving your work
 
-JupyterLite keeps your notebooks in this browser, on this device. To keep a copy, right-click the notebook in the file browser and choose **Download**. Heads-up: clearing your browser data deletes them.
+JupyterLite keeps your notebooks in this browser, on this device. To keep a copy, choose **File > Download** in the lab. Charts you save have their own **Download** link under the cell. Heads-up: clearing your browser data deletes them.
 
 ## Still stuck?
 

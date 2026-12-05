@@ -18,7 +18,9 @@ def test_notebooks_in_sync():
 @pytest.mark.parametrize("path", NBS, ids=lambda p: p.name)
 def test_standards(path):
     cells = nbformat.read(path, as_version=4).cells
-    assert cells[0].cell_type == "code" and "blueprnt" in cells[0].source  # setup first
+    # title + how-to first, then setup
+    assert cells[0].cell_type == "markdown" and "How to use this notebook" in cells[0].source
+    assert cells[1].cell_type == "code" and "blueprnt" in cells[1].source
     for i, c in enumerate(cells[1:], 1):
         if c.cell_type != "code":
             continue
