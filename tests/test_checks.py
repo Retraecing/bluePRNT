@@ -222,3 +222,9 @@ def test_extra_03_04(capsys):
     assert "intercept" in hint(capsys, bp.check_score, z - m.intercept_[0], m, X)
     assert ok(capsys, bp.check_log_loss, lambda p, c: -math.log(p if c else 1 - p))
     assert "minus" in hint(capsys, bp.check_log_loss, lambda p, c: math.log(p if c else 1 - p))
+
+
+def test_name_error_hint():
+    from blueprnt.hints import name_error_hint
+    assert "Run All Above" in name_error_hint("x")
+    assert "first code cell" in name_error_hint("bp")

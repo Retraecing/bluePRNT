@@ -36,7 +36,10 @@ def badge(path):
              "**Shift + Enter**, or click the ▶ button in the toolbar. While a cell runs you'll see `[*]` beside it; "
              "when it's done, a number appears and any result shows underneath. To change code, click inside a grey cell and type. "
              "To write in a text cell, double-click it, type, then press Shift + Enter. "
-             "If something goes wrong, choose **Kernel > Restart Kernel and Run All Cells**.")
+             "If something goes wrong, choose **Kernel > Restart Kernel and Run All Cells**.\n\n"
+             "**Coming back later, or reloaded the page?** Python forgets everything, even though old results still show. "
+             "Click the cell you want to carry on from and choose **Run > Run All Above Selected Cell** first. "
+             "Otherwise you'll see errors like `name 'x' is not defined` (`'bp'` means the first code cell hasn't run yet).")
     return f"{howto}\n\n[Open in Colab]({url}) (optional, needs a Google account)"
 
 

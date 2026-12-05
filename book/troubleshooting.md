@@ -21,7 +21,11 @@ The first time, your browser downloads Python (about 50 MB), which can take a mi
 
 ## "NameError: name '...' is not defined"
 
-You're using a name before the cell that creates it has run. Run the cells above it, in order. It's also worth checking the spelling: to Python, `Temps` and `temps` are different names.
+You're using a name before the cell that creates it has run. This happens most often when you come back to a lab or reload the page: your old results still show, but Python has forgotten everything.
+
+The fix: click the cell you want to carry on from, then choose **Run > Run All Above Selected Cell**. Then run your cell again. If the name is `bp`, run the first code cell at the top (the one that prints `ready`).
+
+It's also worth checking the spelling: to Python, `Temps` and `temps` are different names.
 
 ## "SyntaxError" or "IndentationError"
 
