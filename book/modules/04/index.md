@@ -2,7 +2,7 @@
 
 ```{admonition} At a glance
 :class: at-a-glance
-**Time:** about 2 hours · **Level:** beginner · **Prerequisites:** [Module 02](../02/index.md) (fit, predict, train/test split) and [Module 03](../03/index.md) (how a model learns its numbers)
+**Time:** about 2½ hours · **Level:** beginner · **Prerequisites:** [Module 02](../02/index.md) (fit, predict, train/test split) and [Module 03](../03/index.md) (how a model learns its numbers)
 
 **You'll build:** a boundary explorer where you drag a line with sliders to tell two penguin species apart, then a model that finds a better line by itself.
 ```
@@ -50,14 +50,14 @@ Try a score of 10, or -10. How close to 1 and 0 does it get?
 
 ### Lab (guided)
 
-You'll draw your own boundary with two sliders, write the sigmoid, then let logistic regression find the line. It gets 0.98 on the test penguins, while always guessing the more common species gets 0.70. Can your hand-drawn line get close?
+You'll draw your own boundary with two sliders, write the sigmoid, then let logistic regression find the line. It gets 0.98 on the test penguins, while always guessing the more common species gets 0.70. Can your hand-drawn line get close? Then you'll work out the model's score by hand, write the log loss it learns from, move the cut-off to trade one mistake for another, and sort all three species. Allow about 85 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=04_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/04_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
 
 ### Experiment (open-ended)
 
-**When the groups overlap.** Make two clouds of points, slide them closer and closer together, and watch what happens to the best accuracy a straight line can get.
+**When the groups overlap.** Make two clouds of points, slide them closer and closer together, and watch what happens to the best accuracy a straight line can get. Then test whether more data can beat overlap. Allow about 30 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=04_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/04_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab. Best after the lab: it builds on what you did there.</p>

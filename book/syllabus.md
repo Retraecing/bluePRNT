@@ -2,7 +2,7 @@
 
 There's no fixed schedule. Pick a pace that suits you, or ignore the weeks and go **self-paced**. Every lesson tells you roughly how long it takes.
 
-- **Standard:** 12 weeks at about 2 hours a week. One module a week, with the final project in week 12.
+- **Standard:** 12 weeks at about 2½ hours a week. One module a week, with the final project in week 12.
 - **Fast track:** about 6 weeks at 4 to 5 hours a week. Two modules a week.
 
 | Week (fast track) | Module | What you'll build | Status |

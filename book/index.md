@@ -13,14 +13,14 @@ html_theme.sidebar_secondary.remove: true
 
 <dl class="facts">
 <div><dt>Length</dt><dd>11 modules and a final project</dd></div>
-<div><dt>Time</dt><dd>About 2 hours a module, at your own pace</dd></div>
+<div><dt>Time</dt><dd>About 2½ hours a module, at your own pace</dd></div>
 <div><dt>Needs</dt><dd>A laptop or Chromebook with a web browser</dd></div>
 <div><dt>Cost</dt><dd>Free, with no account and no personal data</dd></div>
 </dl>
 
 ## The course
 
-Each module builds on the one before, so it's worth going in order. Modules 00 to 04 are ready now; we're writing the rest. The weeks assume about 2 hours a week, but there are no deadlines.
+Each module builds on the one before, so it's worth going in order. Modules 00 to 04 are ready now; we're writing the rest. The weeks assume about 2½ hours a week, but there are no deadlines.
 
 <div class="table-scroll">
 <table class="course">

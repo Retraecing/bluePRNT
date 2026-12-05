@@ -6,11 +6,11 @@ BluePRNT is a free, self-paced machine-learning course for high-school students 
 
 | Module | Time | Students build |
 |---|---|---|
-| [00 Your First Code](modules/00/index.md) | about 2 hours | A tiny program and a first chart, from zero coding experience |
-| [01 Data Is the Fuel](modules/01/index.md) | about 2 hours | An exploration of 344 real penguins with 3 charts |
-| [02 What Is a Model?](modules/02/index.md) | about 2 hours | A species guesser, checked against a simple baseline |
-| [03 Learning by Walking Downhill](modules/03/index.md) | about 2 hours | A line that learns its own slope by gradient descent, with no calculus |
-| [04 Drawing Boundaries](modules/04/index.md) | about 2 hours | A hand-drawn boundary with sliders, then logistic regression |
+| [00 Your First Code](modules/00/index.md) | about 2½ hours | A tiny program and a first chart, from zero coding experience |
+| [01 Data Is the Fuel](modules/01/index.md) | about 2½ hours | An exploration of 344 real penguins with 3 charts |
+| [02 What Is a Model?](modules/02/index.md) | about 2½ hours | A species guesser, checked against a simple baseline |
+| [03 Learning by Walking Downhill](modules/03/index.md) | about 2½ hours | A line that learns its own slope by gradient descent, with no calculus |
+| [04 Drawing Boundaries](modules/04/index.md) | about 2½ hours | A hand-drawn boundary with sliders, then logistic regression |
 
 We're writing Modules 05 to 10 and the final project now. The [syllabus](syllabus.md) shows the whole plan and what's ready.
 
@@ -18,7 +18,7 @@ We're writing Modules 05 to 10 and the final project now. The [syllabus](syllabu
 
 - **One lesson (about 1 to 2 class periods): Module 02 or 03.** In 02, students train their first model and learn why you test on data the model has never seen. In 03, they watch a model learn by gradient descent. If your class has never coded, start with Module 00.
 - **A 4-week unit: Modules 01 to 05.** Data, models, how models learn, boundaries, and testing honestly. Modules 01 to 04 are ready now; 05 is coming.
-- **Independent study or club track: the whole course.** About 2 hours a week. Students go at their own pace, and the [placement check](start-here.md) helps them pick where to start.
+- **Independent study or club track: the whole course.** About 2½ hours a week. Students go at their own pace, and the [placement check](start-here.md) helps them pick where to start.
 
 Every module has the same shape: a short lesson, a Python console right in the page, a guided lab, an open-ended experiment, and self-check questions with instant feedback. The labs check each step and give specific hints, so students can keep going without waiting for you.
 

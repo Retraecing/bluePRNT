@@ -2,7 +2,7 @@
 
 ```{admonition} At a glance
 :class: at-a-glance
-**Time:** about 2 hours · **Level:** beginner · **Prerequisites:** [Module 02](../02/index.md) (models, fit and predict). No calculus needed.
+**Time:** about 2½ hours · **Level:** beginner · **Prerequisites:** [Module 02](../02/index.md) (models, fit and predict). No calculus needed.
 
 **You'll build:** a line that fits itself to data, and a slider to replay every step of its learning.
 ```
@@ -57,14 +57,14 @@ This code walks downhill on the loss (w - 3)², whose bottom is at w = 3. Change
 
 ### Lab (guided)
 
-You'll write a loss function, then the two lines of gradient descent, and watch a line fit itself. After 1,000 steps it lands on w = 2.92, b = 5.04, which is exactly what the formula gives.
+You'll write a loss function, then the two lines of gradient descent, and watch a line fit itself. After 1,000 steps it lands on w = 2.92, b = 5.04, which is exactly what the formula gives. Along the way you'll check the gradient by nudging, read a learning curve, and finish by training on real penguin measurements. Allow about 85 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=03_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
 
 ### Experiment (open-ended)
 
-**Learning rate: too small, too big, just right.** Train with learning rates of 0.001, 0.02 and 0.03 and plot the loss after every step.
+**Learning rate: too small, too big, just right.** Train with learning rates of 0.001, 0.02 and 0.03 and plot the loss after every step. Then try different starting points, and trade steps against learning rate. Allow about 30 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=03_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab. Best after the lab: it builds on what you did there.</p>

@@ -5,7 +5,7 @@ Hi! BluePRNT teaches machine learning from the very beginning. There's nothing t
 ## What you need
 
 - A laptop or Chromebook with an up-to-date browser (Chrome, Edge, Firefox or Safari). You can read lessons on a phone, but the labs are fiddly on a small screen.
-- About 2 hours a week, give or take.
+- About 2½ hours a week, give or take.
 - That's it. You don't need to know how to code; Module 00 starts from zero.
 
 ## How each module works
