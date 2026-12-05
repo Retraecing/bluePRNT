@@ -107,7 +107,7 @@ You train the same network on the same data twice and get validation scores of 0
 
 ### Challenge (optional)
 
-In the lab, step 7, try `hidden_layer_sizes=(4, 4)`: two hidden layers of 4 neurons each. Use `n_params` to count its numbers first. Does it do better or worse than one layer of 8, which has a similar number?
+After finishing the lab, go back to step 7 and try `hidden_layer_sizes=(4, 4)`: two hidden layers of 4 neurons each. First use your `n_params` from step 9 to count its numbers: `n_params([2, 4, 4, 1])`. Does it do better or worse than one layer of 8, which has a similar number?
 
 ## Wrap up
 

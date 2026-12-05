@@ -79,8 +79,6 @@ The Module 00 lab starts with a full picture tour of the buttons and menus.
 
 Click **Start the Python console** and give Python a few seconds to load (up to a minute the first time). The code appears in the box at the top. Click into the box to change anything, then press **Shift + Enter** to run it. The result appears under the box, and your code stays there so you can change it and run it again.
 
-Some ideas: try another list of numbers, or misspell `print` and see what happens.
-
 ```{replite}
 :kernel: python
 :height: 440px
@@ -92,9 +90,11 @@ for t in temps:
 print("days:", len(temps))
 ```
 
+Add two more temperatures to the list, say `23` and `17`, and run it again. Which lines of the output change? Then misspell `print` as `pritn` and see what Python tells you.
+
 ### Lab (guided) – Your first code
 
-You'll write a tiny program, one small step at a time, then go further: make decisions with `if`, write your own version of `max`, and fix a classmate's buggy code. After each Allow about 85 minutes. "your turn" cell there's a check that tells you if you've got it, and gives you a hint if not.
+You'll write a tiny program, one small step at a time, then go further: make decisions with `if`, write your own version of `max`, and fix a classmate's buggy code. After each "your turn" cell there's a check that tells you if you've got it, and gives you a hint if not. Allow about 85 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=00_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab: come back here afterwards. First time? Your browser downloads Python once (about 50 MB), so give it a minute; it's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://mlblueprnt.org/forms/question/">anonymous question form</a>.</p>

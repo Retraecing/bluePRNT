@@ -46,7 +46,7 @@ for score in [-4, -1, 0, 1, 4]:
     print(score, round(sigmoid(score), 3))
 ```
 
-Try a score of 10, or -10. How close to 1 and 0 does it get?
+Add `10` and `-10` to the list of scores and run it again. How close to 1 and 0 does the sigmoid get?
 
 ### Lab (guided) – Drawing boundaries
 
