@@ -89,6 +89,7 @@ RESULT_ALT = {
     "03": "Forty points rising from left to right, with four lines: a flat dotted line at step 0, steeper lines at steps 10 and 50, and a solid line through the middle of the points at step 999.",
     "05": "Training error and validation error against curve bendiness from 1 to 12: training error keeps falling, validation error is lowest at degree 3 and higher for every bendier curve, and a dotted line marks degree 3 as chosen.",
     "06": "A decision tree drawn as boxes and arrows: the first question is flipper length at most 206.5 mm, then bill length on the left and bill depth on the right, ending in four leaves labelled Adelie, Chinstrap, Gentoo and Chinstrap, with test accuracy 0.98 in the title.",
+    "07": "Two rings of points, an inner ring and an outer ring, with a closed, many-sided boundary drawn around the inner ring by a network with 8 hidden neurons, and validation accuracy 1.00 in the title.",
     "04": "Adelie and Chinstrap penguins plotted by bill length and depth, with the area on each side of a slanted boundary line shaded in that species' colour.",
 }
 

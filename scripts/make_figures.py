@@ -191,6 +191,41 @@ def m06_forest():
     fig.tight_layout(); save(fig, "m06_forest.png")
 
 
+def m07_circles():
+    # the lab's rings (notebooks/src/07_lab.txt steps 6-7)
+    import warnings
+    from sklearn.datasets import make_circles
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import train_test_split
+    from sklearn.neural_network import MLPClassifier
+    warnings.simplefilter("ignore")
+    X, y = make_circles(300, noise=0.1, factor=0.4, random_state=0)
+    Xf, Xv, yf, yv = train_test_split(X, y, test_size=0.3, random_state=0)
+    net = MLPClassifier((8,), learning_rate_init=0.01, max_iter=1000, random_state=0).fit(Xf, yf)
+    return Xf, yf, Xv, yv, LogisticRegression().fit(Xf, yf), net
+
+
+def m07_network():
+    # left: a 2-3-1 network drawn as layers; right: line vs network on the rings
+    Xf, yf, Xv, yv, line, net = m07_circles()
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(14, 4), gridspec_kw={"width_ratios": [1.1, 1, 1]})
+    layers = [[0.3, 0.7], [0.15, 0.5, 0.85], [0.5]]
+    for i, (l, r) in enumerate(zip(layers, layers[1:])):
+        for y0 in l:
+            for y1 in r:
+                a.plot([i, i + 1], [y0, y1], color=LINE, lw=1, zorder=1)
+    for i, layer in enumerate(layers):
+        for y0 in layer:
+            a.add_patch(Circle((i, y0), 0.09, facecolor=BG, edgecolor=INK, lw=1.5, zorder=2))
+    for i, name in enumerate(["inputs", "hidden layer", "output"]):
+        a.text(i, -0.08, name, ha="center", va="top", fontsize=10, color=MUTED)
+    a.text(1, 1.02, "each hidden neuron: relu(w1·x1 + w2·x2 + b)", ha="center", fontsize=10)
+    a.set(xlim=(-0.3, 2.3), ylim=(-0.2, 1.1), aspect="equal", title="1. Neurons in layers"); a.axis("off")
+    for ax, m, name in [(b, line, "2. A straight line"), (c, net, "3. A network, 8 hidden neurons")]:
+        bp.plot_boundary(m, Xf, yf, ax=ax); ax.set_title(f"{name}: validation {m.score(Xv, yv):.2f}")
+    fig.tight_layout(); save(fig, "m07_network.png")
+
+
 # --- "you built this": each lab's final chart, made with the lab's own code, shown at the end of the lesson ---
 def results():
     from sklearn.linear_model import LogisticRegression
@@ -249,7 +284,12 @@ def results():
     ax.set_title(f"A penguin species tree (test accuracy {tree.score(Xte, yte):.2f})")
     save(fig, "result_m06.png")
 
+    Xf7, yf7, Xv7, yv7, _, net = m07_circles()
+    fig, ax = plt.subplots(); bp.plot_boundary(net, Xf7, yf7, ax=ax)
+    ax.set_title(f"A network with 8 hidden neurons (validation {net.score(Xv7, yv7):.2f})")
+    save(fig, "result_m07.png")
+
 
 if __name__ == "__main__":
-    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, m05_overfit, m06_forest, results):
+    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, m05_overfit, m06_forest, m07_network, results):
         f()

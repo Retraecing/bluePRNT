@@ -6,11 +6,17 @@ Every term the lessons use, explained in plain words. Whenever a lesson links a 
 accuracy
   The fraction of a model's guesses that are right. 0.9 means 9 out of 10 correct.
 
+activation function
+  The last step inside a neuron: a simple function applied to its total, such as ReLU or the sigmoid. Without it, stacking neurons could only ever draw straight lines.
+
 array
   A list of numbers stored by numpy so that maths on all of them at once is fast.
 
 average
   The total of some numbers divided by how many numbers there are. Also called the **mean**.
+
+backpropagation
+  How a neural network works out which way to nudge every weight, layer by layer from the output back to the inputs, so gradient descent can make the loss smaller.
 
 bar chart
   A chart that compares counts or amounts using bars of different lengths.
@@ -72,6 +78,9 @@ gradient
 gradient descent
   Training by repeated small steps downhill: work out the gradient, step the other way, repeat.
 
+hidden layer
+  A layer of neurons between a network's inputs and its output. Each neuron in it makes its own cut, and the next layer combines them.
+
 histogram
   A chart that shows how often values fall into each range, so you can see the shape of the data.
 
@@ -99,6 +108,9 @@ learning rate
 list
   Many values stored in order, inside square brackets: `[18, 21, 19]`.
 
+local minimum
+  A dip in the loss that isn't the lowest one. Gradient descent only walks downhill, so it can get stuck in one.
+
 logistic regression
   A classifier that gives each example a score from a straight-line formula, then turns it into a probability with the sigmoid.
 
@@ -122,6 +134,12 @@ missing value
 
 model
   A program that learns a pattern from examples and uses it to make guesses about new examples.
+
+neural network
+  A model made of layers of neurons, where each layer's outputs are the next layer's inputs. It learns its weights by gradient descent.
+
+neuron
+  The basic part of a neural network. It multiplies its inputs by weights, adds a bias, and puts the total through an activation function.
 
 noise
   Random wobble in data that no rule can predict.
@@ -155,6 +173,9 @@ random seed
 
 recall
   Of the real yeses, the fraction the model found: tp / (tp + fn).
+
+ReLU
+  Short for rectified linear unit, the most common activation function: relu(z) = max(0, z). Negative numbers become 0; positive numbers pass through.
 
 return
   The word that makes a function hand back a value to whoever called it.

@@ -106,17 +106,17 @@ def test_lite_urls_use_slashes():
 
 def test_course_map():
     # every ready lesson says where it sits, states its goal, and shows its try-it code before python starts
-    for i in range(7):
+    for i in range(8):
         html = (SITE / "modules" / f"{i:02d}" / "index.html").read_text(encoding="utf-8")
         assert f"Module {i:02d} of 11" in html and 'class="goal"' in html and "try-code" in html, i
-    nxt = re.search(r'rel="next"[^>]*href="([^"]+)"', (SITE / "modules" / "06" / "index.html").read_text(encoding="utf-8"))
+    nxt = re.search(r'rel="next"[^>]*href="([^"]+)"', (SITE / "modules" / "07" / "index.html").read_text(encoding="utf-8"))
     assert nxt and nxt[1].endswith("coming-soon.html")  # the chain stops before the unwritten modules
     assert 'class="introduced"' in (SITE / "glossary.html").read_text(encoding="utf-8")
 
 
 def test_lab_links_resolve():
     # every lab button opens a notebook that the jupyterlite build actually contains
-    for i in range(7):
+    for i in range(8):
         html = (SITE / "modules" / f"{i:02d}" / "index.html").read_text(encoding="utf-8")
         paths = re.findall(r'lite/notebooks/index\.html\?path=([^"&]+)', html)
         assert len(paths) == 2, i

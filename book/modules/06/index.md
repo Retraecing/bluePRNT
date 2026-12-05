@@ -132,7 +132,7 @@ The lab saves your penguin decision tree, a model anyone can read and check, as 
 <div class="progress-box" data-module="06">
 <label><input type="checkbox"> I finished this module</label>
 <p class="progress-note">This is saved in your browser so you can pick up where you left off. It isn't sent anywhere.</p>
-<p><a class="start-button" href="../../coming-soon.html">See what's coming next</a></p>
+<p><a class="start-button" href="../07/index.html">Next: Module 07, Build a Brain</a></p>
 </div>
 
-How did it go? Let us know with the [anonymous "module finished" form](https://mlblueprnt.org/forms/finished-m06/) (no names, takes about a minute). Module 07 is being written now.
+How did it go? Let us know with the [anonymous "module finished" form](https://mlblueprnt.org/forms/finished-m06/) (no names, takes about a minute).
