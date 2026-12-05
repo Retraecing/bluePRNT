@@ -12,6 +12,7 @@ html[data-theme="light"], html[data-theme="dark"] {
   --pst-color-inline-code: #e6edf3; --pst-color-inline-code-links: #4493f8;
   --bp-tint: #161b22; --bp-tint-border: #30363d; --bp-lab: #238636; --bp-lab-hover: #2ea043; /* github button green, 4.6:1 w/ white */
   --bp-ok: #3fb950; --bp-miss: #d29922;
+  --bp-label: #c9d1d9; /* small uppercase section labels: 12:1, the muted grey read too dim at this size */
   --bp-accent-btn: #1f6feb; --bp-accent-btn-hover: #388bfd; /* 4.6:1 w/ white */
 }
 html {
@@ -26,6 +27,10 @@ html {
 /* chrome: no theme switch (one theme), no top bar (it duplicated the sidebar search) */
 .theme-switch-button, .bd-header { display: none !important; }
 body.bp-hide-sidebar .bd-sidebar-primary { display: none !important; }
+/* one top row: logo, toggle and "contents" share the 49px header line; toggle icon lines up with the page text */
+.bd-sidebar-primary { padding-top: 0; }
+.bd-sidebar-primary .navbar-brand { height: 49px; margin: 0 0 1rem; padding: 0; border-bottom: 1px solid var(--pst-color-border); }
+.bd-header-article .primary-toggle { margin-left: 8px; }
 ::selection { background: color-mix(in srgb, var(--pst-color-primary) 22%, transparent); }
 body { line-height: 1.7; }
 
@@ -33,7 +38,7 @@ body { line-height: 1.7; }
 .bd-header-article { border-bottom: 1px solid var(--pst-color-border); }
 .bd-sidebar-primary { border-right: 1px solid var(--pst-color-border); }
 .bd-sidebar-primary .caption-text { font-family: var(--bp-mono); font-size: 0.72rem; font-weight: 500;
-  letter-spacing: 0.08em; text-transform: uppercase; color: var(--pst-color-text-muted); }
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--bp-label); }
 .bd-sidebar-primary .bd-links__title, .bd-sidebar-primary p.caption { margin-top: 1.6rem; }
 .bd-sidebar-primary .toctree-l1 > a { font-size: 0.92rem; }
 .search-button-field { background: var(--pst-color-surface) !important; border: 1px solid var(--pst-color-border) !important;
@@ -60,7 +65,7 @@ body { line-height: 1.7; }
 /* tables: data, so the header row is set in mono */
 .bd-article table.table { margin: 1.5rem 0 2rem; border-collapse: collapse; }
 .bd-article table.table th { font-family: var(--bp-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--pst-color-text-muted); background: none; border-bottom: 1px solid var(--pst-color-border); }
+  text-transform: uppercase; color: var(--bp-label); background: none; border-bottom: 1px solid var(--pst-color-border); }
 .bd-article table.table td, .bd-article table.table th { padding: 0.7rem 0.9rem; vertical-align: top; }
 .bd-article table.table tr { border-bottom: 1px solid var(--pst-color-border); }
 .bd-article table.table tbody tr:nth-child(odd) { background: none; }
@@ -76,8 +81,8 @@ body { line-height: 1.7; }
 /* module header card (replaces the theme's tip box and its side bar) */
 .bd-article .admonition.at-a-glance { border: 1px solid var(--bp-tint-border); border-radius: 14px;
   background: var(--bp-tint); box-shadow: none; padding: 1.1rem 1.5rem 0.4rem; margin: 1.5rem 0 2.5rem; }
-.bd-article .admonition.at-a-glance > .admonition-title { background: none; color: var(--pst-color-text-muted);
-  font-family: var(--bp-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+.bd-article .admonition.at-a-glance > .admonition-title { background: none; color: var(--bp-label);
+  font-family: var(--bp-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
   margin: 0 0 0.5rem; padding: 0; }
 .bd-article .admonition.at-a-glance > .admonition-title::after { display: none; }
 .bd-article .admonition.at-a-glance > :not(.admonition-title) { margin-left: 0; margin-right: 0; }
@@ -130,15 +135,15 @@ body { line-height: 1.7; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); row-gap: 1.25rem; margin: 3rem 0 0; padding: 1.25rem 0 0;
   border-top: 1px solid var(--pst-color-border); }
 .facts > div { padding-right: 1.5rem; }
-.facts dt { font-family: var(--bp-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--pst-color-text-muted); margin: 0; }
+.facts dt { font-family: var(--bp-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--bp-label); margin: 0; }
 .bd-article dl.facts dd { margin: 0.3rem 0 0; padding: 0; font-size: 0.95rem; line-height: 1.5; }
 
 /* home course table: the whole route on one screen, grouped into stages; unwritten modules recede */
 .table-scroll { overflow-x: auto; margin: 1.75rem 0; }
 table.course { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
-table.course thead th { font-family: var(--bp-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--pst-color-text-muted); text-align: left; padding: 0 1rem 0.6rem 0;
+table.course thead th { font-family: var(--bp-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--bp-label); text-align: left; padding: 0 1rem 0.6rem 0;
   border-bottom: 1px solid var(--pst-color-border); background: none; }
 table.course td { padding: 0.85rem 1rem 0.85rem 0; vertical-align: top; border-bottom: 1px solid var(--pst-color-border); }
 table.course tr.stage th { text-align: left; font-size: 0.98rem; font-weight: 600; padding: 2rem 0 0.5rem;
