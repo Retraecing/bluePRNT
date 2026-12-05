@@ -4,6 +4,54 @@ In this lab you write a tiny program, one small step at a time.
 Run each grey code cell with **Shift + Enter**. Read the text above it first.
 **Time:** about 75 minutes, with breaks whenever you like. **You'll practise:** variables, lists, loops, decisions with `if`, writing functions, reading and fixing other people's code, and drawing a chart.
 === md
+## Before you start: a tour of the notebook
+Take a few minutes to learn your way around. Each number on the picture is explained underneath. (Your screen may be wider, but the buttons are the same.)
+
+![A notebook with ten numbered labels: the Run, Stop, Restart and Restart-and-run-all buttons, the cell type menu, the Python status circle, a finished code cell marked [1], its output, the blue bar of the selected cell, and a cell marked [ ] that hasn't run.](fig:jl_tour.png)
+
+1. **Run** ▶ runs the selected cell, then moves to the next one. The shortcut is **Shift + Enter**.
+2. **Stop** ■ stops a cell that's taking too long.
+3. **Restart** ↻ makes Python forget everything and start fresh. After this, run the cells again from the top.
+4. **Restart and run all** ⏩ starts fresh and runs every cell from the top. This fixes most problems.
+5. **Cell type** shows what kind of cell is selected. Code cells must say **Code**. If your code ever turns into plain black text, click the cell and set this back to **Code**.
+6. **Python status:** the circle is filled while Python is busy, and empty when it's ready for the next cell.
+7. **`[1]`** means this cell has run (it was the 1st to run). While a cell is running you'll see `[*]`.
+8. **Output:** whatever the cell printed or drew appears underneath it.
+9. **The blue bar** marks the selected cell: the one ▶ and Shift + Enter will run.
+10. **`[ ]`** means this cell hasn't run yet.
+=== md
+### Typing in a cell, and a trap to avoid
+Click inside a grey code cell and a blinking cursor appears: now your typing goes into the cell. Press **Esc** to step out of the cell. The blue bar stays, but the cursor goes.
+
+When you're *not* inside a cell, some letter keys are shortcuts. Pressing **D** twice deletes the selected cell, and **M** turns it into a text cell. If something disappears or changes by accident, choose **Edit > Undo Cell Operation**, or press **Z**.
+
+Text cells like this one don't run code. To write in one, double-click it, type, then press **Shift + Enter** to show it neatly again.
+=== md
+### The two menus that fix things
+The **Run** menu, at the top of the page:
+
+![The Run menu, open. Label 1 marks Run All Above Selected Cell. Label 2 marks Run All Cells and Restart Kernel and Run All Cells.](fig:jl_run_menu.png)
+
+1. **Run All Above Selected Cell** catches you up: it runs every cell above the one you've clicked. Use it whenever you come back to a lab, because Python forgets everything when the page reloads, even though the old results still show.
+2. **Run All Cells** runs the whole notebook. **Restart Kernel and Run All Cells** does the same from a fresh start.
+
+The **Kernel** menu. The **kernel** is the Python that runs your code:
+
+![The Kernel menu, open. Label 1 marks Interrupt Kernel. Label 2 marks Restart Kernel and Run All Cells.](fig:jl_kernel_menu.png)
+
+1. **Interrupt Kernel** stops a cell that's stuck on `[*]`, the same as the ■ button.
+2. **Restart Kernel and Run All Cells** is the "turn it off and on again" fix.
+=== md
+### When you see an error
+Errors are normal: every programmer sees them all day. Python shows a red box, and the last line of it says what went wrong (label 1 below). If the problem is a name that "is not defined", BluePRNT adds a 👉 note underneath that tells you how to fix it (label 2).
+
+![A red error box under a code cell. Label 1 marks the line NameError: name 'temps' is not defined. Label 2 marks a note starting with a pointing hand that explains the fix: Run All Above Selected Cell.](fig:jl_error.png)
+
+### Where your work is saved
+The notebook saves itself as you go, in this browser on this device. Nothing is sent anywhere. To keep a copy somewhere else, choose **File > Download**.
+
+Now you know your way around. Time for some code.
+=== md
 ## 1. Run a cell
 A **cell** is a box that holds code. When you run it, Python does what it says and shows the result underneath.
 Run the cell below.

@@ -23,7 +23,12 @@ The first time, your browser downloads Python (about 50 MB), which can take a mi
 
 You're using a name before the cell that creates it has run. This happens most often when you come back to a lab or reload the page: your old results still show, but Python has forgotten everything.
 
-The fix: click the cell you want to carry on from, then choose **Run > Run All Above Selected Cell**. Then run your cell again. If the name is `bp`, run the first code cell at the top (the one that prints `ready`).
+The fix: click the cell you want to carry on from, then choose **Run > Run All Above Selected Cell**. Then run your cell again.
+
+```{image} _static/fig/jl_run_menu.png
+:alt: The Run menu in a lab, open. Label 1 marks Run All Above Selected Cell. Label 2 marks Run All Cells and Restart Kernel and Run All Cells.
+```
+ If the name is `bp`, run the first code cell at the top (the one that prints `ready`).
 
 It's also worth checking the spelling: to Python, `Temps` and `temps` are different names.
 
@@ -37,7 +42,11 @@ That's normal, and the hint is there to help: it tells you what to look at. Chan
 
 ## I want to start a lab over
 
-In the lab, choose **File > Open…** to see your files. Click the notebook once, then click the red **Delete** button. Reopen the lab from the lesson page and you get a fresh copy. Do this too if a lab looks different from what the lesson describes: you may have an older copy saved from before the lab was updated.
+In the lab, choose **File > Open…** to see your files. Open the `labs-…` folder, click the notebook once, then click the red **Delete** button. Reopen the lab from the lesson page and you get a fresh copy.
+
+## The lab looks different from before
+
+When we improve the labs, the lesson pages open the new versions automatically, in a new `labs-…` folder. Your earlier work isn't lost: choose **File > Open…** and look in the older `labs-…` folder.
 
 ## The lab won't load at all
 

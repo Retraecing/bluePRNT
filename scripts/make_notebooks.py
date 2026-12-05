@@ -4,7 +4,7 @@
 #   solution -> replaces the preceding task cell in solutions/NN_solutions.ipynb
 # NN_lab.txt -> notebooks/NN_lab.ipynb + solutions/NN_solutions.ipynb
 # NN_experiment.txt -> notebooks/NN_experiment.ipynb
-import re, sys
+import base64, re, sys
 from pathlib import Path
 
 import nbformat as nbf
@@ -32,15 +32,32 @@ def parse(text):
 def badge(path):
     url = f"https://colab.research.google.com/github/{REPO}/blob/main/{path}"
     # text link, not the badge image: the image would be a 3rd-party req inside jupyterlite
-    howto = ("**How to use this notebook:** run the cells in order, from the top. To run a cell, click it and press "
-             "**Shift + Enter**, or click the ▶ button in the toolbar. While a cell runs you'll see `[*]` beside it; "
-             "when it's done, a number appears and any result shows underneath. To change code, click inside a grey cell and type. "
-             "To write in a text cell, double-click it, type, then press Shift + Enter. "
-             "If something goes wrong, choose **Kernel > Restart Kernel and Run All Cells**.\n\n"
+    howto = ("**How to use this notebook:** run the cells in order, from the top. Click a grey code cell, then press "
+             "**Shift + Enter** (or click ▶) to run it. Run the first code cell before anything else: it prints `ready`.\n\n"
+             "![The notebook toolbar. 1 marks the Run button, 2 the Stop button, 3 the Restart-and-run-all button, "
+             "4 the Python status circle.](fig:jl_toolbar.png)\n\n"
+             "1 ▶ runs the selected cell. 2 ■ stops a cell that's taking too long. "
+             "3 ⏩ restarts Python and runs every cell from the top: it fixes most problems. "
+             "4 The circle is filled while Python is busy and empty when it's ready. "
+             "Beside each cell, `[ ]` means not run yet, `[*]` means running, and a number like `[3]` means done.\n\n"
              "**Coming back later, or reloaded the page?** Python forgets everything, even though old results still show. "
-             "Click the cell you want to carry on from and choose **Run > Run All Above Selected Cell** first. "
-             "Otherwise you'll see errors like `name 'x' is not defined` (`'bp'` means the first code cell hasn't run yet).")
+             "Click the cell you want to carry on from and choose **Run > Run All Above Selected Cell** first, "
+             "or you'll see errors like `name 'x' is not defined`. "
+             "New to notebooks? The Module 00 lab starts with a picture tour of every button and menu.")
     return f"{howto}\n\n[Open in Colab]({url}) (optional, needs a Google account)"
+
+
+FIG = ROOT / "book" / "_static" / "fig"
+FIG_REF = re.compile(r"\]\(fig:([\w.-]+)\)")
+
+
+def md_cell(body):
+    # ![alt](fig:name.png) -> a cell attachment: the picture travels inside the notebook (offline, colab, saved copies)
+    cell = nbf.v4.new_markdown_cell(FIG_REF.sub(r"](attachment:\1)", body))
+    names = FIG_REF.findall(body)
+    if names:
+        cell.attachments = {n: {"image/png": base64.b64encode((FIG / n).read_bytes()).decode()} for n in names}
+    return cell
 
 
 def build(blocks, path, solutions):
@@ -50,7 +67,7 @@ def build(blocks, path, solutions):
             first = not cells
             if first:
                 body = body.replace("\n", f"\n\n{badge(path)}\n\n", 1) if "\n" in body else f"{body}\n\n{badge(path)}"
-            cells.append(nbf.v4.new_markdown_cell(body))
+            cells.append(md_cell(body))
             if first:  # title + how-to come first, then the setup cell: the page opens with words, not code
                 cells.append(nbf.v4.new_code_cell(SETUP))
         elif kind == "code":

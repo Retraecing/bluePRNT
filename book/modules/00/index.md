@@ -55,6 +55,20 @@ Useful shortcuts:
 | Esc then A / B | Add a cell above / below |
 | Ctrl + Z | Undo typing |
 
+**Coming back to a lab, or reloaded the page?** Python forgets everything, even though your old results still show. Click the cell you want to carry on from and choose **Run > Run All Above Selected Cell** (label 1 below). **Run All Cells** runs the whole notebook (label 2).
+
+```{image} ../../_static/fig/jl_run_menu.png
+:alt: The Run menu, open. Label 1 marks Run All Above Selected Cell. Label 2 marks Run All Cells and Restart Kernel and Run All Cells.
+```
+
+Errors appear in a red box. The last line says what went wrong (label 1). If a name "is not defined", a 👉 note underneath tells you the fix (label 2).
+
+```{image} ../../_static/fig/jl_error.png
+:alt: A red error box under a code cell. Label 1 marks the line NameError: name 'temps' is not defined. Label 2 marks a note explaining the fix, Run All Above Selected Cell.
+```
+
+The Module 00 lab starts with a full picture tour of the buttons and menus.
+
 **When it breaks:** choose **Kernel > Restart Kernel and Run All Cells**. The {term}`kernel` is the running Python; restarting it wipes everything, and running from the top rebuilds it. See [Troubleshooting](../../troubleshooting.md) for more.
 
 **Prefer Colab?** Every lab has an optional "Open in Colab" badge at the top. Colab works the same way (Shift + Enter runs a cell) but needs a Google account; its menu says **Runtime** where JupyterLite says **Kernel**.
