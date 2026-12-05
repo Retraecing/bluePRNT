@@ -362,3 +362,21 @@ ol.steps strong { display: block; font-weight: 600; }
 @keyframes bp-rise { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 table.course tr:not(.stage):hover td:nth-child(2) a { color: var(--bp-cobalt); }
 .progress-box input:checked + * , .progress-box label:has(input:checked) { color: var(--bp-ok); }
+
+/* motion: one authored moment. on the home page the course path draws itself and the ready modules
+   fill in order, so the sequence reads as a route. content is visible from the first frame; only colour
+   and the rail's length animate. everything else stays still. */
+table.course tbody tr:nth-child(2) { --i: 0; } table.course tbody tr:nth-child(3) { --i: 1; } table.course tbody tr:nth-child(4) { --i: 2; }
+table.course tbody tr:nth-child(6) { --i: 3; } table.course tbody tr:nth-child(7) { --i: 4; } table.course tbody tr:nth-child(9) { --i: 5; }
+table.course tbody tr:nth-child(10) { --i: 6; } table.course tbody tr:nth-child(12) { --i: 7; } table.course tbody tr:nth-child(13) { --i: 8; }
+@media (prefers-reduced-motion: no-preference) {
+  table.course tbody::before { transform-origin: top; animation: bp-draw 1.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  table.course tr:not(.stage):not(.later) td.wk { animation: bp-fill 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
+  .bd-article .admonition.at-a-glance { animation: bp-settle 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .progress-box { transition: border-color 0.35s ease-out, background-color 0.35s ease-out; }
+}
+@keyframes bp-draw { from { transform: scaleY(0); } }
+@keyframes bp-fill { from { background: var(--bp-sheet); border-color: var(--bp-rule); color: var(--bp-ink-2); } }
+@keyframes bp-settle { from { transform: translateY(4px); } }
+.progress-box:has(input:checked) { border-color: var(--bp-ok); background: #eef4ee; }
