@@ -21,12 +21,13 @@ Code lives in a {term}`notebook`, split into boxes called {term}`cells <cell>`. 
 :alt: Diagram with three boxes and arrows. A code cell containing print(2 + 3), an arrow labelled Shift + Enter to a box saying Python runs it, then an arrow to an output box showing 5.
 ```
 
-You only need five ideas for now:
+You only need six ideas for now. Each one comes with a tiny example; the lab lets you try every one of them.
 
 - A {term}`variable` stores a value: `temperature = 21`.
 - A {term}`list` stores many values in order: `temps = [18, 21, 19]`. The first item is at {term}`index` 0.
-- A {term}`loop` repeats code for each item: `for t in temps:`.
-- A {term}`function` is a reusable recipe. It hands back a result with {term}`return`.
+- A {term}`loop` repeats code for each item: `for t in temps:` runs the indented lines once for 18, once for 21, once for 19.
+- `if` makes a decision: `if t > 20:` runs the indented lines only on warm days. `elif` and `else` handle the other cases.
+- A {term}`function` is a reusable recipe. It hands back a result with {term}`return`: after `def double(x): return 2 * x`, writing `double(4)` gives 8.
 - An {term}`error` is a clue about what went wrong, not a failure.
 
 #### How to use notebooks
@@ -133,7 +134,7 @@ You see `NameError: name 'tmeps' is not defined`. What should you check first?
 
 ### Challenge (optional)
 
-Write a function `longest_word(words)` that takes a list of words and returns the longest one. Test it on `["cat", "giraffe", "dog"]`.
+Write a function `longest_word(words)` that takes a list of words and returns the longest one. Test it on `["cat", "giraffe", "dog"]`. Hint: it's the "biggest so far" pattern from the lab, but compare `len(word)` instead of the numbers themselves.
 
 ## Wrap up
 

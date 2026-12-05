@@ -23,6 +23,12 @@ Data usually comes as a table. In Python, the {term}`pandas` library stores tabl
 
 The {term}`numpy` library does fast maths on whole columns at once, as {term}`arrays <array>`.
 
+Most questions about a table come down to three moves:
+
+- **Summarise** a column. The mean is the usual average; the {term}`median` is the middle value once they're sorted. If five penguins weigh 3, 3, 4, 4 and 30 kg (one made-up giant), the mean is 8.8 kg but the median is 4 kg, which describes the group much better.
+- **Filter** the rows you care about: "only penguins over 5 kg".
+- **Group** the rows and summarise each group: "the average mass of each species".
+
 Charts help you see patterns that a table hides. Each chart answers a different question:
 
 - A {term}`histogram`: what values are common?

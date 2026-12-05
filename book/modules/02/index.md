@@ -20,9 +20,9 @@ We want to guess a penguin's species from three measurements.
 - The measurements are the {term}`features <feature>`, called `X`.
 - The species is the {term}`label`, called `y`.
 
-To test a model fairly, we hide some penguins from it. This is the {term}`train/test split`: the model learns from the {term}`training set` and is graded on the {term}`test set`. A {term}`random seed` (`random_state=0`) keeps the random split the same every run.
+To test a model fairly, we hide some penguins from it, the same way a teacher doesn't put the exact homework questions on the exam. This is the {term}`train/test split`: the model learns from the {term}`training set` and is graded on the {term}`test set`. A {term}`random seed` (`random_state=0`) keeps the random split the same every run.
 
-Our model is {term}`k-nearest neighbours`. To guess a new penguin, it finds the *k* most similar training penguins and takes the most common species among them.
+Our model is {term}`k-nearest neighbours`. To guess a new penguin, it finds the *k* most similar training penguins and takes the most common species among them. For example, with k = 3: if the three penguins with the closest measurements are Adelie, Adelie and Gentoo, the guess is Adelie, two votes to one.
 
 ```{image} ../../_static/fig/m02_knn.png
 :alt: Scatter plot of penguins by bill length and flipper length, with Adelie as circles, Chinstrap as squares and Gentoo as triangles. A white star marks a new penguin; white rings mark its 5 nearest neighbours, which are mostly Gentoo triangles.
@@ -33,7 +33,7 @@ Two steps, the same for almost every model in scikit-learn:
 1. {term}`fit`: learn from the training set.
 2. {term}`predict`: guess the labels of new examples.
 
-Then we measure {term}`accuracy` on the test set and compare it with a {term}`baseline`.
+Then we measure {term}`accuracy` on the test set: the fraction of guesses that are right. Getting 80 of 84 test penguins right is 80 / 84 ≈ 0.95. A score only means something next to a {term}`baseline`, the score of a lazy strategy like always guessing the most common species. If that lazy strategy also gets 0.95, the model has learned nothing useful.
 
 ## Do
 

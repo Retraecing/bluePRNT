@@ -15,15 +15,15 @@ In Module 02 the model just remembered examples. Most models, from spam filters 
 
 ### Concept
 
-A line is *y = w × x + b*. The {term}`slope` `w` says how steep it is, and the {term}`intercept` `b` says where it crosses x = 0. Learning means finding good values for `w` and `b`.
+A line is *y = w × x + b*. The {term}`slope` `w` says how steep it is, and the {term}`intercept` `b` says where it crosses x = 0. Learning means finding good values for `w` and `b`. For example, with w = 2 and b = 1, at x = 3 the line guesses 2 × 3 + 1 = 7.
 
 <div class="formula"><p class="eq">y = w × x + b</p><p class="where">where <em>w</em> is the slope (<code>w</code> in the code), <em>b</em> the intercept (<code>b</code>), <em>x</em> the input and <em>y</em> the prediction.</p></div>
 
-To improve, the model needs to know how wrong it is. That is the {term}`loss`: one number, lower is better. We use the {term}`mean squared error`: square each miss, then average.
+To improve, the model needs to know how wrong it is. That is the {term}`loss`: one number, lower is better. We use the {term}`mean squared error`: square each miss, then average. Say the line misses three points by 1, −2 and 3. The squares are 1, 4 and 9, and their average is 14 / 3 ≈ 4.7. Squaring makes every miss count as positive, and big misses count much more than small ones.
 
 <div class="formula"><p class="eq">loss = mean((w × x + b − y)²)</p><p class="where">where <em>w × x + b</em> is the line's guess and <em>y</em> the true value, so each bracket is one miss.</p></div>
 
-Picture the loss as a valley, with one point for every possible slope. The best line is at the bottom. The {term}`gradient` tells you which way is uphill under your feet, so you step the other way. Repeating that is {term}`gradient descent`. The size of each step is the {term}`learning rate`.
+Picture the loss as a valley, with one point for every possible slope. The best line is at the bottom. The {term}`gradient` tells you which way is uphill under your feet, so you step the other way. Repeating that is {term}`gradient descent`. The size of each step is the {term}`learning rate`. Each step works like this: if the gradient for `w` is −10 (downhill is towards bigger `w`) and the learning rate is 0.02, then `w` goes up by 10 × 0.02 = 0.2.
 
 ```{image} ../../_static/fig/m03_downhill.png
 :alt: A U-shaped curve of loss against slope w, lowest near w = 3. Orange dots mark gradient descent steps starting at w = 0 with a loss of about 330, then taking smaller and smaller steps down the curve towards the bottom.
@@ -117,7 +117,7 @@ Start gradient descent from `w, b = 10.0, -10.0` instead of zeros. Does it still
 
 ### Go deeper (optional)
 
-Where does the gradient come from? The loss is L = mean((w × x + b − y)²). Calculus gives its slope with respect to w: dL/dw = mean(2 × (w × x + b − y) × x), and with respect to b: dL/db = mean(2 × (w × x + b − y)). Those are exactly the two lines inside `gradients` in the lab. Check one: nudge `w` by 0.0001, see how much the loss changes, divide by 0.0001, and compare it with `dw`.
+This part uses calculus. If you haven't met it yet, skip to the last two sentences: nudging `w` gives the same number without any calculus. Where does the gradient come from? The loss is L = mean((w × x + b − y)²). Calculus gives its slope with respect to w: dL/dw = mean(2 × (w × x + b − y) × x), and with respect to b: dL/db = mean(2 × (w × x + b − y)). Those are exactly the two lines inside `gradients` in the lab. Check one: nudge `w` by 0.0001, see how much the loss changes, divide by 0.0001, and compare it with `dw`.
 
 <div class="formula"><p class="eq">dL/dw = mean(2 × (w × x + b − y) × x)</p><p class="eq">dL/db = mean(2 × (w × x + b − y))</p><p class="where">where <em>dL/dw</em> is <code>dw</code> and <em>dL/db</em> is <code>db</code> in the lab: how much the loss changes when you nudge each number.</p></div>
 
