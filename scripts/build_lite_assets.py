@@ -5,7 +5,7 @@
 import json, shutil, subprocess, sys, tarfile, urllib.request
 from pathlib import Path
 
-PYODIDE = "314.0.6"  # must match jupyterlite-pyodide-kernel's PYODIDE_VERSION
+PYODIDE = "314.0.8"  # kernel 0.8.7 defaults to 314.0.6; same python/abi + pkg versions, so the patch release is a drop-in
 URL = f"https://github.com/pyodide/pyodide/releases/download/{PYODIDE}/pyodide-{PYODIDE}.tar.bz2"
 KEEP = ["micropip", "packaging", "ipython", "comm", "jedi",  # jedi etc: kernel startup deps
         "numpy", "pandas",
@@ -31,7 +31,8 @@ def closure(pkgs, names):
 def pyodide():
     OUT.mkdir(exist_ok=True)
     full, dst = OUT / f"pyodide-{PYODIDE}-full.tar.bz2", OUT / "pyodide.tar.bz2"
-    if dst.exists():
+    stamp = OUT / "pyodide.version"  # rebuild the pruned dist when PYODIDE changes
+    if dst.exists() and stamp.exists() and stamp.read_text() == PYODIDE:
         return
     if not full.exists():  # cached in ci
         urllib.request.urlretrieve(URL, full)
@@ -51,6 +52,7 @@ def pyodide():
     with tarfile.open(dst, "w:bz2") as t:
         t.add(d, arcname="pyodide")
     shutil.rmtree(work)
+    stamp.write_text(PYODIDE)
     print(f"pyodide: kept {len(keep)} pkgs")
 
 

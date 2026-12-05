@@ -18,10 +18,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.14"  # == pyodide 314.0.6's python
+          python-version: "3.14"  # == pyodide 314.0.8's python
           cache: pip
       - run: pip install -e ".[dev]"
       - name: pkg + notebook standards + solutions pass checks
@@ -32,14 +32,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
           cache: pip
       - run: pip install -e ".[dev]"
       - name: cache full pyodide dist (~350 mb)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: _output/pyodide-*-full.tar.bz2
           key: pyodide-${{ hashFiles('scripts/build_lite_assets.py') }}
@@ -48,7 +48,7 @@ jobs:
         run: sphinx-build -W --keep-going -b html book book/_build/html
       - name: links, alt text, short links, no 3rd-party reqs
         run: pytest -q site_tests
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: book/_build/html
 
@@ -64,4 +64,4 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
