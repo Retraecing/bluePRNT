@@ -12,6 +12,7 @@ __all__ = [
     "check_score", "check_log_loss",
     "check_poly_error", "check_best_degree", "check_precision_recall",
     "check_my_rule", "check_gini", "check_split_score", "check_vote",
+    "check_relu", "check_neuron", "check_band_net", "check_n_params",
 ]
 
 
@@ -583,3 +584,64 @@ def check_vote(fn):
         if got != want:
             return _hint(f"vote({preds}) should be {want!r}: the answer that appears most often.")
     return _ok("that's how a forest decides: every tree votes, and the most common answer wins.")
+
+
+# --- module 07 ---
+
+def check_relu(fn):
+    for z, want in ((-2, 0), (0, 0), (3, 3), (0.5, 0.5)):
+        got, err = _call(fn, z)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if got is None:
+            return _hint("relu gave back None. end it with return.")
+        if not _close(got, want):
+            if z < 0 and _close(got, z):
+                return _hint(f"relu({z}) should be 0: negative numbers become 0.")
+            return _hint(f"relu({z}) should be {want}: positive numbers pass through unchanged, negative ones become 0. try max(0, z).")
+    return _ok("relu: negatives become 0, positives pass through. that one bend is what lets a network draw curves.")
+
+
+def check_neuron(fn):
+    for args, want in (((2, 1, 1, 1, 0.5), 3.5), ((1, 2, 0.5, -1, 1), 0.0), ((3, 0, 2, 5, -1), 5.0)):
+        got, err = _call(fn, *args)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if got is None:
+            return _hint("neuron gave back None. end it with return.")
+        x1, x2, w1, w2, b = args
+        if _close(got, w1 * x1 + w2 * x2 + b) and not _close(got, want):
+            return _hint("close: that's the weighted sum. now pass it through relu, so negatives become 0.")
+        if _close(got, max(0, w1 * x1 + w2 * x2)) and not _close(got, want):
+            return _hint("you've left out the bias. add b to the weighted sum before relu.")
+        if not _close(got, want):
+            return _hint(f"neuron{args} should be {want}: relu(w1 * x1 + w2 * x2 + b).")
+    return _ok("multiply, add, bend. every neuron in every network does exactly this.")
+
+
+def check_band_net(fn):
+    for x, want in ((0, 0), (0.5, 0), (2, 1), (-3, 2)):
+        got, err = _call(fn, x)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if got is None:
+            return _hint("band_net gave back None. end it with return.")
+        if x == -3 and _close(got, 0):
+            return _hint("the left side is missing. the second neuron, relu(-x - 1), switches on for x below -1.")
+        if not _close(got, want):
+            return _hint(f"band_net({x}) should be {want}: relu(x - 1) + relu(-x - 1).")
+    return _ok("two neurons, each a single bend, together pick out both sides. no single straight cut could do that.")
+
+
+def check_n_params(fn):
+    for sizes, want, no_bias in (([2, 8, 1], 33, 24), ([2, 3, 1], 13, 9), ([2, 16, 16, 1], 337, 304)):
+        got, err = _call(fn, sizes)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if got is None:
+            return _hint("n_params gave back None. end it with return.")
+        if got == no_bias:
+            return _hint("you've counted the weights. each neuron also has one bias: add the size of the next layer.")
+        if got != want:
+            return _hint(f"n_params({sizes}) should be {want}. between each pair of layers: a × b weights, plus b biases.")
+    return _ok("33 numbers for the lab's network. big language models have billions, but each one is the same kind of number.")

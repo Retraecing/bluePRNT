@@ -284,3 +284,19 @@ def test_module_06(capsys):
 
     assert ok(capsys, bp.check_vote, lambda p: Counter(p).most_common(1)[0][0])
     assert "most often" in hint(capsys, bp.check_vote, lambda p: p[1])
+
+
+def test_module_07(capsys):
+    relu = lambda z: max(0, z)
+    assert ok(capsys, bp.check_relu, relu)
+    assert "become 0" in hint(capsys, bp.check_relu, lambda z: z)
+    assert ok(capsys, bp.check_neuron, lambda x1, x2, w1, w2, b: relu(w1 * x1 + w2 * x2 + b))
+    assert "pass it through relu" in hint(capsys, bp.check_neuron, lambda x1, x2, w1, w2, b: w1 * x1 + w2 * x2 + b)
+    assert "bias" in hint(capsys, bp.check_neuron, lambda x1, x2, w1, w2, b: relu(w1 * x1 + w2 * x2))
+    assert ok(capsys, bp.check_band_net, lambda x: relu(x - 1) + relu(-x - 1))
+    assert "left side" in hint(capsys, bp.check_band_net, lambda x: relu(x - 1))
+
+    def n_params(sizes):
+        return sum(a * b + b for a, b in zip(sizes, sizes[1:]))
+    assert ok(capsys, bp.check_n_params, n_params)
+    assert "bias" in hint(capsys, bp.check_n_params, lambda s: sum(a * b for a, b in zip(s, s[1:])))
