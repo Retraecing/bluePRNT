@@ -82,6 +82,20 @@ def glossary(body):
     return body.replace('<dl class="', f'<nav class="az" aria-label="Jump to letter">{jump}</nav><dl class="', 1)
 
 
+RESULT_ALT = {
+    "00": "A line chart of 7 daily temperatures, day 1 to 7, between 18 and 24 degrees, one dot per day.",
+    "01": "A scatter plot of bill length against bill depth for every penguin; Adelie, Chinstrap and Gentoo each form their own cluster, with a different colour and marker shape.",
+    "02": "A scatter plot of the test penguins by bill length and flipper length, marked by the species the model guessed, with rings around the few wrong guesses.",
+    "03": "Forty points rising from left to right, with four lines: a flat dotted line at step 0, steeper lines at steps 10 and 50, and a solid line through the middle of the points at step 999.",
+    "04": "Adelie and Chinstrap penguins plotted by bill length and depth, with the area on each side of a slanted boundary line shaded in that species' colour.",
+}
+
+
+def result_fig(mid, root):
+    return (f'<figure class="result"><img src="{root}_static/fig/result_m{mid}.png" alt="{RESULT_ALT[mid]}">'
+            '<figcaption>What yours should look like. Your numbers may differ a little if you changed the code.</figcaption></figure>')
+
+
 def crumb(m, root):
     pos = f"Module {m['id']} of 11" if m["id"] != "project" else "Final project"
     return (f'<nav class="kicker" aria-label="Breadcrumb"><a href="{root}index.html#the-course">Course</a>'
@@ -95,12 +109,15 @@ def page(app, pagename, templatename, ctx, doctree):
     m = next((m for m in MODS if m["href"] == pagename + ".html"), None)
     if m:
         body = ctx["body"].replace("<h1", crumb(m, root) + "<h1", 1)
+        body = re.sub(r"<h1>(\d\d) ", r'<h1><span class="mod-num">\1</span> ', body, count=1)  # chapter number, set apart
         goal = f'<p class="goal"><strong>By the end, you can:</strong> {m["outcome"]}</p>'
         if m["ready"]:  # goal goes first in the at-a-glance box
             body = re.sub(r'(<div class="at-a-glance admonition">\s*<p class="admonition-title">[^<]*</p>)',
                           lambda x: x[1] + goal, body, count=1)
         else:
             body = body.replace("</h1>", "</h1>" + goal, 1)
+        if m["ready"]:  # you built this: show what the lab's final chart looks like (scripts/make_figures.py results())
+            body = re.sub(r'(<section id="you-built-this">.*?</p>)', lambda x: x[1] + result_fig(m["id"], root), body, count=1, flags=re.S)
         ctx["body"] = body
     ctx["body"] = re.sub(r"\?path=(\d\d_(?:lab|experiment)\.ipynb)", rf"?path={LABS}/\1", ctx["body"])
     # try-it: show the console's starter code as a plain block, readable before (or without) starting python

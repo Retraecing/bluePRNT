@@ -37,10 +37,10 @@ html_theme = "sphinx_book_theme"
 html_static_path = ["_static"]
 html_css_files = ["blueprnt.css"]
 html_js_files = ["quiz.js", "progress.js", "sidebar.js"]
-html_context = {"default_mode": "dark"}  # one static dark theme; the switch is hidden in css
+html_context = {"default_mode": "light"}  # one static paper theme; the switch is hidden in css
 html_theme_options = {
-    "pygments_light_style": "github-dark",  # same code colours whatever mode the theme thinks it is in
-    "pygments_dark_style": "github-dark",
+    "pygments_light_style": "xcode",  # one code palette on the paper theme: ink text, cobalt keywords
+    "pygments_dark_style": "xcode",
     # header kept to search + theme toggle: download/fullscreen/repo buttons were noise for learners
     "use_download_button": False,
     "use_fullscreen_button": False,

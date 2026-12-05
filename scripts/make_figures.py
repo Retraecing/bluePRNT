@@ -12,11 +12,11 @@ import blueprnt as bp
 OUT = Path(__file__).resolve().parents[1] / "book" / "_static" / "fig"
 OUT.mkdir(parents=True, exist_ok=True)
 bp.style()
-# site figures sit on the dark page, so draw them in its palette (labs keep matplotlib's light default)
-BG, INK, MUTED, LINE = "#161b22", "#e6edf3", "#9198a1", "#30363d"
+# site figures sit on the reading sheet, so draw them in its palette: paper, ink, grey-blue rules
+BG, INK, MUTED, LINE = "#fbfaf6", "#17223b", "#4b5568", "#cbd3dd"
 plt.rcParams.update({"figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG, "axes.edgecolor": LINE,
                      "text.color": INK, "axes.labelcolor": INK, "axes.titlecolor": INK, "xtick.color": MUTED, "ytick.color": MUTED,
-                     "grid.color": MUTED, "legend.facecolor": "#0d1117", "legend.edgecolor": LINE, "patch.edgecolor": INK})
+                     "grid.color": MUTED, "legend.facecolor": "#fbfaf6", "legend.edgecolor": LINE, "patch.edgecolor": INK})
 rng = np.random.default_rng(0)
 
 
@@ -61,7 +61,7 @@ def digit():
     from sklearn.datasets import load_digits
     d = load_digits()
     fig, ax = tile("A digit recognizer")
-    ax.imshow(d.images[0], cmap="gray"); ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
+    ax.imshow(d.images[0], cmap="gray_r"); ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
     ax.set_xlabel(f"8 x 8 pixels, label: {d.target[0]}")
     save(fig, "home_digit.png")
 
@@ -77,7 +77,7 @@ def text():
 def m00_cell():
     fig, ax = plt.subplots(figsize=(7, 2)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(0, 2)
     for x, label in [(0.2, 'code cell\nprint(2 + 3)'), (3.7, "Python\nruns it"), (7.2, "output\n5")]:
-        ax.add_patch(FancyBboxPatch((x, 0.4), 2.6, 1.2, boxstyle="round,pad=0.05", fc="#0d1117", ec=bp.PALETTE[0]))
+        ax.add_patch(FancyBboxPatch((x, 0.4), 2.6, 1.2, boxstyle="round,pad=0.05", fc="#e8edf2", ec=bp.PALETTE[0]))
         ax.text(x + 1.3, 1.0, label, ha="center", va="center", fontsize=11, family="monospace")
     for x in (2.9, 6.4):
         ax.annotate("", (x + 0.7, 1.0), (x, 1.0), arrowprops=dict(arrowstyle="->", lw=2, color=INK))
@@ -150,6 +150,51 @@ def m04_boundary():
     save(fig, "m04_boundary.png")
 
 
+# --- "you built this": each lab's final chart, made with the lab's own code, shown at the end of the lesson ---
+def results():
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import train_test_split
+    from sklearn.neighbors import KNeighborsClassifier
+
+    temps = [18, 21, 19, 24, 22, 20, 23]
+    fig, ax = plt.subplots(); ax.plot(range(1, 8), temps, marker="o")
+    ax.set(title="A week of temperatures", xlabel="day of the week (1 to 7)", ylabel="temperature (°C)")
+    save(fig, "result_m00.png")
+
+    df = bp.load_penguins(dropna=True)
+    fig, ax = plt.subplots()
+    for s_, c, mk in zip(sorted(df.species.unique()), bp.PALETTE, bp.MARKERS):
+        d = df[df.species == s_]; ax.scatter(d.bill_length_mm, d.bill_depth_mm, c=c, marker=mk, label=s_, alpha=0.8)
+    ax.set(title="Bill length vs bill depth", xlabel="bill length (mm)", ylabel="bill depth (mm)"); ax.legend(title="species")
+    save(fig, "result_m01.png")
+
+    X, y = df[bp.PENGUIN_FEATURES], df["species"]
+    Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=0)
+    preds = KNeighborsClassifier(n_neighbors=5).fit(Xtr, ytr).predict(Xte)
+    fig, ax = plt.subplots()
+    for s_, c, mk in zip(sorted(y.unique()), bp.PALETTE, bp.MARKERS):
+        d = Xte[preds == s_]; ax.scatter(d.bill_length_mm, d.flipper_length_mm, c=c, marker=mk, label=f"guessed {s_}")
+    w = Xte[preds != yte]
+    ax.scatter(w.bill_length_mm, w.flipper_length_mm, s=200, facecolors="none", edgecolors=INK, label="wrong guess")
+    ax.set(title="Model guesses on the test penguins", xlabel="bill length (mm)", ylabel="flipper length (mm)"); ax.legend()
+    save(fig, "result_m02.png")
+
+    x, y3 = bp.make_line_data(); w_, b_, hist = 0.0, 0.0, []
+    for _ in range(1000):
+        e = (w_ * x + b_) - y3; w_, b_ = w_ - 0.02 * 2 * (e * x).mean(), b_ - 0.02 * 2 * e.mean(); hist.append((w_, b_))
+    fig, ax = plt.subplots(); ax.scatter(x, y3, color="grey", label="data")
+    for st, c, ls in zip([0, 10, 50, 999], bp.PALETTE[1:], [":", "-.", "--", "-"]):
+        ax.plot(x, hist[st][0] * x + hist[st][1], color=c, linestyle=ls, label=f"step {st}")
+    ax.set(title="A line fitting itself to data", xlabel="x", ylabel="y"); ax.legend()
+    save(fig, "result_m03.png")
+
+    two = df[df.species.isin(["Adelie", "Chinstrap"])]
+    X2, y2 = two[["bill_length_mm", "bill_depth_mm"]], two.species
+    fig, ax = plt.subplots(); bp.plot_boundary(LogisticRegression().fit(X2, y2), X2, y2, ax=ax)
+    ax.set_title("Where the model draws the line between Adelie and Chinstrap")
+    save(fig, "result_m04.png")
+
+
 if __name__ == "__main__":
-    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary):
+    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, results):
         f()

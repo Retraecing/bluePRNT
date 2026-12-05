@@ -25,7 +25,7 @@ To test a model fairly, we hide some penguins from it, the same way a teacher do
 Our model is {term}`k-nearest neighbours`. To guess a new penguin, it finds the *k* most similar training penguins and takes the most common species among them. For example, with k = 3: if the three penguins with the closest measurements are Adelie, Adelie and Gentoo, the guess is Adelie, two votes to one.
 
 ```{image} ../../_static/fig/m02_knn.png
-:alt: Scatter plot of penguins by bill length and flipper length, with Adelie as circles, Chinstrap as squares and Gentoo as triangles. A white star marks a new penguin; white rings mark its 5 nearest neighbours, which are mostly Gentoo triangles.
+:alt: Scatter plot of penguins by bill length and flipper length, with Adelie as circles, Chinstrap as squares and Gentoo as triangles. A dark star marks a new penguin; dark rings mark its 5 nearest neighbours, which are mostly Gentoo triangles.
 ```
 
 Two steps, the same for almost every model in scikit-learn:

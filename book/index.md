@@ -4,12 +4,17 @@ html_theme.sidebar_secondary.remove: true
 
 # BluePRNT
 
+<p class="imprint">A free machine-learning curriculum · Modules 00–10 and a final project · Runs in your browser</p>
+
+<div class="masthead">
+<div class="mast-main">
 <p class="promise">Go from zero to building real machine-learning models: free, in your browser, no account needed.</p>
 
 <p class="lede">BluePRNT is a complete course in machine learning for beginners. Over 11 modules you write real Python, train real models, and learn to tell when a model is right and when it's fooling you. Everything runs inside this website, so there's nothing to install.</p>
 
 <p class="actions"><a class="start-button" data-continue href="start-here.html">Start here</a> <a class="secondary-link" href="start-here.html#placement-check">Not sure where to begin? Take the 2-minute placement check</a></p>
 <p class="progress-count"></p>
+</div>
 
 <dl class="facts">
 <div><dt>Length</dt><dd>11 modules and a final project</dd></div>
@@ -17,6 +22,7 @@ html_theme.sidebar_secondary.remove: true
 <div><dt>Needs</dt><dd>A laptop or Chromebook with a web browser</dd></div>
 <div><dt>Cost</dt><dd>Free, with no account and no personal data</dd></div>
 </dl>
+</div>
 
 ## The course
 
@@ -27,12 +33,12 @@ Each module builds on the one before, so it's worth going in order. Modules 00 t
 <thead><tr><th scope="col">Week</th><th scope="col">Module</th><th scope="col">By the end, you can</th><th scope="col">Status</th></tr></thead>
 <tbody>
 <tr class="stage"><th colspan="4" scope="rowgroup">Foundations</th></tr>
-<tr><td class="wk">1</td><td><a href="modules/00/index.html"><span class="num">00</span>Your First Code</a></td><td>Run Python in your browser: store values, make lists, write a function, and draw your first chart. You don't need to have coded before.</td><td class="st">Ready <span class="done-mark" data-module="00"></span></td></tr>
-<tr><td class="wk">2</td><td><a href="modules/01/index.html"><span class="num">01</span>Data Is the Fuel</a></td><td>Load a real dataset of 344 penguins, find and clean the gaps, and answer questions about it with charts.</td><td class="st">Ready <span class="done-mark" data-module="01"></span></td></tr>
-<tr><td class="wk">3</td><td><a href="modules/02/index.html"><span class="num">02</span>What Is a Model?</a></td><td>Train your first model, test it fairly on penguins it has never seen, and check it beats a simple guess.</td><td class="st">Ready <span class="done-mark" data-module="02"></span></td></tr>
+<tr><td class="wk">1</td><td><a href="modules/00/index.html"><span class="num">00</span>Your First Code</a></td><td>Run Python in your browser: store values, make lists, write a function, and draw your first chart. You don't need to have coded before.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="00"></span></td></tr>
+<tr><td class="wk">2</td><td><a href="modules/01/index.html"><span class="num">01</span>Data Is the Fuel</a></td><td>Load a real dataset of 344 penguins, find and clean the gaps, and answer questions about it with charts.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="01"></span></td></tr>
+<tr><td class="wk">3</td><td><a href="modules/02/index.html"><span class="num">02</span>What Is a Model?</a></td><td>Train your first model, test it fairly on penguins it has never seen, and check it beats a simple guess.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="02"></span></td></tr>
 <tr class="stage"><th colspan="4" scope="rowgroup">How models learn</th></tr>
-<tr><td class="wk">4</td><td><a href="modules/03/index.html"><span class="num">03</span>Learning by Walking Downhill</a></td><td>Measure how wrong a model is with a loss, then use gradient descent to walk the error downhill until a line fits the data.</td><td class="st">Ready <span class="done-mark" data-module="03"></span></td></tr>
-<tr><td class="wk">5</td><td><a href="modules/04/index.html"><span class="num">04</span>Drawing Boundaries</a></td><td>Sort examples into groups with logistic regression, and read the decision boundary and the probabilities behind each guess.</td><td class="st">Ready <span class="done-mark" data-module="04"></span></td></tr>
+<tr><td class="wk">4</td><td><a href="modules/03/index.html"><span class="num">03</span>Learning by Walking Downhill</a></td><td>Measure how wrong a model is with a loss, then use gradient descent to walk the error downhill until a line fits the data.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="03"></span></td></tr>
+<tr><td class="wk">5</td><td><a href="modules/04/index.html"><span class="num">04</span>Drawing Boundaries</a></td><td>Sort examples into groups with logistic regression, and read the decision boundary and the probabilities behind each guess.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="04"></span></td></tr>
 <tr class="stage"><th colspan="4" scope="rowgroup">Models you can trust</th></tr>
 <tr class="later"><td class="wk">6</td><td><a href="modules/05/index.html"><span class="num">05</span>Don't Fool Yourself</a></td><td>Spot a model that memorises instead of learning, keep a fair validation set, and measure precision and recall.</td><td class="st"><span class="soon">Coming soon</span></td></tr>
 <tr class="later"><td class="wk">7</td><td><a href="modules/06/index.html"><span class="num">06</span>Trees and Forests</a></td><td>Build a decision tree you can read like a flowchart, then a random forest that beats it.</td><td class="st"><span class="soon">Coming soon</span></td></tr>
@@ -67,7 +73,7 @@ Every module follows the same steps, so you always know what comes next.
 
 <div class="strip">
 <img src="_static/fig/home_line.png" alt="Scatter plot of points with three lines; the last line passes through the middle of the points, showing a line fitting itself to data.">
-<img src="_static/fig/home_boundary.png" alt="Two groups of points, circles and triangles, separated by a straight light-grey decision boundary.">
+<img src="_static/fig/home_boundary.png" alt="Two groups of points, circles and triangles, separated by a straight dark decision boundary.">
 <img src="_static/fig/home_digit.png" alt="A blurry 8 by 8 pixel image of the handwritten digit 0, the kind of image the digit recognizer learns to read.">
 <img src="_static/fig/home_text.png" alt="Tile reading: next letter, question mark. Built in Module 10.">
 </div>
@@ -92,6 +98,10 @@ Not sure which you are? The [placement check](start-here.md) is six questions, t
 - **Lessons work on a phone.** For the labs, use a laptop or Chromebook.
 - **Your progress stays with you.** Tick "I finished this module" at the end of a lesson and this browser remembers where you got to. It's never sent anywhere, and you can clear it on the [privacy page](privacy.md).
 - **Stuck?** The [troubleshooting page](troubleshooting.md) covers the common problems, and the [glossary](glossary.md) explains the new words.
+
+## Why BluePRNT exists
+
+BluePRNT is an independent project with one aim: anyone with a browser should be able to learn how machine learning actually works, from the first line of code to a model they built and tested themselves. It's free and open (code MIT, lessons CC BY 4.0), needs no account, and collects no personal data. The lessons try to be honest about what models can and can't do.
 
 ## For teachers
 
