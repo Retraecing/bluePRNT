@@ -11,6 +11,7 @@ __all__ = [
     "check_numeric_grad", "check_prediction",
     "check_score", "check_log_loss",
     "check_poly_error", "check_best_degree", "check_precision_recall",
+    "check_my_rule", "check_gini", "check_split_score", "check_vote",
 ]
 
 
@@ -522,3 +523,63 @@ def check_precision_recall(precision, recall):
     if not _close(r, 8 / 12):
         return _hint("recall(8, 4) should be 0.67: of the 12 real ones, the model found 8. tp / (tp + fn).")
     return _ok("precision: when it says yes, how often is it right? recall: of the real ones, how many did it find?")
+
+
+# --- module 06 ---
+
+def check_my_rule(fn, X_test, y_test):
+    if not callable(fn):
+        return _hint("my_rule should be a function.")
+    got = []
+    for row in X_test.itertuples():
+        g, err = _call(fn, row)
+        if err:
+            return _hint(f"your rule crashed: {err}. read a measurement with penguin.flipper_length_mm.")
+        got.append(g)
+    if None in got:
+        return _hint("for some penguins your rule gave back None. every path through the ifs needs a return.")
+    acc = sum(g == s for g, s in zip(got, y_test)) / len(got)
+    if acc < 0.85:
+        return _hint(f"your rule gets {acc:.2f} right. look at the chart again: which flipper length splits off the Gentoos?")
+    return _ok(f"your hand-written rule gets {acc:.2f} of the test penguins right. that's a decision tree, written by you.")
+
+
+def check_gini(fn):
+    for counts, want in (([50, 50], 0.5), ([100], 0.0), ([0, 30], 0.0), ([2, 1, 1], 0.625)):
+        got, err = _call(fn, counts)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if got is None:
+            return _hint("gini gave back None. end it with return.")
+        if _close(got, want):
+            continue
+        if _close(got, 1 - want):
+            return _hint("that's the sum of the squared shares. gini is 1 minus that sum.")
+        return _hint(f"gini({counts}) should be {want}. divide each count by the total to get its share, square, add up, then 1 minus.")
+    return _ok("0 means a pure group (all one species); bigger means more mixed. [50, 50] is as mixed as two groups get: 0.5.")
+
+
+def check_split_score(fn):
+    for left, right, want in (([40, 0], [0, 60], 0.0), ([10, 10], [10, 10], 0.5), ([30, 10], [0, 60], 0.15)):
+        got, err = _call(fn, left, right)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if got is None:
+            return _hint("split_score gave back None. end it with return.")
+        if _close(got, 0.1875):
+            return _hint("that's a plain average. weight each side by its size: a side with 60 penguins counts more than a side with 40.")
+        if not _close(got, want):
+            return _hint(f"split_score({left}, {right}) should be {want}. (size of left × gini(left) + size of right × gini(right)) / total.")
+    return _ok("a perfect split scores 0. the tree tries every question and keeps the one with the lowest score.")
+
+
+def check_vote(fn):
+    for preds, want in ((["Adelie", "Gentoo", "Adelie"], "Adelie"), ([1, 0, 1, 1, 0], 1), (["Gentoo"], "Gentoo")):
+        got, err = _call(fn, preds)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if got is None:
+            return _hint("vote gave back None. end it with return.")
+        if got != want:
+            return _hint(f"vote({preds}) should be {want!r}: the answer that appears most often.")
+    return _ok("that's how a forest decides: every tree votes, and the most common answer wins.")

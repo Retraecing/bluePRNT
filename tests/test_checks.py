@@ -256,3 +256,31 @@ def test_module_05(capsys):
     assert "degrees[" in hint(capsys, bp.check_best_degree, 1, degrees, val)
     assert ok(capsys, bp.check_precision_recall, lambda tp, fp: tp / (tp + fp), lambda tp, fn: tp / (tp + fn))
     assert "swapped" in hint(capsys, bp.check_precision_recall, lambda tp, fn: tp / (tp + fn + 2), lambda tp, fp: 0.8)
+
+
+def test_module_06(capsys):
+    from collections import Counter
+
+    df = bp.load_penguins(dropna=True)
+    _, X_test, _, y_test = train_test_split(df[bp.PENGUIN_FEATURES], df["species"], test_size=0.25, random_state=0)
+
+    def rule(p):
+        if p.flipper_length_mm > 206:
+            return "Gentoo"
+        return "Chinstrap" if p.bill_length_mm > 44 else "Adelie"
+    assert ok(capsys, bp.check_my_rule, rule, X_test, y_test)
+    assert "None" in hint(capsys, bp.check_my_rule, lambda p: "Gentoo" if p.flipper_length_mm > 206 else None, X_test, y_test)
+    assert "chart" in hint(capsys, bp.check_my_rule, lambda p: "Adelie", X_test, y_test)
+
+    def gini(c):
+        return 1 - sum((x / sum(c)) ** 2 for x in c)
+    assert ok(capsys, bp.check_gini, gini)
+    assert "1 minus" in hint(capsys, bp.check_gini, lambda c: sum((x / sum(c)) ** 2 for x in c))
+
+    def split(l, r):
+        return (sum(l) * gini(l) + sum(r) * gini(r)) / (sum(l) + sum(r))
+    assert ok(capsys, bp.check_split_score, split)
+    assert "plain average" in hint(capsys, bp.check_split_score, lambda l, r: (gini(l) + gini(r)) / 2)
+
+    assert ok(capsys, bp.check_vote, lambda p: Counter(p).most_common(1)[0][0])
+    assert "most often" in hint(capsys, bp.check_vote, lambda p: p[1])
