@@ -102,3 +102,13 @@ def test_lite_urls_use_slashes():
     # windows builds once emitted "..\..\lite", which breaks the try-it console
     for p in PAGES:
         assert "..\\" not in p.read_text(encoding="utf-8"), p
+
+
+def test_course_map():
+    # every ready lesson says where it sits, states its goal, and shows its try-it code before python starts
+    for i in range(5):
+        html = (SITE / "modules" / f"{i:02d}" / "index.html").read_text(encoding="utf-8")
+        assert f"Module {i:02d} of 11" in html and 'class="goal"' in html and "try-code" in html, i
+    nxt = re.search(r'rel="next"[^>]*href="([^"]+)"', (SITE / "modules" / "04" / "index.html").read_text(encoding="utf-8"))
+    assert nxt and nxt[1].endswith("coming-soon.html")  # the chain stops before the unwritten modules
+    assert 'class="introduced"' in (SITE / "glossary.html").read_text(encoding="utf-8")

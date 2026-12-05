@@ -35,11 +35,11 @@ html[data-theme="light"], html[data-theme="dark"] {
   --pst-color-primary: #4493f8; --pst-color-link: #4493f8; --pst-color-link-hover: #79b8ff; /* 6.1:1 on bg */
   --pst-color-secondary: #30363d; --pst-color-secondary-text: #e6edf3; --pst-color-target: #1c2433;
   --pst-color-inline-code: #e6edf3; --pst-color-inline-code-links: #4493f8;
-  --bp-tint: #161b22; --bp-tint-border: #30363d; --bp-lab: #238636; --bp-lab-hover: #2ea043; /* github button green, 4.6:1 w/ white */
+  --bp-tint: #161b22; --bp-tint-border: #30363d; --bp-lab: #238636; --bp-lab-hover: #1a7f37; /* white text: 4.6:1 on green, 5.1:1 on hover (hover darkens, never lightens) */
   --bp-ok: #3fb950; --bp-miss: #d29922;
   --pst-color-heading: #f0f6fc; /* headings: github's brightest fg, so they lead the page */
   --bp-label: #c9d1d9; /* small uppercase section labels: 12:1, the muted grey read too dim at this size */
-  --bp-accent-btn: #1f6feb; --bp-accent-btn-hover: #388bfd; /* 4.6:1 w/ white */
+  --bp-accent-btn: #1f6feb; --bp-accent-btn-hover: #1158c7; /* white text: 4.6:1, 6.6:1 on hover */
 }
 html {
   --pst-font-family-base: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
@@ -256,3 +256,4 @@ nav.az { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin: 1rem 0 2re
 .formula { margin: 1.25rem 0 1.5rem; padding: 0.9rem 1.2rem; border-left: 2px solid var(--pst-color-primary); background: var(--pst-color-surface); border-radius: 0 6px 6px 0; }
 .bd-article .formula p.eq { margin: 0.2rem 0; font-family: var(--bp-mono); font-size: 1rem; color: var(--pst-color-heading); overflow-x: auto; white-space: nowrap; }
 .bd-article .formula p.where { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--pst-color-text-muted); }
+@media (max-width: 640px) { .jupyterlite_sphinx_iframe_container { height: 300px !important; } }  /* the empty console shouldn't fill a phone screen */
