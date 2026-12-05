@@ -26,7 +26,7 @@ html_theme.sidebar_secondary.remove: true
 
 ## The course
 
-Each module builds on the one before, so it's worth going in order. Modules 00 to 05 are ready now; we're writing the rest. The weeks assume about 2½ hours a week, but there are no deadlines.
+Each module builds on the one before, so it's worth going in order. Modules 00 to 06 are ready now; we're writing the rest. The weeks assume about 2½ hours a week, but there are no deadlines.
 
 <div class="table-scroll">
 <table class="course">
@@ -41,7 +41,7 @@ Each module builds on the one before, so it's worth going in order. Modules 00 t
 <tr><td class="wk">5</td><td><a href="modules/04/index.html"><span class="num">04</span>Drawing Boundaries</a></td><td>Sort examples into groups with logistic regression, and read the decision boundary and the probabilities behind each guess.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="04"></span></td></tr>
 <tr class="stage"><th colspan="4" scope="rowgroup">Models you can trust</th></tr>
 <tr><td class="wk">6</td><td><a href="modules/05/index.html"><span class="num">05</span>Don't Fool Yourself</a></td><td>Spot a model that memorises instead of learning, keep a fair validation set, and measure precision and recall.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="05"></span></td></tr>
-<tr class="later"><td class="wk">7</td><td><a href="modules/06/index.html"><span class="num">06</span>Trees and Forests</a></td><td>Build a decision tree you can read like a flowchart, then a random forest that beats it.</td><td class="st"><span class="soon">Coming soon</span></td></tr>
+<tr><td class="wk">7</td><td><a href="modules/06/index.html"><span class="num">06</span>Trees and Forests</a></td><td>Build a decision tree you can read like a flowchart, then a random forest that beats a single deep tree.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="06"></span></td></tr>
 <tr class="stage"><th colspan="4" scope="rowgroup">Neural networks</th></tr>
 <tr class="later"><td class="wk">8</td><td><a href="modules/07/index.html"><span class="num">07</span>Build a Brain</a></td><td>Build a small neural network from neurons and layers, and watch it learn a curved boundary no straight line can draw.</td><td class="st"><span class="soon">Coming soon</span></td></tr>
 <tr class="later"><td class="wk">9</td><td><a href="modules/08/index.html"><span class="num">08</span>Teaching Computers to See</a></td><td>Turn images into numbers and train a digit recognizer, then test it on a digit you draw yourself.</td><td class="st"><span class="soon">Coming soon</span></td></tr>
@@ -137,6 +137,7 @@ modules/04/index
 :caption: Models you can trust
 
 modules/05/index
+modules/06/index
 ```
 
 ```{toctree}

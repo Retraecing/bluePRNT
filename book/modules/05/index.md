@@ -129,7 +129,7 @@ The lab saves your overfitting curve, with the degree the validation set chose m
 <div class="progress-box" data-module="05">
 <label><input type="checkbox"> I finished this module</label>
 <p class="progress-note">This is saved in your browser so you can pick up where you left off. It isn't sent anywhere.</p>
-<p><a class="start-button" href="../../coming-soon.html">See what's coming next</a></p>
+<p><a class="start-button" href="../06/index.html">Next: Module 06, Trees and Forests</a></p>
 </div>
 
-How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m05/) (no names, takes about a minute). Module 06 is being written now.
+How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m05/) (no names, takes about a minute).

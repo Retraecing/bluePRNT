@@ -175,6 +175,22 @@ def m05_overfit():
     fig.tight_layout(); save(fig, "m05_overfit.png")
 
 
+def m06_forest():
+    # the lab's moons (notebooks/src/06_lab.txt step 11): one deep tree next to a forest of 100
+    from sklearn.datasets import make_moons
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.model_selection import train_test_split
+    from sklearn.tree import DecisionTreeClassifier
+    X, y = make_moons(400, noise=0.35, random_state=0)
+    Xf, Xv, yf, yv = train_test_split(X, y, test_size=0.3, random_state=0)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.8))
+    for ax, m, name in zip(axes, [DecisionTreeClassifier(random_state=0), RandomForestClassifier(100, random_state=0)],
+                           ["1. One deep tree", "2. A forest of 100 deep trees"]):
+        m.fit(Xf, yf); bp.plot_boundary(m, Xf, yf, ax=ax)
+        ax.set_title(f"{name}: validation {m.score(Xv, yv):.2f}")
+    fig.tight_layout(); save(fig, "m06_forest.png")
+
+
 # --- "you built this": each lab's final chart, made with the lab's own code, shown at the end of the lesson ---
 def results():
     from sklearn.linear_model import LogisticRegression
@@ -226,7 +242,14 @@ def results():
     ax.set(yscale="log", title="Catching a model memorising", xlabel="degree (how bendy the curve is)", ylabel="mean squared error (log scale)"); ax.legend()
     save(fig, "result_m05.png")
 
+    from sklearn.tree import DecisionTreeClassifier, plot_tree
+    tree = DecisionTreeClassifier(max_depth=2, random_state=0).fit(Xtr, ytr)
+    fig, ax = plt.subplots(figsize=(10, 5))
+    plot_tree(tree, feature_names=bp.PENGUIN_FEATURES, class_names=list(tree.classes_), impurity=False, ax=ax)
+    ax.set_title(f"A penguin species tree (test accuracy {tree.score(Xte, yte):.2f})")
+    save(fig, "result_m06.png")
+
 
 if __name__ == "__main__":
-    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, m05_overfit, results):
+    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, m05_overfit, m06_forest, results):
         f()

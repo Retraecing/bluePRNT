@@ -18,6 +18,9 @@ bar chart
 baseline
   The score of a simple, lazy strategy, such as always guessing the most common answer. A useful model must beat it.
 
+bootstrap sample
+  A copy of a dataset made by picking examples at random, as many as there are, with repeats allowed. Some examples appear twice and some not at all. Each tree in a random forest learns from its own bootstrap sample.
+
 cell
   A box in a notebook that holds code or text. Run a code cell with Shift + Enter.
 
@@ -36,6 +39,9 @@ DataFrame
 decision boundary
   The line (or curve) where a classifier's guess switches from one group to another.
 
+decision tree
+  A model that asks a series of yes/no questions about an example, like a flowchart, until it reaches an answer. You can read it and follow how it decided.
+
 error
   Python's message that something went wrong, with the kind of problem and the line where it happened. Also called an **exception**.
 
@@ -48,11 +54,17 @@ false positive
 feature
   A measurement the model uses to make a guess, such as flipper length. Features are usually called `X`.
 
+feature importance
+  How much each measurement helped a model such as a random forest, added up over all its splits. The importances add up to 1.
+
 fit
   The learning step: the model looks at the training data and adjusts itself. In scikit-learn: `model.fit(X_train, y_train)`.
 
 function
   A named, reusable recipe of code. You give it inputs, and it can `return` a result.
+
+Gini impurity
+  A number for how mixed a group is. 0 means every example is the same kind; bigger means more mixed. A decision tree picks the split that leaves its groups least mixed.
 
 gradient
   How steeply the loss changes when you nudge a number in the model, and in which direction. Stepping against the gradient lowers the loss.
@@ -77,6 +89,9 @@ kernel
 
 label
   The answer the model learns to guess, such as a penguin's species. Labels are usually called `y`.
+
+leaf
+  An end point of a decision tree, where it stops asking questions and gives its answer.
 
 learning rate
   How big each gradient-descent step is. Too small learns slowly; too big overshoots and can blow up.
@@ -132,6 +147,9 @@ predict
 probability
   How likely something is, from 0 (impossible) to 1 (certain). 0.5 means a coin flip.
 
+random forest
+  Many decision trees, each grown on a different bootstrap sample, that vote on the answer. Usually steadier and more accurate than one tree.
+
 random seed
   A number that fixes what "random" choices come out, so results are the same every run. In scikit-learn it is called `random_state`.
 
@@ -155,6 +173,9 @@ sigmoid
 
 slope
   How steep a line is: how much y goes up when x goes up by 1. The `w` in y = w × x + b.
+
+split
+  One yes/no question in a decision tree, such as "is the flipper longer than 206 mm?". It divides the examples into two groups.
 
 test set
   Examples kept aside and never shown to the model while it learns. Used to check how well it does on new data.
