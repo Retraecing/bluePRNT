@@ -35,7 +35,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const go = next || p.last;
     start.href = `${root}modules/${go}/index.html`;
     start.textContent = `Continue: Module ${go}`;
-    start.insertAdjacentHTML("afterend", ` <a class="start-over" href="${root}start-here.html">or go to Start here</a>`);
+    if (!start.parentElement.querySelector(".secondary-link"))  // home already links back to start here
+      start.insertAdjacentHTML("afterend", ` <a class="start-over" href="${root}start-here.html">or go to Start here</a>`);
   }
 
   // counts and per-module marks (home + syllabus)
