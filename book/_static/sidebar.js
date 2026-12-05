@@ -1,3 +1,8 @@
+// one static dark theme: pin pydata's mode so a remembered "light" can't pull in its light-only colours
+try { localStorage.setItem("mode", "dark"); localStorage.setItem("theme", "dark"); } catch {}
+document.documentElement.dataset.mode = "dark";
+document.documentElement.dataset.theme = "dark";
+
 // the book theme's sidebar toggle does nothing with this pydata version, so wire it here.
 // desktop: hide/show the sidebar. narrow screens: hand off to pydata's own drawer button (in the hidden top bar).
 document.addEventListener("DOMContentLoaded", () => {

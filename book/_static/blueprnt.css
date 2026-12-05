@@ -12,6 +12,7 @@ html[data-theme="light"], html[data-theme="dark"] {
   --pst-color-inline-code: #e6edf3; --pst-color-inline-code-links: #4493f8;
   --bp-tint: #161b22; --bp-tint-border: #30363d; --bp-lab: #238636; --bp-lab-hover: #2ea043; /* github button green, 4.6:1 w/ white */
   --bp-ok: #3fb950; --bp-miss: #d29922;
+  --pst-color-heading: #f0f6fc; /* headings: github's brightest fg, so they lead the page */
   --bp-label: #c9d1d9; /* small uppercase section labels: 12:1, the muted grey read too dim at this size */
   --bp-accent-btn: #1f6feb; --bp-accent-btn-hover: #388bfd; /* 4.6:1 w/ white */
 }
@@ -52,15 +53,17 @@ body { line-height: 1.7; }
 .bd-article p, .bd-article li { text-wrap: pretty; }
 .bd-article > section > p, .bd-article > section > section > p,
 .bd-article > section > ul, .bd-article > section > section > ul { max-width: 68ch; }
-.bd-article h1 { font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; margin-bottom: 1.25rem; }
-.bd-article h2 { font-weight: 600; letter-spacing: -0.005em; margin: 4rem 0 0.75rem; text-wrap: balance; }
+.bd-article h1 { font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem; border-bottom: 1px solid var(--pst-color-border); }
+.bd-article h2 { font-weight: 600; letter-spacing: -0.005em; margin: 3.5rem 0 1rem; text-wrap: balance;
+  padding-bottom: 0.4rem; border-bottom: 1px solid var(--pst-color-border); }  /* readme-style rule: scannable sections */
 .bd-article h3 { font-weight: 600; margin: 2.25rem 0 0.5rem; }
 .bd-article li + li { margin-top: 0.35rem; }
 .bd-article code.literal { font-size: 0.88em; padding: 0.1em 0.35em; border-radius: 4px;
   background: var(--pst-color-surface); border: 1px solid var(--pst-color-border); }
-.bd-article div.highlight pre { border-radius: 10px; border: 1px solid var(--pst-color-border); padding: 1rem 1.2rem;
+.bd-article div.highlight pre { border-radius: 6px; border: 1px solid var(--pst-color-border); padding: 1rem 1.2rem;
   font-size: 0.88rem; line-height: 1.6; }
-.bd-article img { border-radius: 8px; }
+.bd-article img { border-radius: 6px; }
 
 /* tables: data, so the header row is set in mono */
 .bd-article table.table { margin: 1.5rem 0 2rem; border-collapse: collapse; }
@@ -74,12 +77,12 @@ body { line-height: 1.7; }
 
 /* depth: the 4 hands-on template sections (ids come from the lesson template headings) */
 .bd-article section:is(#try-it, #lab-guided, #experiment-open-ended, #check-yourself) {
-  background: var(--bp-tint); border: 1px solid var(--bp-tint-border); border-radius: 14px;
-  padding: 1.75rem 2rem 1rem; margin: 3rem 0; }
+  background: var(--bp-tint); border: 1px solid var(--bp-tint-border); border-radius: 6px;
+  padding: 1.5rem 1.75rem 0.75rem; margin: 2rem 0; }  /* one gap between stacked hands-on cards */
 .bd-article section:is(#try-it, #lab-guided, #experiment-open-ended, #check-yourself) > h2 { margin-top: 0; }
 
 /* module header card (replaces the theme's tip box and its side bar) */
-.bd-article .admonition.at-a-glance { border: 1px solid var(--bp-tint-border); border-radius: 14px;
+.bd-article .admonition.at-a-glance { border: 1px solid var(--bp-tint-border); border-radius: 6px;
   background: var(--bp-tint); box-shadow: none; padding: 1.1rem 1.5rem 0.4rem; margin: 1.5rem 0 2.5rem; }
 .bd-article .admonition.at-a-glance > .admonition-title { background: none; color: var(--bp-label);
   font-family: var(--bp-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
@@ -88,21 +91,21 @@ body { line-height: 1.7; }
 .bd-article .admonition.at-a-glance > :not(.admonition-title) { margin-left: 0; margin-right: 0; }
 
 /* try-it console: replace the yellow launch disc with a plain button */
-.jupyterlite_sphinx_iframe_container { border: 1px solid var(--pst-color-border) !important; border-radius: 10px;
+.jupyterlite_sphinx_iframe_container { border: 1px solid var(--pst-color-border) !important; border-radius: 6px;
   box-shadow: none !important; background: var(--pst-color-background); overflow: hidden; }
 .jupyterlite_sphinx_try_it_button { width: auto !important; height: auto !important; line-height: 1.4 !important;
-  padding: 0.6rem 1.2rem; border-radius: 8px !important; box-shadow: none !important;
+  padding: 0.6rem 1.2rem; border-radius: 6px !important; box-shadow: none !important;
   background: var(--bp-lab) !important; color: #fff !important; font-family: var(--pst-font-family-base) !important;
   font-size: 0.95rem !important; font-weight: 500; }
 .jupyterlite_sphinx_iframe_container:hover .jupyterlite_sphinx_try_it_button { background: var(--bp-lab-hover) !important; }
 
 /* quiz */
-.quiz { border: 1px solid var(--pst-color-border); border-radius: 12px; padding: 1.1rem 1.25rem 0.9rem; margin: 1.25rem 0;
+.quiz { border: 1px solid var(--pst-color-border); border-radius: 6px; padding: 1rem 1.25rem 0.75rem; margin: 0.75rem 0;
   background: var(--pst-color-background); }
 .quiz .q { font-weight: 500; margin-bottom: 0.6rem; }
 .quiz .q-code { margin: 0 0 0.75rem; }
 .quiz button { display: block; width: 100%; text-align: left; margin: 0.4rem 0; padding: 0.6rem 0.85rem;
-  border: 1px solid var(--pst-color-border); border-radius: 8px; background: var(--pst-color-surface); color: inherit;
+  border: 1px solid var(--pst-color-border); border-radius: 6px; background: var(--pst-color-surface); color: inherit;
   cursor: pointer; transition: border-color 0.15s ease-out, background-color 0.15s ease-out; }
 .quiz button:hover { border-color: var(--pst-color-primary); }
 .quiz button[aria-pressed="true"] { border-color: var(--pst-color-primary); background: var(--pst-color-background);
@@ -116,10 +119,10 @@ body { line-height: 1.7; }
 /* actions */
 .quiz button:focus-visible, .start-button:focus-visible, .lab-button:focus-visible, .reset-progress:focus-visible {
   outline: 2px solid var(--pst-color-primary); outline-offset: 3px; }
-.start-button { display: inline-block; padding: 0.75rem 1.5rem; font-size: 1.05rem; font-weight: 500; border-radius: 10px;
+.start-button { display: inline-block; padding: 0.75rem 1.5rem; font-size: 1.05rem; font-weight: 500; border-radius: 6px;
   background: var(--bp-accent-btn); color: #fff !important; text-decoration: none; transition: background-color 0.15s ease-out; }
 .start-button:hover, .start-button:focus-visible { background: var(--bp-accent-btn-hover); }
-.lab-button { display: inline-block; padding: 0.55rem 1.15rem; font-weight: 500; border-radius: 8px; background: var(--bp-lab);
+.lab-button { display: inline-block; padding: 0.55rem 1.15rem; font-weight: 500; border-radius: 6px; background: var(--bp-lab);
   color: #fff !important; text-decoration: none; margin: 0.25rem 0.75rem 0.25rem 0; transition: background-color 0.15s ease-out; }
 .lab-button:hover, .lab-button:focus-visible { background: var(--bp-lab-hover); }
 .lab-note { font-size: 0.88rem; color: var(--pst-color-text-muted); margin-top: 0.25rem; }
@@ -177,7 +180,7 @@ ol.steps strong { display: block; font-weight: 600; }
 .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.75rem 0; }
 @media (max-width: 900px) { .strip { grid-template-columns: repeat(2, 1fr); } }
 .strip img { width: 100%; aspect-ratio: 5 / 4; object-fit: contain; padding: 0.4rem; border: 1px solid var(--pst-color-border);
-  border-radius: 10px; background: #fff; }
+  border-radius: 6px; background: #fff; }
 .strip img { filter: brightness(0.92); }
 
 /* progress (stored only in this browser, see progress.js) */
@@ -187,13 +190,13 @@ ol.steps strong { display: block; font-weight: 600; }
 .done-mark:not(:empty) { display: inline-block; margin-left: 0.5rem; padding: 0 0.5rem; font-family: var(--bp-mono);
   font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 0.1em;
   border: 1px solid var(--bp-ok); border-radius: 999px; color: var(--bp-ok); }
-.progress-box { background: var(--bp-tint); border: 1px solid var(--bp-tint-border); border-radius: 14px;
+.progress-box { background: var(--bp-tint); border: 1px solid var(--bp-tint-border); border-radius: 6px;
   padding: 1.4rem 1.6rem 0.6rem; margin: 1.25rem 0 1.75rem; }
 .progress-box label { font-weight: 500; display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
 .progress-box input { width: 1.1rem; height: 1.1rem; accent-color: var(--bp-lab); }
 .progress-note { font-size: 0.88rem; color: var(--pst-color-text-muted); margin: 0.3rem 0 1rem; }
 .progress-box .start-button { font-size: 1rem; padding: 0.6rem 1.25rem; }
-.reset-progress { padding: 0.5rem 1rem; border: 1px solid var(--pst-color-border); border-radius: 8px;
+.reset-progress { padding: 0.5rem 1rem; border: 1px solid var(--pst-color-border); border-radius: 6px;
   background: var(--pst-color-surface); color: inherit; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
