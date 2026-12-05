@@ -1,5 +1,6 @@
 === md
 # Module 01 experiment: which measurement best separates the species?
+**Time:** about 30 minutes.
 === md
 ## 1. Question
 **If you could measure only one thing about a penguin, which measurement would best tell you its species?**
@@ -39,7 +40,34 @@ scores
 ## Try changing it
 What if you used the **median** (middle value) instead of the average? Change `.mean()` to `.median()` above and run both cells again.
 === md
+## Part 2: two measurements at once
+One measurement couldn't separate all three species. What about two? Now "closest average" means closest on a chart with two axes: we measure the straight-line distance to each species' average point.
+There's a catch. Body mass is in thousands of grams and bill depth in tens of millimetres, so mass would swamp everything. We first **standardise** each column: subtract its mean and divide by its spread, so every column uses the same units.
+=== code
+from itertools import combinations
+
+def closest_average_score_2(cols):
+    Z = (df[cols] - df[cols].mean()) / df[cols].std()
+    centres = Z.groupby(df["species"]).mean()
+    distance = ((Z.to_numpy()[:, None, :] - centres.to_numpy()) ** 2).sum(axis=2)
+    return (centres.index[distance.argmin(axis=1)] == df["species"]).mean()
+
+pairs = {f"{a} + {b}": closest_average_score_2([a, b]) for a, b in combinations(measurements, 2)}
+for pair, score in sorted(pairs.items(), key=lambda p: -p[1]):
+    print(f"{score:.2f}  {pair}")
+=== md
+## Part 3: what if we don't standardise?
+The same test for bill length and body mass, without standardising. Compare it with the line for that pair above.
+=== code
+cols = ["bill_length_mm", "body_mass_g"]
+centres = df.groupby("species")[cols].mean()
+distance = ((df[cols].to_numpy()[:, None, :] - centres.to_numpy()) ** 2).sum(axis=2)
+raw = (centres.index[distance.argmin(axis=1)] == df["species"]).mean()
+print(f"without standardising: {raw:.2f}, with: {pairs['bill_length_mm + body_mass_g']:.2f}")
+=== md
+Without standardising, the score is the same as using body mass on its own: a difference of a few hundred grams swamps a difference of a few millimetres, so the bill is ignored. kNN in Module 02 has exactly the same problem.
+=== md
 ## 4. Explain
-Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Which measurement won? Was your prediction right? Why do you think no single measurement gets everything right? (Hint: look at the scatter plot from the lab. Some species overlap on one measurement but not on another.)
+Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Which measurement won? Was your prediction right? Why do you think no single measurement gets everything right? (Hint: look at the scatter plot from the lab. Some species overlap on one measurement but not on another.) Which pair of measurements worked best, and why did standardising matter?
 
 *What happened:* ...

@@ -1,5 +1,6 @@
 === md
 # Module 04 experiment: when the groups overlap
+**Time:** about 30 minutes.
 === md
 ## 1. Question
 **When two groups overlap more and more, what happens to the best accuracy a straight boundary can get?**
@@ -56,7 +57,28 @@ plt.show()
 ## Try more
 Try distances between 1 and 2, like 1.5. Or change the 1 in `rng.normal(..., 1, ...)` to 0.5 to make each cloud tighter. What happens?
 === md
+## Part 2: does more data help?
+When two groups overlap, would more examples let the model do better? Keep the distance at 1.5 and train on more and more points, always testing on the same 10,000 fresh ones.
+=== code
+def make_n(n, distance=1.5, seed=1):
+    rng = np.random.default_rng(seed)
+    X = np.vstack([rng.normal([0, 0], 1, (n, 2)), rng.normal([distance, 0], 1, (n, 2))])
+    return X, np.array(["group A"] * n + ["group B"] * n)
+
+X_big_test, y_big_test = make_n(5000, seed=99)
+sizes = [5, 20, 100, 500, 2000]
+accs = [LogisticRegression().fit(*make_n(n)).score(X_big_test, y_big_test) for n in sizes]
+fig, ax = plt.subplots()
+ax.plot(sizes, accs, marker="o")
+ax.set_xscale("log")
+ax.set_title("More training data, same overlap (distance 1.5)")
+ax.set_xlabel("training points per group (log scale)")
+ax.set_ylabel("test accuracy (fraction correct)")
+plt.show()
+=== md
+Accuracy stays around 0.77 whether the model sees 5 points per group or 2,000. More data helps the model place its line, but even the best possible line can't undo overlap. The limit comes from the data itself; to do better, you need a measurement that pulls the groups apart.
+=== md
 ## 4. Explain
-Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why can't any straight line get everything right when the groups overlap? What happens at distance 0, and why? Was your prediction right?
+Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why can't any straight line get everything right when the groups overlap? What happens at distance 0, and why? Why didn't more data fix the overlap? Was your prediction right?
 
 *What happened:* ...

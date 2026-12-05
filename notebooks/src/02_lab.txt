@@ -2,6 +2,7 @@
 # Module 02 lab: a penguin species guesser
 A **model** is a program that learns a pattern from examples, then uses it to make guesses about new examples.
 Here you build one that guesses a penguin's species from 3 measurements.
+**Time:** about 80 minutes. **You'll practise:** splitting data fairly, training and testing a model, reading its mistakes, building kNN from scratch, and putting measurements on a fair scale.
 === md
 ## 1. Features and labels
 **Features** are the measurements the model looks at (called `X`). The **label** is the answer we want it to guess (called `y`): the species.
@@ -64,7 +65,77 @@ baseline = (y_test == most_common).mean()
 print(f"always guessing {most_common}: {baseline:.2f}")
 print(f"our model: {model.score(X_test, y_test):.2f}")
 === md
-## 8. Guess a brand-new penguin
+## 8. Your turn: count the mistakes
+Accuracy is one number. To improve a model, you need to know *which* penguins it gets wrong. First, how many? Store the number of wrong guesses on the test set in `n_wrong`. Hint: `preds != y_test` is True for each wrong guess.
+=== task
+# your code here
+n_wrong = None
+=== solution
+n_wrong = (preds != y_test).sum()
+=== code
+bp.check_wrong(n_wrong, preds, y_test)
+=== md
+## 9. The confusion matrix
+A **confusion matrix** shows every right and wrong guess at once. Each row is the true species and each column is the guess, so the diagonal holds the right answers and everything else is a mix-up. Which two species get confused?
+=== code
+import pandas as pd
+
+pd.crosstab(y_test, preds, rownames=["true"], colnames=["guessed"])
+=== md
+## 10. kNN by hand
+`KNeighborsClassifier` hides a simple idea. To guess a new penguin: measure its distance to every training penguin, sort, take the k closest, and let them vote.
+For distance we square the difference in each measurement and add them up. (The usual distance also takes a square root, but that doesn't change which penguins are closest, so we skip it.)
+=== code
+import numpy as np
+
+Xa, ya = X_train.to_numpy(), y_train.to_numpy()
+new = np.array([45.0, 15.0, 215.0])
+dist = ((Xa - new) ** 2).sum(axis=1)
+closest = np.argsort(dist)[:5]
+print("the 5 closest training penguins are:", list(ya[closest]))
+=== md
+## 11. Your turn: your own kNN
+Turn the cell above into a function `nearest_species(new, X, y, k)` that returns the most common species among the k nearest. `X` and `y` are numpy arrays. To vote, `Counter(...).most_common(1)[0][0]` gives the most common item.
+=== task
+# your code here
+from collections import Counter
+
+def nearest_species(new, X, y, k):
+    return None
+=== solution
+from collections import Counter
+
+def nearest_species(new, X, y, k):
+    closest = np.argsort(((X - new) ** 2).sum(axis=1))[:k]
+    return Counter(y[closest]).most_common(1)[0][0]
+=== code
+bp.check_knn(nearest_species, X_train, y_train)
+=== md
+## 12. Distance needs fair units
+Flipper lengths are around 200 mm and bill depths around 17 mm, so in the distance a 10 mm difference counts the same for both, even though 10 mm is huge for a bill and small for a flipper. **Standardising** each column (subtract the mean, divide by the spread) puts them on equal footing.
+A **pipeline** chains steps together, here "standardise, then kNN", so `fit` and `predict` do both.
+=== code
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+=== md
+## 13. Your turn: a scaled model
+Make `model2 = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))`, then fit it on the training set.
+=== task
+# your code here
+model2 = None
+=== solution
+model2 = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))
+model2.fit(X_train, y_train)
+=== code
+bp.check_scaled(model2, X_test, y_test)
+=== md
+Compare the two models on the same test penguins.
+=== code
+print(f"without scaling: {model.score(X_test, y_test):.2f}")
+if model2 is not None:
+    print(f"with scaling:    {model2.score(X_test, y_test):.2f}")
+=== md
+## 14. Guess a brand-new penguin
 Change the three numbers and see what the model guesses: bill length (mm), bill depth (mm), flipper length (mm).
 === code
 import pandas as pd
@@ -94,4 +165,6 @@ bp.save_figure(fig, "m02_species_guesser.png")
 - **Features** (`X`) go in; the **label** (`y`) is what the model learns to guess.
 - Always test on data the model has **never seen**: the test set.
 - **kNN** guesses by copying the most similar training examples.
+- A **confusion matrix** shows which groups a model mixes up.
+- kNN is just distances, sorting and a vote, and distances need **standardised** measurements.
 - Compare against a **baseline** before you call a model good.

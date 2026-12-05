@@ -1,5 +1,6 @@
 === md
 # Module 02 experiment: how does k change accuracy?
+**Time:** about 30 minutes.
 === md
 ## 1. Question
 **How does the number of neighbours, k, change the model's accuracy on training data and on test data?**
@@ -46,7 +47,24 @@ print("best k on the test data:", best_k)
 ## Careful!
 Picking k by looking at test accuracy uses the test set to make a choice, so it is no longer a fair final exam. Module 05 shows the honest way: a separate **validation set**.
 === md
+## Part 2: how lucky was our split?
+Every number so far came from one random split (`random_state=0`). A different split puts different penguins in the test set. How much does the test accuracy move?
+=== code
+scores = []
+for seed in range(30):
+    Xa, Xb, ya, yb = train_test_split(df[bp.PENGUIN_FEATURES], df["species"], test_size=0.25, random_state=seed)
+    scores.append(KNeighborsClassifier(n_neighbors=5).fit(Xa, ya).score(Xb, yb))
+fig, ax = plt.subplots()
+ax.hist(scores, bins=10)
+ax.set_title("Test accuracy over 30 random splits (k = 5)")
+ax.set_xlabel("test accuracy (fraction correct)")
+ax.set_ylabel("number of splits")
+plt.show()
+print(f"lowest {min(scores):.2f}, highest {max(scores):.2f}")
+=== md
+If two models differ by less than this spread, one split can't tell you which is better. **Cross-validation** tests on several splits and averages them; Module 05 uses it.
+=== md
 ## 4. Explain
-Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why is training accuracy perfect at k = 1? What happens when k gets very large? Was your prediction right?
+Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why is training accuracy perfect at k = 1? What happens when k gets very large? How much did accuracy change between random splits? Was your prediction right?
 
 *What happened:* ...

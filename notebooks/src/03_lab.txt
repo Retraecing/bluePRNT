@@ -2,6 +2,7 @@
 # Module 03 lab: a line that fits itself
 In Module 02 the model just stored examples. Most models instead **learn numbers**: they start with a bad guess and improve it, step by step.
 Here you watch that happen with the simplest model there is: a straight line.
+**Time:** about 85 minutes. **You'll practise:** measuring error with a loss, checking a gradient by nudging, gradient descent, reading a learning curve, making predictions, and training on real data.
 === md
 ## 1. The data
 These points are made up on purpose. They were created from the rule *y = 3 × x + 4*, plus some random wobble (**noise**). Because we know the rule, we can check whether learning finds it.
@@ -79,7 +80,24 @@ print(gradients(x, y, 1.0, 2.0))
 === md
 Both numbers are negative, which means the loss goes *down* if `w` and `b` go *up*. So we should increase them.
 === md
-## 6. Your turn: walk downhill
+## 6. Your turn: check the gradient by nudging
+You don't have to trust the formula. Nudge `w` by a tiny amount `h` and see how much the loss changes. The change divided by `h` is the slope of the loss there: the gradient.
+Work out `numeric_dw` at w = 1, b = 2: the loss with `w = 1 + h`, minus the loss with `w = 1`, all divided by `h`. Use `mse(y, w * x + b)` for the loss.
+=== task
+# your code here
+h = 0.0001
+numeric_dw = None
+=== solution
+h = 0.0001
+numeric_dw = (mse(y, (1 + h) * x + 2) - mse(y, 1 * x + 2)) / h
+=== code
+bp.check_numeric_grad(numeric_dw, x, y)
+=== md
+Compare with the formula's answer for the same line. They should agree to about one decimal place.
+=== code
+print("from the formula:", round(gradients(x, y, 1.0, 2.0)[0], 2))
+=== md
+## 7. Your turn: walk downhill
 This is **gradient descent**: repeat "work out the gradient, take a small step the other way" many times.
 The size of each step is the **learning rate**, `lr`. Each step is `w = w - lr * dw`, and the same for `b`. The minus sign is what makes it go downhill.
 Fill in the two update lines inside the loop.
@@ -112,7 +130,29 @@ for step in range(1000):
     history.append((w, b))
 print(f"w = {w:.2f}, b = {b:.2f}, loss = {mse(y, w * x + b):.2f}")
 === md
-## 7. Watch it learn
+## 8. Read the learning curve
+A **learning curve** plots the loss after every step. It's the first thing to look at when you train any model: a curve that drops and then flattens means learning worked.
+=== code
+losses = [mse(y, hw * x + hb) for hw, hb in history]
+fig, ax = plt.subplots()
+ax.plot(losses)
+ax.set_yscale("log")
+ax.set_title("Loss after every step")
+ax.set_xlabel("step")
+ax.set_ylabel("loss (log scale)")
+plt.show()
+=== md
+## 9. Your turn: use the model
+A trained model is for making predictions. Use the learned `w` and `b` to predict `y` when `x` is 12, and store it in `pred`.
+=== task
+# your code here
+pred = None
+=== solution
+pred = w * 12 + b
+=== code
+bp.check_prediction(pred, w, b)
+=== md
+## 10. Watch it learn
 Drag the slider to replay the learning, step by step. Notice how fast it moves at first, then how it slows down near the bottom of the valley, where the ground is flatter.
 === code
 from ipywidgets import interact
@@ -130,12 +170,44 @@ def show(step=0):
 
 interact(show, step=(0, 999, 5));
 === md
-## 8. Check against the exact answer
+## 11. Check against the exact answer
 For a straight line, there is a formula that finds the best `w` and `b` directly. Gradient descent got to the same place by walking. That matters because most models (like the neural networks in Module 07) have no such formula: walking downhill is the only way.
 === code
 best_w, best_b = np.polyfit(x, y, 1)
 print(f"exact:    w = {best_w:.2f}, b = {best_b:.2f}")
 print(f"learned:  w = {w:.2f}, b = {b:.2f}")
+=== md
+## 12. Real data: heavier penguins, longer flippers?
+Now the same method on real measurements: predict a penguin's body mass from its flipper length.
+There's a snag. Flipper lengths are around 200, so the gradient is huge and `lr = 0.02` would make `w` explode. The fix is to **standardise** x: subtract its mean and divide by its spread, so it sits around 0. We do the same to y, so both are measured in "spreads from average".
+=== code
+pg = bp.load_penguins(dropna=True)
+fx, fy = pg["flipper_length_mm"].to_numpy(), pg["body_mass_g"].to_numpy()
+px, py = (fx - fx.mean()) / fx.std(), (fy - fy.mean()) / fy.std()
+fig, ax = plt.subplots()
+ax.scatter(px, py, alpha=0.5)
+ax.set_title("Penguins, standardised")
+ax.set_xlabel("flipper length (spreads from average)")
+ax.set_ylabel("body mass (spreads from average)")
+plt.show()
+=== md
+## 13. Your turn: train on the penguins
+Write the gradient descent loop again, this time on `px` and `py` instead of `x` and `y`: 500 steps with `lr = 0.1`. Store the results in `pw` and `pb`.
+=== task
+# your code here
+pw, pb = 0.0, 0.0
+=== solution
+pw, pb, lr = 0.0, 0.0, 0.1
+for step in range(500):
+    dw, db = gradients(px, py, pw, pb)
+    pw, pb = pw - lr * dw, pb - lr * db
+=== code
+bp.check_trained(pw, pb, px, py, "for standardised data, w is the correlation: flipper length and mass rise together strongly.")
+=== md
+A slope of about 0.87 means a penguin one spread longer in the flipper is, on average, 0.87 spreads heavier. Back in real units:
+=== code
+grams_per_mm = pw * fy.std() / fx.std()
+print(f"each extra mm of flipper goes with about {grams_per_mm:.0f} g more body mass")
 === md
 ## You built this
 This chart shows the line at four moments while it learned. Each moment has its own colour **and** line style.
@@ -155,5 +227,7 @@ bp.save_figure(fig, "m03_line_fit.png")
 ## Recap
 - A **loss** is one number for how wrong a model is. Mean squared error averages the squared misses.
 - The **gradient** says which way is uphill; stepping the other way lowers the loss.
+- You can check any gradient by nudging a number and watching the loss change.
+- A **learning curve** shows whether training worked; **standardising** keeps real data from blowing up.
 - **Gradient descent** repeats small steps downhill. The **learning rate** sets the step size.
 - The same idea trains almost every modern model, including the network you build in Module 07.

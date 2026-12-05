@@ -2,6 +2,7 @@
 # Module 01 lab: exploring the Palmer Penguins
 Machine learning learns from **data**. Before building any model, you need to look at the data closely.
 Here you explore measurements of 344 real penguins from Antarctica and make 3 charts.
+**Time:** about 80 minutes. **You'll practise:** loading a table, summarising columns, handling missing values, filtering rows, grouping, making a new feature, and choosing the right chart.
 === md
 ## 1. Load the data
 `pandas` stores data in a **DataFrame**: a table with named columns. Each row is one penguin.
@@ -46,7 +47,44 @@ Whatever you got above, the next cell loads a cleaned copy (the same as the righ
 df_clean = bp.load_penguins(dropna=True)
 len(df_clean)
 === md
-## 6. Chart 1: flipper lengths for each species
+## 6. Summary statistics
+`describe()` summarises every number column: how many values, the mean, the spread (`std`, the standard deviation), and the smallest, middle and biggest values. The rows `25%`, `50%` and `75%` are **quartiles**: a quarter of the penguins are below the 25% value, half are below the 50% value (the **median**), and so on.
+=== code
+df_clean.describe().round(1)
+=== md
+## 7. Mean or median?
+The **mean** is the usual average. The **median** is the middle value once everything is sorted. One extreme value, an **outlier**, drags the mean a long way but barely moves the median. Watch what happens if we add one made-up 60 kg penguin.
+=== code
+import pandas as pd
+
+masses = df_clean["body_mass_g"]
+with_giant = pd.concat([masses, pd.Series([60000])])
+print(f"mean:   {masses.mean():6.0f} g, with the giant: {with_giant.mean():6.0f} g")
+print(f"median: {masses.median():6.0f} g, with the giant: {with_giant.median():6.0f} g")
+=== md
+## 8. Picking rows with a condition
+`df_clean["body_mass_g"] < 3000` gives True or False for every penguin. Putting it inside `df_clean[...]` keeps only the rows that are True. This is called **filtering**.
+=== code
+small = df_clean[df_clean["body_mass_g"] < 3000]
+print(len(small), "penguins weigh under 3 kg")
+small.head()
+=== md
+## 9. Your turn: the heavy penguins
+Make a table called `heavy` with only the penguins heavier than 5000 g.
+=== task
+# your code here
+heavy = None
+=== solution
+heavy = df_clean[df_clean["body_mass_g"] > 5000]
+=== code
+bp.check_filter(heavy, df_clean)
+=== md
+You can combine conditions with `&` ("and") or `|` ("or"). Each condition needs its own brackets.
+=== code
+heavy_females = df_clean[(df_clean["body_mass_g"] > 5000) & (df_clean["sex"] == "female")]
+print(len(heavy_females), "heavy females, of species:", list(heavy_females["species"].unique()))
+=== md
+## 10. Chart 1: flipper lengths for each species
 A **histogram** shows how often each value appears. One small chart per species makes them easy to compare.
 === code
 import matplotlib.pyplot as plt
@@ -62,7 +100,7 @@ fig.suptitle("Flipper length by species")
 fig.tight_layout()
 plt.show()
 === md
-## 7. Chart 2: bill length against bill depth
+## 11. Chart 2: bill length against bill depth
 A **scatter plot** puts one dot per penguin. Each species gets its own colour **and** its own marker shape, so you can tell them apart without colour.
 === code
 fig2, ax = plt.subplots()
@@ -75,7 +113,7 @@ ax.set_ylabel("bill depth (mm)")
 ax.legend(title="species")
 plt.show()
 === md
-## 8. Chart 3: penguins per island
+## 12. Chart 3: penguins per island
 A **bar chart** compares counts. `value_counts()` counts how many rows have each value.
 === code
 counts = df_clean["island"].value_counts()
@@ -86,7 +124,7 @@ ax.set_xlabel("island")
 ax.set_ylabel("number of penguins")
 plt.show()
 === md
-## 9. Your turn: average body mass per species
+## 13. Your turn: average body mass per species
 `groupby("species")` splits the table into one group per species. Then pick the `"body_mass_g"` column and take the `.mean()`.
 === task
 # your code here
@@ -95,6 +133,32 @@ means = None
 means = df_clean.groupby("species")["body_mass_g"].mean()
 === code
 bp.check_mean_mass(means, df_clean)
+=== md
+## 14. Two-way counts
+`pd.crosstab` counts combinations: here, how many of each species were measured on each island.
+=== code
+pd.crosstab(df_clean["species"], df_clean["island"])
+=== md
+Look at the table. Which species lives on only one island? Which island has all three? This matters later: a model trained on one island's penguins might not work on another's.
+=== md
+## 15. Your turn: make a new feature
+Sometimes the most useful measurement is one you calculate. Add a column called `bill_ratio` to `df_clean`: bill length divided by bill depth. New columns are made like this: `df_clean["name"] = ...`.
+=== task
+# your code here
+=== solution
+df_clean["bill_ratio"] = df_clean["bill_length_mm"] / df_clean["bill_depth_mm"]
+=== code
+bp.check_ratio(df_clean)
+=== md
+## 16. Your turn: answer a question with code
+Which species has the longest flippers on average? Don't read it off a chart: write code that works it out, and store the species name in `answer`. Hint: group, take the mean, then `.idxmax()` gives the label of the biggest value.
+=== task
+# your code here
+answer = None
+=== solution
+answer = df_clean.groupby("species")["flipper_length_mm"].mean().idxmax()
+=== code
+bp.check_longest_flipper(answer, df_clean)
 === md
 ## You built this
 Save your scatter plot. Click the **Download** link under the cell to keep it.
@@ -105,4 +169,7 @@ bp.save_figure(fig2, "m01_penguins.png")
 - A **DataFrame** is a table; each row is one example and each column is one measurement.
 - Real data has **missing values**; you have to decide what to do with them.
 - Histograms, scatter plots and bar charts each answer a different question.
+- `describe()`, filtering with a condition, `groupby` and `crosstab` answer most questions about a table.
+- The **median** resists outliers; the **mean** doesn't.
+- You can make new **features** from old ones, like the bill ratio.
 - In the scatter plot, the species already form separate clusters. Module 02 uses that to build a model.

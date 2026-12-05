@@ -2,6 +2,7 @@
 # Module 04 lab: drawing boundaries
 Adelie and Chinstrap penguins look a lot alike. Can a straight line on a chart tell them apart?
 A model that sorts things into groups is called a **classifier**. The line it draws between the groups is its **decision boundary**. In this lab you draw one by hand, then let a model find a better one.
+**Time:** about 85 minutes. **You'll practise:** drawing a boundary, the sigmoid, reading a model's learned numbers, log loss, choosing a cut-off, and classifying three groups.
 === md
 ## 1. Two kinds of penguin
 We keep only Adelie and Chinstrap penguins, and only two measurements: bill length and bill depth. Two measurements means we can see every penguin on one flat chart.
@@ -94,7 +95,32 @@ ax = bp.plot_boundary(model, X_test, y_test)
 ax.set_title("Logistic regression on the test penguins")
 plt.show()
 === md
-## 6. Your turn: from a probability to a guess
+## 6. Inside the model
+After fitting, the model's numbers are stored: `model.coef_` holds w₁ and w₂ (one per measurement) and `model.intercept_` holds b. The score is z = w₁ × bill length + w₂ × bill depth + b.
+=== code
+print("w1, w2 =", model.coef_[0].round(3))
+print("b =", model.intercept_[0].round(3))
+X_test.head(1)
+=== md
+## 7. Your turn: work out one score
+Work out `z` for the first test penguin, the row shown above. `X_test.iloc[0]` gives that row, so `X_test.iloc[0]["bill_length_mm"]` is its bill length.
+=== task
+# your code here
+z = None
+=== solution
+row = X_test.iloc[0]
+w1, w2 = model.coef_[0]
+z = w1 * row["bill_length_mm"] + w2 * row["bill_depth_mm"] + model.intercept_[0]
+=== code
+bp.check_score(z, model, X_test)
+=== md
+Now put your score through your sigmoid and compare with the model's own probability. They should match.
+=== code
+if z is not None:
+    print("your sigmoid(z):", round(float(sigmoid(z)), 3))
+print("predict_proba:  ", round(model.predict_proba(X_test.iloc[[0]])[0, 1], 3))
+=== md
+## 8. Your turn: from a probability to a guess
 `model.predict_proba` gives the probability of each species. The model guesses Chinstrap when that probability is above 0.5.
 Write `decide(prob)`: it takes the probability of Chinstrap and gives back `"Chinstrap"` if it's above 0.5, and `"Adelie"` otherwise.
 === task
@@ -109,7 +135,7 @@ def decide(prob):
 === code
 bp.check_decide(decide)
 === md
-## 7. How sure is the model?
+## 9. How sure is the model?
 Here's a new penguin. Change its two measurements and rerun. Penguins far from the boundary get probabilities near 0 or 1. Near the boundary, the model is unsure, close to 0.5.
 === code
 import pandas as pd
@@ -118,6 +144,51 @@ new_penguin = pd.DataFrame([[45.0, 18.5]], columns=["bill_length_mm", "bill_dept
 prob = model.predict_proba(new_penguin)[0, 1]
 print(f"probability of Chinstrap: {prob:.2f}")
 print("the model guesses:", model.predict(new_penguin)[0])
+=== md
+## 10. How the model learns: log loss
+In Module 03 the loss was mean squared error. Classifiers use **log loss** instead. For one penguin: if it really is a Chinstrap, the loss is −log(p), where p is the probability the model gave Chinstrap. If it's an Adelie, the loss is −log(1 − p).
+Sure and right costs almost nothing. Sure and *wrong* costs a lot. That pushes the model to be honest about how sure it is.
+=== md
+## 11. Your turn: log loss for one penguin
+Write `log_loss_one(p, is_chinstrap)` using `np.log`.
+=== task
+# your code here
+def log_loss_one(p, is_chinstrap):
+    return None
+=== solution
+def log_loss_one(p, is_chinstrap):
+    if is_chinstrap:
+        return -np.log(p)
+    return -np.log(1 - p)
+=== code
+bp.check_log_loss(log_loss_one)
+=== md
+## 12. Moving the cut-off
+The model guesses Chinstrap above 0.5. But what if missing a Chinstrap were worse than a false alarm? A lower cut-off catches more Chinstraps but raises more false alarms. This chart shows the trade-off on the test penguins.
+=== code
+probs = model.predict_proba(X_test)[:, 1]
+is_c = (y_test == "Chinstrap").to_numpy()
+cuts = np.linspace(0.05, 0.95, 19)
+fig, ax = plt.subplots()
+ax.plot(cuts, [(probs[is_c] > c).mean() for c in cuts], label="Chinstraps caught", linestyle="-")
+ax.plot(cuts, [(probs[~is_c] > c).mean() for c in cuts], label="Adelies wrongly called Chinstrap", linestyle="--")
+ax.axvline(0.5, color="grey", linestyle=":")
+ax.set_title("Changing the cut-off")
+ax.set_xlabel("cut-off probability")
+ax.set_ylabel("fraction of that species")
+ax.legend()
+plt.show()
+=== md
+Every cut-off trades one kind of mistake for the other. Module 05 turns these two lines into **precision** and **recall**, and shows how to choose.
+## 13. All three species
+Logistic regression isn't limited to two groups. With three species it draws three regions. Here are all the penguins, with the same two measurements.
+=== code
+X3, y3 = df[["bill_length_mm", "bill_depth_mm"]], df["species"]
+X3_train, X3_test, y3_train, y3_test = train_test_split(X3, y3, test_size=0.25, random_state=0)
+model3 = LogisticRegression(max_iter=1000).fit(X3_train, y3_train)
+ax = bp.plot_boundary(model3, X3_test, y3_test)
+ax.set_title(f"Three species: test accuracy {model3.score(X3_test, y3_test):.2f}")
+plt.show()
 === md
 ## You built this
 The boundary over every penguin, with the shaded areas showing what the model would guess anywhere on the chart.
@@ -133,3 +204,5 @@ bp.save_figure(fig, "m04_boundary.png")
 - **Logistic regression** gives each example a score, and the **sigmoid** turns that into a probability.
 - The model guesses the more likely group, so the boundary is exactly where it's 50/50.
 - Examples near the boundary are the ones the model is least sure about.
+- The model's learned numbers (`coef_`, `intercept_`) give the score; you can work it out by hand.
+- **Log loss** punishes confident wrong guesses hardest; the **cut-off** trades one mistake for another.
