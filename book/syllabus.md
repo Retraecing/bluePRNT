@@ -15,11 +15,11 @@ There's no fixed schedule. Pick a pace that suits you, or ignore the weeks and g
 | 6 (3) | [05 Don't Fool Yourself](modules/05/index.md) | An overfitting curve that catches a model memorising | Ready <span class="done-mark" data-module="05"></span> |
 | 7 (4) | [06 Trees and Forests](modules/06/index.md) | A readable tree, then a forest that beats it | Ready <span class="done-mark" data-module="06"></span> |
 | 8 (4) | [07 Build a Brain](modules/07/index.md) | A small network that learns a curvy boundary | Ready <span class="done-mark" data-module="07"></span> |
-| 9 (5) | [08 Teaching Computers to See](modules/08/index.md) | A digit recognizer, tested on a digit you draw | Coming soon |
+| 9 (5) | [08 Teaching Computers to See](modules/08/index.md) | A digit recognizer, tested on a digit you draw | Ready <span class="done-mark" data-module="08"></span> |
 | 10 (5) | [09 ML in the Real World](modules/09/index.md) | A dataset card | Coming soon |
 | 11 (6) | [10 How AI Writes](modules/10/index.md) | A character-level text generator | Coming soon |
 | 12 (6) | [Final project](project/brief.md) | Your own model, honestly evaluated | Coming soon |
 
-Modules 00 to 07 are ready to go. We're writing Modules 08 to 10 and the final project now.
+Modules 00 to 08 are ready to go. We're writing Modules 09 and 10 and the final project now.
 
 <p class="progress-count"></p>

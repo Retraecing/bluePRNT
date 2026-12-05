@@ -26,7 +26,7 @@ html_theme.sidebar_secondary.remove: true
 
 ## The course
 
-Each module builds on the one before, so it's worth going in order. Modules 00 to 07 are ready now; we're writing the rest. The weeks assume about 2½ hours a week, but there are no deadlines.
+Each module builds on the one before, so it's worth going in order. Modules 00 to 08 are ready now; we're writing the rest. The weeks assume about 2½ hours a week, but there are no deadlines.
 
 <div class="table-scroll">
 <table class="course">
@@ -44,7 +44,7 @@ Each module builds on the one before, so it's worth going in order. Modules 00 t
 <tr><td class="wk">7</td><td><a href="modules/06/index.html"><span class="num">06</span>Trees and Forests</a></td><td>Build a decision tree you can read like a flowchart, then a random forest that beats a single deep tree.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="06"></span></td></tr>
 <tr class="stage"><th colspan="4" scope="rowgroup">Neural networks</th></tr>
 <tr><td class="wk">8</td><td><a href="modules/07/index.html"><span class="num">07</span>Build a Brain</a></td><td>Build a small neural network from neurons and layers, and watch it learn a curved boundary no straight line can draw.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="07"></span></td></tr>
-<tr class="later"><td class="wk">9</td><td><a href="modules/08/index.html"><span class="num">08</span>Teaching Computers to See</a></td><td>Turn images into numbers and train a digit recognizer, then test it on a digit you draw yourself.</td><td class="st"><span class="soon">Coming soon</span></td></tr>
+<tr><td class="wk">9</td><td><a href="modules/08/index.html"><span class="num">08</span>Teaching Computers to See</a></td><td>Turn images into numbers and train a digit recognizer, then test it on a digit you draw yourself.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="08"></span></td></tr>
 <tr class="stage"><th colspan="4" scope="rowgroup">ML in the world</th></tr>
 <tr class="later"><td class="wk">10</td><td><a href="modules/09/index.html"><span class="num">09</span>ML in the Real World</a></td><td>Ask who a dataset leaves out and where a model could do harm, then write a dataset card.</td><td class="st"><span class="soon">Coming soon</span></td></tr>
 <tr class="later"><td class="wk">11</td><td><a href="modules/10/index.html"><span class="num">10</span>How AI Writes</a></td><td>Learn how chatbots pick the next word by building a tiny text generator that writes one character at a time.</td><td class="st"><span class="soon">Coming soon</span></td></tr>
@@ -145,6 +145,7 @@ modules/06/index
 :caption: Neural networks
 
 modules/07/index
+modules/08/index
 ```
 
 ```{toctree}

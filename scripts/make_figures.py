@@ -226,6 +226,52 @@ def m07_network():
     fig.tight_layout(); save(fig, "m07_network.png")
 
 
+def m08_digits():
+    # the lab's digits and network (notebooks/src/08_lab.txt steps 2-5)
+    import warnings
+    from sklearn.datasets import load_digits
+    from sklearn.model_selection import train_test_split
+    from sklearn.neural_network import MLPClassifier
+    warnings.simplefilter("ignore")
+    d = load_digits()
+    Xtr, Xte, ytr, yte = train_test_split(d.data / 16, d.target, test_size=0.25, random_state=0)
+    net = MLPClassifier((32,), learning_rate_init=0.01, max_iter=300, random_state=0).fit(Xtr, ytr)
+    return d, Xtr, ytr, Xte, yte, net
+
+
+def m08_pixels():
+    # one digit as a grid of numbers next to its picture, then the 10 average digits
+    d, Xtr, ytr, *_ = m08_digits()
+    fig = plt.figure(figsize=(14, 4.2))
+    gs = fig.add_gridspec(2, 10, height_ratios=[2.2, 1], hspace=0.6)
+    a, b = fig.add_subplot(gs[0, 1:4]), fig.add_subplot(gs[0, 5:8])
+    img = d.images[0].astype(int)
+    a.imshow(img, cmap="Blues", vmin=0, vmax=40)
+    for (r, c), v in np.ndenumerate(img):
+        a.text(c, r, v, ha="center", va="center", fontsize=9, color=INK)
+    a.set_title("1. One digit as numbers (0 to 16)"); a.set_xticks([]); a.set_yticks([]); a.grid(False)
+    b.imshow(img, cmap="gray_r"); b.set_title("2. The same numbers as a picture")
+    fig.text(0.5, 0.36, "3. The average of every training image of each digit", ha="center", fontsize=11); b.axis("off")
+    for k in range(10):
+        ax = fig.add_subplot(gs[1, k]); ax.imshow(Xtr[ytr == k].mean(axis=0).reshape(8, 8), cmap="gray_r"); ax.axis("off")
+        ax.set_title(f"average {k}", fontsize=9)
+    save(fig, "m08_pixels.png")
+
+
+DRAWN_7 = [".######.", "......#.", ".....#..", "....#...", "...#....", "...#....", "...#....", "...#...."]
+
+
+def m08_result():
+    *_, net = m08_digits()
+    px = np.array([1 if ch == "#" else 0 for row in DRAWN_7 for ch in row])
+    probs = net.predict_proba([px])[0]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9, 3.5), gridspec_kw={"width_ratios": [1, 2]})
+    a.imshow(px.reshape(8, 8), cmap="gray_r"); a.set_title("your drawing"); a.axis("off")
+    b.bar(range(10), probs); b.set(xticks=range(10), ylim=(0, 1), xlabel="digit", ylabel="confidence")
+    b.set_title(f"the network says {probs.argmax()} ({probs.max():.0%} sure)")
+    save(fig, "result_m08.png")
+
+
 # --- "you built this": each lab's final chart, made with the lab's own code, shown at the end of the lesson ---
 def results():
     from sklearn.linear_model import LogisticRegression
@@ -291,5 +337,5 @@ def results():
 
 
 if __name__ == "__main__":
-    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, m05_overfit, m06_forest, m07_network, results):
+    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, m05_overfit, m06_forest, m07_network, m08_pixels, m08_result, results):
         f()

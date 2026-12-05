@@ -39,6 +39,9 @@ column
 data
   Recorded facts, such as measurements of penguins. Machine learning learns patterns from data.
 
+data augmentation
+  Making extra training examples by changing the ones you have, for example moving, turning or brightening images, so a model learns that those changes don't alter the answer.
+
 DataFrame
   A table of data in pandas, with named columns and one row per example.
 
@@ -65,6 +68,9 @@ feature importance
 
 fit
   The learning step: the model looks at the training data and adjusts itself. In scikit-learn: `model.fit(X_train, y_train)`.
+
+flattening
+  Laying the rows of an image end to end so the whole grid becomes one row of numbers. An 8 by 8 image becomes 64 numbers.
 
 function
   A named, reusable recipe of code. You give it inputs, and it can `return` a result.
@@ -155,6 +161,9 @@ overfitting
 
 pandas
   The Python library for working with tables of data (DataFrames).
+
+pixel
+  One tiny square of a digital image. Each pixel is stored as a number for how dark or bright it is (or three numbers, for red, green and blue).
 
 precision
   Of the times a model says yes, the fraction that are right: tp / (tp + fp).

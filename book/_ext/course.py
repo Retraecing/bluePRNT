@@ -90,6 +90,7 @@ RESULT_ALT = {
     "05": "Training error and validation error against curve bendiness from 1 to 12: training error keeps falling, validation error is lowest at degree 3 and higher for every bendier curve, and a dotted line marks degree 3 as chosen.",
     "06": "A decision tree drawn as boxes and arrows: the first question is flipper length at most 206.5 mm, then bill length on the left and bill depth on the right, ending in four leaves labelled Adelie, Chinstrap, Gentoo and Chinstrap, with test accuracy 0.98 in the title.",
     "07": "Two rings of points, an inner ring and an outer ring, with a closed, many-sided boundary drawn around the inner ring by a network with 8 hidden neurons, and validation accuracy 1.00 in the title.",
+    "08": "A handwritten 7 drawn as an 8 by 8 grid of black squares, next to a bar chart of the network's confidence for each digit from 0 to 9. The bar for 7 is tallest at about 0.83, with small bars for 2, 3 and 5, and the title says the network says 7, 83% sure.",
     "04": "Adelie and Chinstrap penguins plotted by bill length and depth, with the area on each side of a slanted boundary line shaded in that species' colour.",
 }
 
