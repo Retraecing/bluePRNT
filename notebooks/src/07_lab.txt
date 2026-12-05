@@ -1,0 +1,216 @@
+=== md
+# Module 07 lab: build a brain
+A neural network is lots of tiny, simple calculations, called neurons, wired together. In this lab you write a neuron yourself, wire two of them into a network that solves a problem no straight line can, then train a real network that learns a curved boundary on its own.
+**Time:** about 80 minutes. **You'll practice:** writing a neuron, combining neurons, reading a training curve, and counting what a network learns.
+=== md
+## 1. A neuron is a tiny calculation
+In Module 04, logistic regression multiplied each measurement by a weight, added them up with a bias, and put the total through the sigmoid. A **neuron** does the same thing, with a different last step.
+Most networks today use **ReLU** (short for "rectified linear unit") as the last step, because it's simple and works well: negative numbers become 0, and positive numbers pass through unchanged.
+relu(z) = the bigger of 0 and z
+So relu(−2) = 0, relu(0) = 0, and relu(3) = 3. The chart below draws it: flat, then a bend, then a straight line going up.
+=== code
+import matplotlib.pyplot as plt
+
+zs = [z / 10 for z in range(-30, 31)]
+fig, ax = plt.subplots()
+ax.plot(zs, [max(0, z) for z in zs])
+ax.set_title("ReLU: negatives become 0")
+ax.set_xlabel("z (the neuron's total)")
+ax.set_ylabel("relu(z)")
+plt.show()
+=== md
+## 2. Your turn: write relu
+Python's `max(a, b)` gives the bigger of two numbers.
+=== task
+# your code here
+def relu(z):
+    return None
+=== solution
+def relu(z):
+    return max(0, z)
+=== code
+bp.check_relu(relu)
+=== md
+## 3. Your turn: write a neuron
+A neuron with two inputs, `x1` and `x2`, has a weight for each and one bias. It works out the weighted sum, then puts it through relu:
+neuron = relu(w1 × x1 + w2 × x2 + b)
+=== task
+# your code here
+def neuron(x1, x2, w1, w2, b):
+    total = None  # 1. the weighted sum, plus the bias
+    return None  # 2. put total through relu
+=== solution
+def neuron(x1, x2, w1, w2, b):
+    total = w1 * x1 + w2 * x2 + b
+    return relu(total)
+=== code
+bp.check_neuron(neuron)
+=== try
+Work one out on paper, then check it with code: x1 = 2, x2 = 3, w1 = 1, w2 = −1, b = 0.5. What's the weighted sum, and what does the neuron give?
+
+*Your answer:* ...
+--- code
+print(neuron(2, 3, 1, -1, 0.5))
+=== md
+Whatever you got above, the next cell defines the standard `relu` and `neuron`, so everyone carries on with working ones.
+=== code
+def relu(z):
+    return max(0, z)
+
+def neuron(x1, x2, w1, w2, b):
+    return relu(w1 * x1 + w2 * x2 + b)
+=== md
+## 4. A problem one cut can't solve
+Here's a simple pattern on a number line. Points between −1 and 1 are "inside" (circles); everything else is "outside" (triangles).
+=== code
+import numpy as np
+
+xs = np.linspace(-3, 3, 25)
+outside = np.abs(xs) > 1
+fig, ax = plt.subplots(figsize=(8, 1.8))
+ax.scatter(xs[~outside], [0] * (~outside).sum(), marker="o", label="inside")
+ax.scatter(xs[outside], [0] * outside.sum(), marker="^", label="outside")
+ax.set_yticks([])
+ax.set_xlabel("x")
+ax.legend()
+plt.show()
+=== md
+A single neuron makes one bend, so it can only say "x is bigger than something" or "x is smaller than something". That's one cut on the line, and one cut can't pick out *both* sides at once.
+Two neurons can. The first, relu(x − 1), is 0 until x passes 1, then rises. The second, relu(−x − 1), is 0 until x drops below −1, then rises. Add them: the total is 0 inside the band and above 0 outside it.
+=== try
+Before you code it: what do relu(x − 1) and relu(−x − 1) give at x = 2? At x = 0? At x = −3?
+
+*Your answer:* ...
+=== md
+## 5. Your turn: two neurons, one network
+Write `band_net(x)`: add up the two neurons.
+=== task
+# your code here
+def band_net(x):
+    right = relu(x - 1)  # switches on above 1
+    left = None  # switches on below -1: relu(-x - 1)
+    return None  # add them
+=== solution
+def band_net(x):
+    right = relu(x - 1)
+    left = relu(-x - 1)
+    return right + left
+=== code
+bp.check_band_net(band_net)
+=== md
+Now use it to sort every point: if the network's total is above 0, say "outside". Then count how many it gets right.
+=== code
+def band_net(x):
+    return relu(x - 1) + relu(-x - 1)
+
+guesses = np.array([band_net(x) > 0 for x in xs])
+print(f"right: {(guesses == outside).sum()} of {len(xs)}")
+=== md
+All 25 right, with two neurons whose weights you set by hand. Each neuron makes one bend, and adding them builds a shape that no single bend can make. That's the whole idea of a neural network: many simple bends, combined.
+=== try
+Change the band so "inside" means between −2 and 2. Which numbers in `band_net` do you need to change? Change them, and rerun this cell and the one before.
+
+*Your answer:* ...
+=== md
+## 6. A curved boundary in 2D
+Now a harder problem: two rings of points, one inside the other. `make_circles` makes them. First, try logistic regression from Module 04, which can only draw a straight line.
+=== code
+from sklearn.datasets import make_circles
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+X, y = make_circles(300, noise=0.1, factor=0.4, random_state=0)
+X_fit, X_val, y_fit, y_val = train_test_split(X, y, test_size=0.3, random_state=0)
+line = LogisticRegression().fit(X_fit, y_fit)
+print(f"straight line, validation: {line.score(X_val, y_val):.2f}")
+bp.plot_boundary(line, X_fit, y_fit)
+plt.show()
+=== md
+No straight line can separate a ring from the ring around it, so it does no better than guessing: here it scores even a little worse than a coin flip. We need a boundary that curves all the way round.
+## 7. Train a real network
+`MLPClassifier` is scikit-learn's neural network ("MLP" stands for multi-layer perceptron, an old name for this kind of network). `hidden_layer_sizes=(8,)` means one **hidden layer** of 8 neurons between the inputs and the answer. Nobody sets their weights by hand: training finds them.
+`learning_rate_init` is the step size, the same idea as in Module 03, and `max_iter` is the most steps it may take. The first line hides a warning that appears when training stops before it has fully settled; it doesn't stop anything working.
+=== code
+import warnings
+from sklearn.exceptions import ConvergenceWarning
+from sklearn.neural_network import MLPClassifier
+warnings.filterwarnings("ignore", category=ConvergenceWarning)
+
+net = MLPClassifier(hidden_layer_sizes=(8,), learning_rate_init=0.01, max_iter=1000, random_state=0)
+net.fit(X_fit, y_fit)
+print(f"network, validation: {net.score(X_val, y_val):.2f}")
+bp.plot_boundary(net, X_fit, y_fit)
+plt.show()
+=== md
+The network draws a closed, curved boundary around the inner ring. Each of its 8 hidden neurons makes one straight cut across the plane, and the network adds the cuts together to build a curved shape, just like your two neurons built the band.
+=== try
+How many neurons does it take? Predict the validation score with 1, 2, 3 and 4 hidden neurons, then run it and look at the boundaries.
+
+*Your answer:* ...
+--- code
+fig, axes = plt.subplots(1, 4, figsize=(16, 4))
+for ax, n in zip(axes, [1, 2, 3, 4]):
+    m = MLPClassifier(hidden_layer_sizes=(n,), learning_rate_init=0.01, max_iter=1000, random_state=0).fit(X_fit, y_fit)
+    bp.plot_boundary(m, X_fit, y_fit, ax=ax)
+    ax.set_title(f"{n} neuron(s): validation {m.score(X_val, y_val):.2f}")
+plt.show()
+=== md
+## 8. Watching it learn
+The network learns by gradient descent, exactly like your line in Module 03: measure the loss, work out which way to nudge every weight to make it smaller, take a small step, repeat. Working out the nudges for every weight in every layer has its own name, **backpropagation**, but the idea is the same downhill walk.
+`net.loss_curve_` holds the loss after each pass through the training data. Plot it.
+=== code
+fig, ax = plt.subplots()
+ax.plot(net.loss_curve_)
+ax.set_title("The network's loss while it trains")
+ax.set_xlabel("pass through the training data")
+ax.set_ylabel("loss (log loss, from Module 04)")
+plt.show()
+=== md
+The loss starts high, falls quickly while the network finds the rough shape, then flattens out as it fine-tunes. This is the same kind of curve as Module 03's, for a model with many more weights.
+=== try
+Change `learning_rate_init=0.01` to `0.0001` in the step 7 cell and rerun it, then rerun this chart. Predict first: what happens to the curve and the score? Then set it back to `0.01` and rerun both cells.
+
+*Your answer:* ...
+=== md
+## 9. Your turn: count the numbers it learned
+Every connection between two layers has a weight, and every neuron after the input has a bias. For two layers of sizes `a` and `b`, that's `a × b` weights plus `b` biases.
+Our network has layers of sizes `[2, 8, 1]`: 2 inputs, 8 hidden neurons, 1 output. Write `n_params(sizes)` to count everything it learns, for any list of layer sizes. `zip(sizes, sizes[1:])` gives each pair of neighbouring layers: for `[2, 8, 1]`, it gives `(2, 8)` and then `(8, 1)`.
+=== task
+# your code here
+def n_params(sizes):
+    total = 0
+    for a, b in zip(sizes, sizes[1:]):
+        total = total + 0  # add the weights and biases between these two layers
+    return total
+=== solution
+def n_params(sizes):
+    total = 0
+    for a, b in zip(sizes, sizes[1:]):
+        total = total + a * b + b
+    return total
+=== code
+bp.check_n_params(n_params)
+=== md
+Check your count against the network itself. `net.coefs_` holds its weights and `net.intercepts_` its biases, one array per pair of layers; `.size` counts the numbers in an array.
+=== code
+counted = sum(w.size for w in net.coefs_) + sum(b.size for b in net.intercepts_)
+print(f"numbers inside the trained network: {counted}")
+=== try
+How many numbers does a network with two hidden layers of 16 have, `[2, 16, 16, 1]`? Predict, then use `n_params`. How does it compare with the 33 in ours?
+
+*Your answer:* ...
+=== md
+## You built this
+Your network's curved boundary, the shape a straight line could never draw. Click the **Download** link under the cell to save it.
+=== code
+fig, ax = plt.subplots()
+bp.plot_boundary(net, X_fit, y_fit, ax=ax)
+ax.set_title(f"A network with 8 hidden neurons (validation {net.score(X_val, y_val):.2f})")
+plt.show()
+bp.save_figure(fig, "m07_network.png")
+=== md
+## Recap
+- A **neuron** multiplies its inputs by weights, adds a bias, and puts the total through an **activation** such as **ReLU**.
+- One neuron makes one bend. A **hidden layer** of neurons adds many bends together, so a network can draw curved boundaries that no straight line can.
+- Networks learn by gradient descent, the same downhill walk as Module 03. Working out the nudge for every weight is called **backpropagation**.
+- More neurons can draw more complicated shapes, but they also mean more numbers to learn.

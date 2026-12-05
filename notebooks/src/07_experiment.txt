@@ -1,0 +1,87 @@
+=== md
+# Module 07 experiment: same network, different luck?
+**Time:** about 35 minutes.
+=== md
+## 1. Question
+**If you train the same network on the same data twice, do you get the same network?**
+=== md
+## 2. Prediction
+Before training, a network's weights are set to small random numbers, and training walks downhill from there. `random_state` picks which random start. You'll train a small network, with only 3 hidden neurons, from 8 different random starts. Double-click this cell and write: will the 8 validation scores be the same, close, or very different? And what about a bigger network with 8 neurons?
+
+*My prediction:* ...
+=== md
+## 3. Run
+The rings from the lab, and the same warning hidden.
+=== code
+import warnings
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_circles
+from sklearn.exceptions import ConvergenceWarning
+from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPClassifier
+warnings.filterwarnings("ignore", category=ConvergenceWarning)
+
+X, y = make_circles(300, noise=0.1, factor=0.4, random_state=0)
+X_fit, X_val, y_fit, y_val = train_test_split(X, y, test_size=0.3, random_state=0)
+=== md
+Train a 3-neuron network from 8 random starts. Only `random_state` changes: the data, the size and the step size are all the same.
+=== code
+small_scores = []
+for seed in range(8):
+    m = MLPClassifier(hidden_layer_sizes=(3,), learning_rate_init=0.01, max_iter=1000, random_state=seed).fit(X_fit, y_fit)
+    small_scores.append(m.score(X_val, y_val))
+    print(f"start {seed}: validation {small_scores[-1]:.2f}")
+=== md
+Same data, same network, very different results. One start does worse than a coin flip. Gradient descent only walks downhill from wherever it starts, so a bad start can leave it stuck in a dip that isn't the lowest one, called a **local minimum**.
+Draw four of them to see what each one learned.
+=== code
+fig, axes = plt.subplots(1, 4, figsize=(16, 4))
+for ax, seed in zip(axes, [0, 1, 2, 7]):
+    m = MLPClassifier(hidden_layer_sizes=(3,), learning_rate_init=0.01, max_iter=1000, random_state=seed).fit(X_fit, y_fit)
+    bp.plot_boundary(m, X_fit, y_fit, ax=ax)
+    ax.set_title(f"start {seed}: validation {m.score(X_val, y_val):.2f}")
+plt.show()
+=== try
+With only 3 neurons, the boundary is built from just three straight cuts, so at best it makes a rough triangle. Look at the four charts: can you spot the three cuts in each one? Which start found the best triangle?
+
+*Your answer:* ...
+=== md
+## Part 2: does size help?
+Now the same 8 starts with 8 hidden neurons instead of 3.
+=== code
+big_scores = []
+for seed in range(8):
+    m = MLPClassifier(hidden_layer_sizes=(8,), learning_rate_init=0.01, max_iter=1000, random_state=seed).fit(X_fit, y_fit)
+    big_scores.append(m.score(X_val, y_val))
+print(f"3 neurons: from {min(small_scores):.2f} to {max(small_scores):.2f}")
+print(f"8 neurons: from {min(big_scores):.2f} to {max(big_scores):.2f}")
+=== md
+Plot both lists as dots, so you can see the spread.
+=== code
+fig, ax = plt.subplots()
+ax.scatter(small_scores, [1] * 8, marker="o", label="3 neurons")
+ax.scatter(big_scores, [0] * 8, marker="^", label="8 neurons")
+ax.set_yticks([0, 1], ["8 neurons", "3 neurons"])
+ax.set_xlabel("validation accuracy")
+ax.set_title("8 random starts for each size")
+ax.legend()
+plt.show()
+=== try
+Predict what happens with 4 neurons: closer to the 3-neuron spread or the 8-neuron one? Change `(8,)` to `(4,)` in the Part 2 cell, rerun both cells, and compare.
+
+*Your answer:* ...
+=== md
+## Try more
+The step size matters too, just like in Module 03. Predict which of these step sizes ends with the lowest loss after 300 steps, then run it.
+
+*Your answer:* ...
+=== code
+for lr in [0.0001, 0.001, 0.01, 0.1, 1.0]:
+    m = MLPClassifier(hidden_layer_sizes=(8,), learning_rate_init=lr, max_iter=300, random_state=0).fit(X_fit, y_fit)
+    print(f"step size {lr:<6}: final loss {m.loss_curve_[-1]:.3f}, validation {m.score(X_val, y_val):.2f}")
+=== md
+## 4. Explain
+Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why can the same network end up so different from one start to another? Why did the bigger network depend less on its start? If you were training a network for real, what would you do about the luck of the start?
+
+*What happened:* ...
