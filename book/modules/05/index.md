@@ -51,7 +51,7 @@ What happens to precision and recall if the model gets more careful and only fla
 
 ### Lab (guided) – Catch a model memorising
 
-You'll fit curves with more and more bends to noisy data and watch the bendiest one memorise it. Then you'll write the function that catches it by scoring on points the curve never saw, choose the best curve with a validation set, and see accuracy get fooled by a rare group. Finally you'll write precision and recall and score a real model. Allow about 85 minutes.
+You'll fit curves with more and more bends to noisy data and watch the bendiest one memorise it. Then you'll write the function that catches it by scoring on points the curve never saw, choose the best curve with a validation set, and see accuracy get fooled by a rare group. Finally you'll write precision and recall and score a real model. Allow about 75 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=05_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/05_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>

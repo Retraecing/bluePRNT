@@ -53,6 +53,10 @@ ax.set_xlabel("distance between the group centres")
 ax.set_ylabel("test accuracy (fraction correct)")
 ax.legend()
 plt.show()
+=== try
+Give the model a second measurement that also separates the groups. In the first code cell, change `[distance, 0]` to `[distance, distance]` and rerun everything. Predict: at distance 1, does accuracy go up? Why? (This is "find a better measurement" done by hand.)
+
+*Your answer:* ...
 === md
 ## Try more
 Try distances between 1 and 2, like 1.5. Or change the 1 in `rng.normal(..., 1, ...)` to 0.5 to make each cloud tighter. What happens?
@@ -76,7 +80,11 @@ ax.set_xlabel("training points per group (log scale)")
 ax.set_ylabel("test accuracy (fraction correct)")
 plt.show()
 === md
-Accuracy stays around 0.77 whether the model sees 5 points per group or 2,000. More data helps the model place its line, but even the best possible line can't undo overlap. The limit comes from the data itself; to do better, you need a measurement that pulls the groups apart.
+Accuracy stays around 0.77 whether the model sees 5 points per group or 2,000. More data helps the model place its line, but even the best possible line can't undo overlap. The limit comes from the data itself: about 0.77 of the points sit on their own group's side of the overlap, and no line can do better than that. To do better, you need a measurement that pulls the groups apart.
+=== try
+Change `sizes` to `[1, 2, 5, 20, 100]`. Where does more data actually help? Then change `distance=1.5` to `3` in `make_n` and rerun. Is there a new ceiling?
+
+*Your answer:* ...
 === md
 ## 4. Explain
 Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why can't any straight line get everything right when the groups overlap? What happens at distance 0, and why? Why didn't more data fix the overlap? Was your prediction right?

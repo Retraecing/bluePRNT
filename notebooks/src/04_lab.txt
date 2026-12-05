@@ -2,7 +2,7 @@
 # Module 04 lab: drawing boundaries
 Adelie and Chinstrap penguins look a lot alike. Can a straight line on a chart tell them apart?
 A model that sorts things into groups is called a **classifier**. The line it draws between the groups is its **decision boundary**. In this lab you draw one by hand, then let a model find a better one.
-**Time:** about 85 minutes. **You'll practice:** drawing a boundary, the sigmoid, reading a model's learned numbers, log loss, choosing a cut-off, and classifying three groups.
+**Time:** about 80 minutes. **You'll practice:** drawing a boundary, the sigmoid, reading a model's learned numbers, log loss, choosing a cut-off, and classifying three groups.
 === md
 ## 1. Two kinds of penguin
 We keep only Adelie and Chinstrap penguins, and only two measurements: bill length and bill depth. Two measurements means we can see every penguin on one flat chart.
@@ -75,6 +75,12 @@ ax.set_title("The sigmoid function")
 ax.set_xlabel("score z")
 ax.set_ylabel("probability")
 plt.show()
+=== try
+Predict `sigmoid(0)`, `sigmoid(6)` and `sigmoid(-6)` before you run this.
+
+*Your answer:* ...
+--- code
+print(sigmoid(0), round(sigmoid(6), 4), round(sigmoid(-6), 4))
 === md
 ## 4. Let the model find the line
 Same steps as Module 02: split the data, `fit` on the training set, then check accuracy on the test set and compare with a baseline.
@@ -87,6 +93,12 @@ model = LogisticRegression().fit(X_train, y_train)
 baseline = (y_test == y_train.mode()[0]).mean()
 print(f"always guessing {y_train.mode()[0]}: {baseline:.2f}")
 print(f"logistic regression: {model.score(X_test, y_test):.2f}")
+=== try
+Where does the baseline come from? Count the two species in the training set and work it out yourself.
+
+*Your answer:* ...
+--- code
+y_train.value_counts()
 === md
 ## 5. See the boundary
 `bp.plot_boundary` shades the area the model calls Adelie in one colour and Chinstrap in another, with the boundary as a black line. Compare it with your line from step 2.
@@ -97,6 +109,10 @@ plt.show()
 === md
 ## 6. Inside the model
 After fitting, the model's numbers are stored: `model.coef_` holds w₁ and w₂ (one per measurement) and `model.intercept_` holds b. The score is z = w₁ × bill length + w₂ × bill depth + b.
+=== try
+Before you run the next cell, predict the signs of w₁ and w₂. Longer bills push towards Chinstrap; deeper bills push towards Adelie. Which number should be positive, and which negative?
+
+*Your answer:* ...
 === code
 print("w1, w2 =", model.coef_[0].round(3))
 print("b =", model.intercept_[0].round(3))
@@ -122,6 +138,14 @@ Now put your score through your sigmoid and compare with the model's own probabi
 if z is not None:
     print("your sigmoid(z):", round(float(sigmoid(z)), 3))
 print("predict_proba:  ", round(model.predict_proba(X_test.iloc[[0]])[0, 1], 3))
+=== try
+Put the model's line on your slider chart from step 2. The boundary is where z = 0, so bill depth = −(w₁ × bill length + b) / w₂: a slope of −w₁/w₂ and an intercept of −b/w₂. How close was your hand-drawn line?
+
+*Your answer:* ...
+--- code
+w1m, w2m = model.coef_[0]
+bm = model.intercept_[0]
+my_line(round(-w1m / w2m, 2), round(-bm / w2m, 1))
 === md
 ## 8. Your turn: from a probability to a guess
 `model.predict_proba` gives the probability of each species. The model guesses Chinstrap when that probability is above 0.5.
@@ -150,12 +174,16 @@ print("the model guesses:", model.predict(new_penguin)[0])
 === md
 ## 10. How the model learns: log loss
 In Module 03 the loss was mean squared error. Classifiers use **log loss** instead. For one penguin: if it really is a Chinstrap, the loss is −log(p), where p is the probability the model gave Chinstrap. If it's an Adelie, the loss is −log(1 − p).
-Sure and right costs almost nothing. Sure and *wrong* costs a lot. That pushes the model to be honest about how sure it is.
+Sure and right costs almost nothing. Sure and *wrong* costs a lot. That pushes the model to be honest about how sure it is. When you call `fit`, the model walks downhill on the average log loss over all the training penguins, just like gradient descent in Module 03.
 === md
 **What's log?** You don't need the maths of logarithms here, only their shape: `-np.log(p)` is small when p is close to 1, and shoots up as p gets close to 0. Run this and look at the numbers.
 === code
 for p in [0.99, 0.9, 0.5, 0.1, 0.01]:
     print(f"p = {p}: -log(p) = {-np.log(p):.2f}")
+=== try
+Add `0.001` and `0.0001` to the list above. Predict: each time p gets 10 times smaller, does the loss double, or go up by about the same amount each time?
+
+*Your answer:* ...
 === md
 ## 11. Your turn: log loss for one penguin
 Write `log_loss_one(p, is_chinstrap)`. It's an `if`/`else` like `decide`: when `is_chinstrap` is True, return `-np.log(p)`; otherwise return `-np.log(1 - p)`.
@@ -186,6 +214,10 @@ ax.set_xlabel("cut-off probability")
 ax.set_ylabel("fraction of that species")
 ax.legend()
 plt.show()
+=== try
+Read off the chart: at a cut-off of 0.2, roughly what fraction of Chinstraps are caught, and what fraction of Adelies are false alarms? When might that trade be worth it?
+
+*Your answer:* ...
 === md
 Every cut-off trades one kind of mistake for the other. Module 05 turns these two lines into **precision** and **recall**, and shows how to choose.
 ## 13. All three species
@@ -197,6 +229,10 @@ model3 = LogisticRegression(max_iter=1000).fit(X3_train, y3_train)
 ax = bp.plot_boundary(model3, X3_test, y3_test)
 ax.set_title(f"Three species: test accuracy {model3.score(X3_test, y3_test):.2f}")
 plt.show()
+=== try
+In the cell above, swap `"bill_depth_mm"` for `"flipper_length_mm"` (in the first line). Predict: does three-species accuracy go up or down? Use your Module 01 charts to explain.
+
+*Your answer:* ...
 === md
 ## You built this
 The boundary over every penguin, with the shaded areas showing what the model would guess anywhere on the chart.

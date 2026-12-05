@@ -67,7 +67,7 @@ You'll split the data, fit a kNN model, measure its accuracy and compare it with
 
 ### Experiment (open-ended) – How does k change accuracy?
 
-Try every k from 1 to 60 and plot training and test accuracy. Then find out how much one lucky split can change the score. Allow about 30 minutes.
+Try every k from 1 to 60 and plot training and test accuracy. Then find out how much one lucky split can change the score. Allow about 25 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=02_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/02_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab. Best after the lab: it builds on what you did there.</p>

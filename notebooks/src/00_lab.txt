@@ -2,7 +2,7 @@
 # Module 00 lab: your first code
 In this lab you write a tiny program, one small step at a time.
 Run each grey code cell with **Shift + Enter**. Read the text above it first.
-**Time:** about 75 minutes, with breaks whenever you like. **You'll practice:** variables, lists, loops, decisions with `if`, writing functions, reading and fixing other people's code, and drawing a chart.
+**Time:** about 85 minutes, with breaks whenever you like. **You'll practice:** variables, lists, loops, decisions with `if`, writing functions, reading and fixing other people's code, and drawing a chart.
 === md
 ## Before you start: a tour of the notebook
 Take a few minutes to learn your way around. Each number on the picture is explained underneath. (Your screen may be wider, but the buttons are the same.)
@@ -72,6 +72,12 @@ A **list** holds many values in order, inside square brackets.
 temps = [18, 21, 19, 24, 22, 20, 23]
 print(len(temps))
 print(temps[0])
+=== try
+Predict what `temps[-1]` gives, then run the cell below. Then change `-1` to `7` and run it again: you'll get an error. A list of 7 items has positions 0 to 6, and a negative position counts back from the end. Write what each one did.
+
+*Your answer:* ...
+--- code
+print(temps[-1])
 === md
 ## 4. Loops
 A **loop** repeats code once for each item in a list.
@@ -79,6 +85,14 @@ The indented line runs 7 times, once per temperature.
 === code
 for t in temps:
     print(t, "degrees")
+=== try
+Python uses the **indent** (the spaces at the start of a line) to know which lines belong to the loop. In the cell below, `print("done")` has no indent. Predict how many times it prints, then run it. Then add four spaces in front of `print("done")` so it lines up with `print(t)`, predict again, and rerun.
+
+*Your answer:* ...
+--- code
+for t in temps:
+    print(t)
+print("done")
 === md
 ## 5. Predict, then run
 Good programmers guess what code will do *before* they run it. When the guess is wrong, that's the moment you learn something.
@@ -103,6 +117,10 @@ Put an `f` before the quotes and you can drop values straight into text using cu
 name, score = "Ada", 0.98765
 print(f"{name} scored {score}")
 print(f"{name} scored {score:.2f}")
+=== try
+In the cell above, change `:.2f` to `:.0f`, then to `:.4f`. Before each run, write down what you expect to see.
+
+*Your answer:* ...
 === md
 ## 7. Your turn: the average temperature
 The **average** is the total of all the numbers divided by how many there are.
@@ -128,6 +146,12 @@ def add_exclamation(word):
     return word + "!"
 
 print(add_exclamation("wow"))
+=== try
+`return` hands a value back to whoever called the function. Nothing appears on screen unless you `print` it, or it's the last line of a cell. Predict what this gives, then run it: the inner call happens first.
+
+*Your answer:* ...
+--- code
+add_exclamation(add_exclamation("wow"))
 === md
 ## 9. Your turn: write a function
 Write a function called `double` that takes a number `x` and returns twice that number.
@@ -155,6 +179,10 @@ def sign(n):
         return "zero"
 
 print(sign(5), sign(-3), sign(0))
+=== try
+In the cell above, change `n > 0` to `n >= 0`. Predict what `sign(0)` prints now, then rerun. Then explain in one sentence why the `else` line can never run any more.
+
+*Your answer:* ...
 === md
 ## 11. Your turn: describe the weather
 Write `describe(t)`. It returns `"cold"` below 15 degrees, `"mild"` from 15 up to 24, and `"hot"` from 25 up.
@@ -187,6 +215,16 @@ for t in temps:
     if t > 20:
         warm_days = warm_days + 1
 print(warm_days, "warm days")
+=== try
+Count the days below 20 degrees by eye from `temps = [18, 21, 19, 24, 22, 20, 23]`. Then copy the counting pattern below, change the test to `t < 20`, and check your count. (Is 20 itself below 20?)
+
+*Your answer:* ...
+--- code
+cold_days = 0
+for t in temps:
+    if t > 20:  # change this test
+        cold_days = cold_days + 1
+print(cold_days, "days")
 === md
 ## 13. Your turn: a tiny program
 Now use the same counting pattern on letters. Write `count_vowels(word)`, which returns how many vowels (a, e, i, o, u) are in a word.
@@ -278,10 +316,22 @@ A chart turns a list of numbers into a picture. This one shows the 7 temperature
 import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots()
-ax.plot(range(1, 8), temps, marker="o")
+ax.plot(range(1, 8), temps, marker="o")  # range(1, 8) counts 1 to 7: it stops before 8
 ax.set_title("A week of temperatures")
 ax.set_xlabel("day of the week (1 to 7)")
 ax.set_ylabel("temperature (°C)")
+plt.show()
+=== try
+`fig` is the whole picture and `ax` is the chart inside it; every `ax.set_...` line labels one part. The cell below adds a dashed line at the average. How many days are above it? Then try changing `color="grey"` to `color="red"`.
+
+*Your answer:* ...
+--- code
+fig_avg, ax2 = plt.subplots()
+ax2.plot(range(1, 8), temps, marker="o")
+ax2.axhline(sum(temps) / len(temps), linestyle="--", color="grey")
+ax2.set_title("A week of temperatures, with the average")
+ax2.set_xlabel("day of the week (1 to 7)")
+ax2.set_ylabel("temperature (°C)")
 plt.show()
 === md
 ## You built this

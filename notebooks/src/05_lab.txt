@@ -1,7 +1,7 @@
 === md
 # Module 05 lab: catch a model memorising
 A model that scores perfectly on the examples it learned from might just have memorised them. In this lab you watch that happen, catch it with a validation set, and learn two scores that tell you more than accuracy does.
-**Time:** about 85 minutes. **You'll practice:** spotting overfitting, keeping data aside to choose fairly, reading an overfitting curve, and measuring precision and recall.
+**Time:** about 75 minutes. **You'll practice:** spotting overfitting, keeping data aside to choose fairly, reading an overfitting curve, and measuring precision and recall.
 === md
 ## 1. Warm-up: a perfect score that means nothing
 Remember k = 1 in Module 02? The model copies the single closest training penguin. On the training penguins, the closest one is the penguin itself, so it can't miss. Run this and compare the two scores.
@@ -17,6 +17,11 @@ print(f"on the penguins it learned from: {knn1.score(X_train, y_train):.2f}")
 print(f"on new penguins:                 {knn1.score(X_test, y_test):.2f}")
 === md
 Here both scores are high, because the three species are easy to tell apart, so memorising does no harm. But the perfect 1.00 on training penguins proves nothing by itself: it only shows the model can repeat what it saw. **Overfitting** is when a model fits its training examples so closely, noise and all, that it does worse on new ones. This lab makes it happen on purpose, so you can see it clearly.
+=== try
+In the cell above, change `n_neighbors=1` to `15`. Predict: does the training score stay at 1.00? Rerun and explain in one sentence.
+
+*Your answer:* ...
+=== md
 ## 2. Some wiggly data
 These 30 points follow a smooth wave (a **sine curve**) plus random noise. The wave is the real pattern; the noise is just chance.
 === code
@@ -32,6 +37,10 @@ ax.set_title("30 noisy points from a wave")
 ax.set_xlabel("x")
 ax.set_ylabel("y")
 plt.show()
+=== try
+Change `0.25` (the amount of noise) to `0.05` and rerun: the points hug the wave. Then put it back to `0.25` and rerun before you go on, so your numbers match the rest of the lab.
+
+*Your answer:* ...
 === md
 ## 3. Curves with more and more bends
 A straight line can't follow a wave. A **polynomial** can bend: degree 1 is a straight line, degree 3 can bend twice, degree 15 can bend fourteen times.
@@ -52,11 +61,16 @@ plt.show()
 === md
 Look at degree 15: it bends to pass close to every point, noise included. It has memorised the points instead of learning the wave, and between the points it does strange things. That's exactly where a new point would land.
 (If you see a warning that the fit "may be poorly conditioned", that's numpy noticing the same thing. You can ignore it.)
+=== try
+In the cell above, add `(9, "-.")` to the list of degrees. Predict where degree 9 sits between the smooth degree 3 and the wild degree 15, then rerun.
+
+*Your answer:* ...
+=== md
 ## 4. Keep some points aside
 To catch memorising, we hide some points from the model, just like the test set in Module 02. Here we keep 10 of the 30 aside as a **validation set**: points we use to *choose* between models.
 === code
 x_fit, x_val, y_fit, y_val = train_test_split(x, y, test_size=10, random_state=0)
-print(len(x_fit), "points to fit the curve,", len(x_val), "points to check it")
+print(len(x_fit), "points to fit the curve,", len(x_val), "points to check it")  # test_size=10 means 10 points (0.25 would mean a quarter)
 === md
 ## 5. Your turn: score a curve on points it hasn't seen
 Write `poly_error(degree, x_fit, y_fit, x_eval, y_eval)`. It fits a curve to the fit points, then returns the mean squared error on the *eval* points. The first line is written for you; fill in the other two.
@@ -82,6 +96,10 @@ def poly_error(degree, x_fit, y_fit, x_eval, y_eval):
 === md
 ## 6. The overfitting curve
 Now score every degree from 1 to 12 twice: on the points the curve was fitted to (the **training error**) and on the validation points. Read the chart from left to right.
+=== try
+Before you run the next cell, predict: which degree will have the lowest *training* error? And which the lowest *validation* error?
+
+*Your answer:* ...
 === code
 degrees = list(range(1, 13))
 train_errors = [poly_error(d, x_fit, y_fit, x_fit, y_fit) for d in degrees]
@@ -106,6 +124,15 @@ best_degree = None
 best_degree = degrees[np.argmin(val_errors)]
 === code
 bp.check_best_degree(best_degree, degrees, val_errors)
+=== try
+Is the choice stable? The cell below re-splits the same 30 points four different ways and picks the best degree each time. Predict whether it always picks 3, then run it. What does that tell you about choosing with only 10 validation points?
+
+*Your answer:* ...
+--- code
+for seed in [0, 1, 2, 3]:
+    xf, xv, yf, yv = train_test_split(x, y, test_size=10, random_state=seed)
+    errs = [poly_error(d, xf, yf, xv, yv) for d in degrees]
+    print(f"split {seed}: best degree {degrees[int(np.argmin(errs))]}")
 === md
 ## 8. Why we still need a test set
 We used the validation points to *choose* the degree, so they helped pick the winner. Their score is now a little too hopeful, like marking your own homework. That's why a careful project keeps three sets:
@@ -114,6 +141,11 @@ We used the validation points to *choose* the degree, so they helped pick the wi
 - **Test set:** locked away until the very end, then used once for an honest final score.
 
 The experiment notebook shows how badly you can fool yourself when you skip this.
+=== try
+Think of a real model that sorts things into yes and no: a spam filter, a test for an illness, a smoke alarm. For yours, which is worse: a false alarm, or a miss? Write one sentence on why. You'll need this idea in step 10.
+
+*Your answer:* ...
+=== md
 ## 9. When accuracy lies
 Back to penguins. Suppose the job is to find Chinstraps, the rarest species here. A lazy model that answers "not Chinstrap" for every penguin is still right most of the time. Run this.
 === code
@@ -128,6 +160,20 @@ High accuracy, and it never finds a single Chinstrap. Two better scores look onl
 - **False negatives (fn):** it was a Chinstrap, but the model missed it.
 
 Then **precision** = tp / (tp + fp): when the model says Chinstrap, how often is it right? And **recall** = tp / (tp + fn): of the real Chinstraps, how many did it find?
+=== try
+Now make the lazy model hunt the most common species, Adelie, instead. Does "never say Adelie" still look good? Why not?
+
+*Your answer:* ...
+--- code
+is_adelie = (y_test == "Adelie").to_numpy()
+print(f"Adelies in the test set: {is_adelie.sum()} of {len(y_test)}")
+print(f"never-Adelie accuracy: {(lazy == is_adelie).mean():.2f}")
+=== md
+=== try
+Work one out on paper first. A model flags 6 penguins as Chinstraps; 4 of them really are. There are 10 Chinstraps in total. What are tp, fp and fn? Then precision and recall?
+
+*Your answer:* ...
+=== md
 ## 10. Your turn: precision and recall
 Write both functions. Each one is a single line after `return`.
 === task
@@ -161,6 +207,16 @@ said = model.predict(X_test)
 tp, fp, fn = (said & is_chinstrap).sum(), (said & ~is_chinstrap).sum(), (~said & is_chinstrap).sum()
 print(f"model: precision {precision(tp, fp):.2f}, recall {recall(tp, fn):.2f}, accuracy {(said == is_chinstrap).mean():.2f}")
 print(f"lazy:  precision {precision(0, 0):.2f}, recall {recall(0, is_chinstrap.sum()):.2f}")
+=== try
+Three new pieces of code in that cell: `y_train == "Chinstrap"` turns the species into True/False labels, so the model answers one yes/no question. `&` means "and", element by element. `~` flips True and False, so `~is_chinstrap` means "not a Chinstrap".
+Now move the cut-off, just like the Module 04 chart. Predict: at 0.2, will precision or recall go up? Run it and write the trade you see.
+
+*Your answer:* ...
+--- code
+for cut in [0.2, 0.5, 0.8]:
+    said_c = model.predict_proba(X_test)[:, 1] > cut
+    tp_c, fp_c, fn_c = (said_c & is_chinstrap).sum(), (said_c & ~is_chinstrap).sum(), (~said_c & is_chinstrap).sum()
+    print(f"cut-off {cut}: precision {precision(tp_c, fp_c):.2f}, recall {recall(tp_c, fn_c):.2f}")
 === md
 ## You built this
 The overfitting curve is how you catch a model memorising, so it's worth keeping. The dotted line marks the degree the validation set chose. Click the **Download** link under the cell to save it.

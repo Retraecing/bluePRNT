@@ -50,7 +50,7 @@ Try a score of 10, or -10. How close to 1 and 0 does it get?
 
 ### Lab (guided) – Drawing boundaries
 
-You'll draw your own boundary with two sliders, write the sigmoid, then let logistic regression find the line. It gets 0.98 on the test penguins, while always guessing the more common species gets 0.70. Can your hand-drawn line get close? Then you'll work out the model's score by hand, write the log loss it learns from, move the cut-off to trade one mistake for another, and sort all three species. Allow about 85 minutes.
+You'll draw your own boundary with two sliders, write the sigmoid, then let logistic regression find the line. It gets 0.98 on the test penguins, while always guessing the more common species gets 0.70. Can your hand-drawn line get close? Then you'll work out the model's score by hand, write the log loss it learns from, move the cut-off to trade one mistake for another, and sort all three species. Allow about 80 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=04_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/04_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>

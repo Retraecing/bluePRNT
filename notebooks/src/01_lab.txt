@@ -26,11 +26,22 @@ import numpy as np
 flippers = df["flipper_length_mm"].to_numpy()
 print("average flipper length:", np.nanmean(flippers).round(1), "mm")
 print("shortest:", np.nanmin(flippers), "mm, longest:", np.nanmax(flippers), "mm")
+=== try
+Do the same for body mass, but give the answer in kilograms. Change nothing but the column, then divide by 1000.
+--- code
+masses = df["body_mass_g"].to_numpy()
+print("average body mass:", (np.nanmean(masses) / 1000).round(2), "kg")
 === md
 ## 4. Missing values
 Real data has gaps. This counts the empty cells in each column.
 === code
 df.isna().sum()
+=== try
+`df.isna()` gives True for every empty cell. True counts as 1 and False as 0, so `.sum()` counts the empty cells in each column. Which column has the most gaps? Now predict: how many penguins have at least one gap? Run the cell to check.
+
+*Your answer:* ...
+--- code
+print(len(df) - len(df.dropna()), "penguins have at least one gap")
 === md
 ## 5. Your turn: clean the data
 `df.dropna()` gives back a new table with every row that has a gap removed. Store it in `df_clean`.
@@ -62,6 +73,10 @@ masses = df_clean["body_mass_g"]
 with_giant = pd.concat([masses, pd.Series([60000])])
 print(f"mean:   {masses.mean():6.0f} g, with the giant: {with_giant.mean():6.0f} g")
 print(f"median: {masses.median():6.0f} g, with the giant: {with_giant.median():6.0f} g")
+=== try
+In the cell above, change `60000` to `6000`: a big but real penguin. Predict which moves more now, the mean or the median, then rerun.
+
+*Your answer:* ...
 === md
 ## 8. Picking rows with a condition
 `df_clean["body_mass_g"] < 3000` gives True or False for every penguin. Putting it inside `df_clean[...]` keeps only the rows that are True. This is called **filtering**.
@@ -84,6 +99,10 @@ You can combine conditions with `&` ("and") or `|` ("or"). Each condition needs 
 === code
 heavy_females = df_clean[(df_clean["body_mass_g"] > 5000) & (df_clean["sex"] == "female")]
 print(len(heavy_females), "heavy females, of species:", list(heavy_females["species"].unique()))
+=== try
+In the cell above, change `&` to `|`. Predict: will the count go up or down? Run it, then write one sentence on why.
+
+*Your answer:* ...
 === md
 ## 10. Chart 1: flipper lengths for each species
 A **histogram** shows how often each value appears. One small chart per species makes them easy to compare.
@@ -100,6 +119,10 @@ axes[-1].set_xlabel("flipper length (mm)")
 fig.suptitle("Flipper length by species")
 fig.tight_layout()
 plt.show()
+=== try
+In the cell above, try `bins=5` and then `bins=50`. Which shows the species most clearly? Could you name a penguin's species from its flipper length alone?
+
+*Your answer:* ...
 === md
 ## 11. Chart 2: bill length against bill depth
 A **scatter plot** puts one dot per penguin. Each species gets its own colour **and** its own marker shape, so you can tell them apart without colour.
@@ -114,6 +137,20 @@ ax.set_xlabel("bill length (mm)")
 ax.set_ylabel("bill depth (mm)")
 ax.legend(title="species")
 plt.show()
+=== try
+Make the same kind of chart for two different measurements: flipper length and body mass. Which two species overlap now? (Keep this in mind: it matters in Module 02.)
+
+*Your answer:* ...
+--- code
+fig4, ax = plt.subplots()
+for s, colour, marker in zip(species, bp.PALETTE, bp.MARKERS):
+    d = df_clean[df_clean["species"] == s]
+    ax.scatter(d["flipper_length_mm"], d["body_mass_g"], c=colour, marker=marker, label=s, alpha=0.8)
+ax.set_title("Flipper length vs body mass")
+ax.set_xlabel("flipper length (mm)")
+ax.set_ylabel("body mass (g)")
+ax.legend(title="species")
+plt.show()
 === md
 ## 12. Chart 3: penguins per island
 A **bar chart** compares counts. `value_counts()` counts how many rows have each value.
@@ -125,6 +162,10 @@ ax.set_title("Penguins measured on each island")
 ax.set_xlabel("island")
 ax.set_ylabel("number of penguins")
 plt.show()
+=== try
+In the cell above, change `"island"` to `"sex"` (in both places). Predict the bar heights before you run it.
+
+*Your answer:* ...
 === md
 ## 13. Your turn: average body mass per species
 `groupby("species")` splits the table into one group per species. Then pick the `"body_mass_g"` column and take the `.mean()`.
@@ -142,6 +183,12 @@ bp.check_mean_mass(means, df_clean)
 pd.crosstab(df_clean["species"], df_clean["island"])
 === md
 Look at the table. Which species lives on only one island? Which island has all three? This matters later: a model trained on one island's penguins might not work on another's.
+=== try
+Answer the two questions above here. Then run the cell below: does every species have about as many females as males?
+
+*Your answer:* ...
+--- code
+pd.crosstab(df_clean["species"], df_clean["sex"])
 === md
 ## 15. Your turn: make a new feature
 Sometimes the most useful measurement is one you calculate. Add a column called `bill_ratio` to `df_clean`: bill length divided by bill depth. New columns are made like this: `df_clean["name"] = ...`.

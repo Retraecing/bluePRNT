@@ -1,6 +1,6 @@
 === md
 # Module 02 experiment: how does k change accuracy?
-**Time:** about 30 minutes.
+**Time:** about 25 minutes.
 === md
 ## 1. Question
 **How does the number of neighbours, k, change the model's accuracy on training data and on test data?**
@@ -43,6 +43,10 @@ ax.legend()
 plt.show()
 best_k = ks[test_acc.index(max(test_acc))]
 print("best k on the test data:", best_k)
+=== try
+In the cells above, change `range(1, 61)` to `range(1, 250)` and rerun both. Predict first: what does test accuracy sink towards when k is huge? (With a vote among almost every penguin, the most common species always wins: compare with the lab's baseline.)
+
+*Your answer:* ...
 === md
 ## Careful!
 Picking k by looking at test accuracy uses the test set to make a choice, so it is no longer a fair final exam. Module 05 shows the honest way: a separate **validation set**.
@@ -63,6 +67,10 @@ plt.show()
 print(f"lowest {min(scores):.2f}, highest {max(scores):.2f}")
 === md
 If two models differ by less than this spread, one split can't tell you which is better. **Cross-validation** tests on several splits and averages them; Module 05 uses it.
+=== try
+In the cell above, change `test_size=0.25` to `0.1`, then to `0.5`. Predict which gives the widest spread of scores, then check. Each test penguin is a bigger share of a small test set, so one lucky or unlucky penguin moves the score more.
+
+*Your answer:* ...
 === md
 ## 4. Explain
 Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why is training accuracy perfect at k = 1? What happens when k gets very large? How much did accuracy change between random splits? Was your prediction right?

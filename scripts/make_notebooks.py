@@ -1,5 +1,6 @@
 # build .ipynb from notebooks/src/*.txt (src = source of truth; edit those, then rerun)
-# src fmt: blocks start w/ a line "=== md|code|task|solution"
+# src fmt: blocks start w/ a line "=== md|code|task|solution|try"
+#   try      -> a "try this" prompt (md); text after a line "--- code" becomes a starter code cell
 #   task     -> "your turn" cell, lab only
 #   solution -> replaces the preceding task cell in solutions/NN_solutions.ipynb
 # NN_lab.txt -> notebooks/NN_lab.ipynb + solutions/NN_solutions.ipynb
@@ -25,7 +26,7 @@ print("ready")'''.format(repo=REPO)
 
 def parse(text):
     # ret [(kind, body)]
-    parts = re.split(r"^=== (md|code|task|solution)\s*$", text, flags=re.M)
+    parts = re.split(r"^=== (md|code|task|solution|try)\s*$", text, flags=re.M)
     return [(k, b.strip("\n")) for k, b in zip(parts[1::2], parts[2::2])]
 
 
@@ -85,6 +86,11 @@ def build(blocks, path, solutions):
             cells.append(md_cell(body))
             if first:  # title + how-to come first, then the setup cell: the page opens with words, not code
                 cells.append(nbf.v4.new_code_cell(SETUP))
+        elif kind == "try":  # "try this": a predict / change / extend step, with an optional starter cell after "--- code"
+            text, _, code = body.partition("\n--- code\n")
+            cells.append(md_cell("#### ✎ Try this\n" + text))
+            if code.strip():
+                cells.append(nbf.v4.new_code_cell(code.strip("\n")))
         elif kind == "code":
             cells.append(nbf.v4.new_code_cell(body))
         elif kind == "task" and not (solutions and i + 1 < len(blocks) and blocks[i + 1][0] == "solution"):

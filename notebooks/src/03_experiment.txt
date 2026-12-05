@@ -48,6 +48,7 @@ plt.show()
 === md
 ## Try more
 Change the list of learning rates and rerun. Can you find the largest one that still works? What about 0.025?
+When the rate is too big, each step jumps right past the bottom of the valley and lands *higher* on the other side, so every step makes things worse.
 === md
 ## Part 2: does the starting point matter?
 Every run so far started at w = 0, b = 0. Start somewhere else and see where you end up.
@@ -63,6 +64,15 @@ for start in [(0, 0), (10, -10), (-5, 20)]:
     print(f"start at {start}: w = {fw:.2f}, b = {fb:.2f}")
 === md
 For a straight line, the loss valley has only one bottom, so every start arrives at the same place. Neural networks (Module 07) have valleys with many dips, so there the start *does* matter.
+=== try
+Watch a too-big step bounce. The cell below trains with `lr = 0.03` for 1, 2, 3, ... 6 steps and prints w each time. The true answer is near 3. Predict the pattern, then run it.
+
+*Your answer:* ...
+--- code
+for n in range(1, 7):
+    w_n, b_n = train_from(0, 0, lr=0.03, steps=n)
+    print(n, "steps: w =", round(w_n, 2))
+=== md
 ## Part 3: steps versus learning rate
 A smaller learning rate needs more steps. The code below trains once for every pair of learning rate and number of steps (16 runs), then shows the final loss for each pair as a grid. The number in each square is the loss, and darker means lower.
 === code
@@ -70,15 +80,19 @@ lrs, step_counts = [0.001, 0.005, 0.01, 0.02], [50, 200, 1000, 3000]
 grid = np.array([[train(lr, steps)[-1] for steps in step_counts] for lr in lrs])
 fig, ax = plt.subplots()
 ax.imshow(np.log10(grid), cmap="viridis")
-for i in range(4):
-    for j in range(4):
+for i in range(len(lrs)):
+    for j in range(len(step_counts)):
         ax.text(j, i, f"{grid[i, j]:.3g}", ha="center", va="center", color="white", fontsize=9)
-ax.set_xticks(range(4), step_counts)
-ax.set_yticks(range(4), lrs)
+ax.set_xticks(range(len(step_counts)), step_counts)
+ax.set_yticks(range(len(lrs)), lrs)
 ax.set_title("Final loss: learning rate vs number of steps")
 ax.set_xlabel("number of steps")
 ax.set_ylabel("learning rate")
 plt.show()
+=== try
+Before looking closely: which corner did you expect to be darkest? Now add `0.03` to `lrs` in the cell above and rerun. What happens to that row, and why?
+
+*Your answer:* ...
 === md
 ## 4. Explain
 Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why does a tiny learning rate learn so slowly? What happens to the steps when it's too big? Did the starting point change the answer? If you could only afford 200 steps, which learning rate would you pick? Was your prediction right?

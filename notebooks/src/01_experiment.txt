@@ -37,6 +37,14 @@ ax.set_xlabel("fraction of penguins guessed correctly (0 to 1)")
 ax.set_ylabel("measurement used")
 plt.show()
 scores
+=== try
+Two quick checks. First, a baseline: always guessing Adelie, the most common species, scores about 0.44, so a useful measurement must beat that. Second, your bill ratio from the lab: does it beat every single measurement? Predict, then run.
+
+*Your answer:* ...
+--- code
+print("always guessing Adelie:", round((df["species"] == "Adelie").mean(), 2))
+df["bill_ratio"] = df["bill_length_mm"] / df["bill_depth_mm"]
+print("bill ratio:", round(closest_average_score("bill_ratio"), 2))
 === md
 ## Try changing it
 What if you used the **median** (middle value) instead of the average? Change `.mean()` to `.median()` above and run both cells again.
@@ -67,6 +75,16 @@ raw = (centres.index[distance.argmin(axis=1)] == df["species"]).mean()
 print(f"without standardising: {raw:.2f}, with: {pairs['bill_length_mm + body_mass_g']:.2f}")
 === md
 Without standardising, the score is the same as using body mass on its own: a difference of a few hundred grams swamps a difference of a few millimetres, so the bill is ignored. kNN in Module 02 has exactly the same problem.
+=== try
+Bill length and bill depth are both in millimetres, with similar sizes. Predict: does standardising matter much for that pair? Run the cell to find out, then write why.
+
+*Your answer:* ...
+--- code
+cols = ["bill_length_mm", "bill_depth_mm"]
+centres = df.groupby("species")[cols].mean()
+distance = ((df[cols].to_numpy()[:, None, :] - centres.to_numpy()) ** 2).sum(axis=2)
+raw = (centres.index[distance.argmin(axis=1)] == df["species"]).mean()
+print(f"without standardising: {raw:.2f}, with: {pairs['bill_length_mm + bill_depth_mm']:.2f}")
 === md
 ## 4. Explain
 Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Which measurement won? Was your prediction right? Why do you think no single measurement gets everything right? (Hint: look at the scatter plot from the lab. Some species overlap on one measurement but not on another.) Which pair of measurements worked best, and why did standardising matter?

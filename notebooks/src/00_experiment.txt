@@ -1,7 +1,7 @@
 === md
 # Module 00 experiment: break code on purpose
 Programmers read error messages every day. In this experiment you break code on purpose, so the messages stop being scary.
-**Time:** about 30 minutes.
+**Time:** about 35 minutes.
 === md
 ## 1. Question
 **Which kinds of mistakes does Python catch, and what does each error message tell you?**
@@ -32,6 +32,16 @@ for mistake, code in broken.items():
     except Exception as e:
         errors[mistake] = type(e).__name__
         print(f"{mistake:18} -> {type(e).__name__}: {e}")
+=== try
+Invent a seventh mistake. Change the first line below to a broken piece of code of your own (ideas: `int("hello")`, `len(5)`, `"abc" * "2"`). Write the error you expect, then run it.
+
+*Your answer:* ...
+--- code
+broken["my mistake"] = 'int("hello")'
+try:
+    exec(broken["my mistake"])
+except Exception as e:
+    print(type(e).__name__, "->", e)
 === md
 Now count how many times each type of error appeared, and draw it.
 === code
@@ -47,7 +57,8 @@ ax.set_ylabel("error type")
 plt.show()
 === md
 ## Your turn: fix them
-Write a fixed version of each piece of code. The cell after it runs them all and reports any that still break.
+Write a fixed version of each piece of code. Any version that runs without an error counts. The cell after it runs them all and reports any that still break.
+Hints: `str(15)` turns a number into text. For the list, ask for an item that exists. For dividing, pick a number that isn't 0. For the indent, a new line inside a string is written `\n`, so put four spaces right after it.
 === task
 # your code here
 fixed = {
@@ -83,6 +94,10 @@ try:
     report([(10, 2), (30, 0)])
 except ZeroDivisionError:
     traceback.print_exc()
+=== try
+In the cell above, change the trips to `[(10, 2), (12, 3), (30, 0)]`. Predict how many lines print before the error, then run it.
+
+*Your answer:* ...
 === md
 Look at the traceback above (it may be shown in red) and answer here. Double-click to edit.
 - Which trip caused the error?
