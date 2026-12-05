@@ -1,0 +1,81 @@
+=== md
+# Module 06 experiment: how shaky is one tree?
+**Time:** about 35 minutes.
+=== md
+## 1. Question
+**If you train the same kind of tree on slightly different data, do you get the same tree? And does a forest change less?**
+=== md
+## 2. Prediction
+You'll make 4 copies of the training data that are each a little different, grow one deep tree on each, and draw their boundaries. Double-click this cell and write: will the 4 boundaries look almost the same, or quite different? And will 4 forests differ more or less than 4 trees?
+
+*My prediction:* ...
+=== md
+## 3. Run
+The noisy half-moons from the lab, split into training and validation points.
+To make a slightly different copy of the training data, we draw points from it at random, as many as there are, *with replacement*: some points get picked twice and some not at all. This is called a **bootstrap sample**, and it's exactly how a random forest makes a different dataset for each of its trees.
+=== code
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_moons
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+
+X, y = make_moons(400, noise=0.35, random_state=0)
+X_fit, X_val, y_fit, y_val = train_test_split(X, y, test_size=0.3, random_state=0)
+rng = np.random.default_rng(0)
+picks = rng.integers(0, len(X_fit), len(X_fit))  # random positions, repeats allowed
+print(f"{len(np.unique(picks))} different points out of {len(X_fit)} made it into this sample")
+=== md
+Now grow one deep tree on each of 4 bootstrap samples and draw their boundaries side by side.
+=== code
+fig, axes = plt.subplots(1, 4, figsize=(16, 4))
+for ax in axes:
+    picks = rng.integers(0, len(X_fit), len(X_fit))
+    t = DecisionTreeClassifier(random_state=0).fit(X_fit[picks], y_fit[picks])
+    bp.plot_boundary(t, X_fit, y_fit, ax=ax)
+    ax.set_title(f"validation {t.score(X_val, y_val):.2f}")
+plt.show()
+=== md
+Look at the middle of each chart, where the two moons overlap. The boundaries agree on the easy parts and disagree a lot on the hard parts, and their validation scores vary too. One tree depends heavily on which points it happened to get.
+=== try
+In the cell above, add `max_depth=3` inside `DecisionTreeClassifier(...)` and rerun. Predict: will the 4 shallow trees agree with each other more, or less?
+
+*Your answer:* ...
+=== md
+## Part 2: measure the shakiness
+Pictures can mislead, so let's count. Grow 20 single trees and 20 forests, each on its own bootstrap sample, and compare the spread of their validation scores. (This takes a few seconds.)
+=== code
+tree_scores, forest_scores = [], []
+for i in range(20):
+    picks = rng.integers(0, len(X_fit), len(X_fit))
+    tree_scores.append(DecisionTreeClassifier(random_state=i).fit(X_fit[picks], y_fit[picks]).score(X_val, y_val))
+    forest = RandomForestClassifier(n_estimators=50, random_state=i).fit(X_fit[picks], y_fit[picks])
+    forest_scores.append(forest.score(X_val, y_val))
+print(f"single trees: from {min(tree_scores):.2f} to {max(tree_scores):.2f}, average {np.mean(tree_scores):.2f}")
+print(f"forests:      from {min(forest_scores):.2f} to {max(forest_scores):.2f}, average {np.mean(forest_scores):.2f}")
+=== md
+Draw both lists as dots on one chart, so you can see the spread.
+=== code
+fig, ax = plt.subplots()
+ax.scatter(tree_scores, [1] * 20, marker="o", label="single trees")
+ax.scatter(forest_scores, [0] * 20, marker="^", label="forests of 50")
+ax.set_yticks([0, 1], ["forests", "trees"])
+ax.set_xlabel("validation accuracy")
+ax.set_title("20 trees and 20 forests, each on its own sample")
+ax.legend()
+plt.show()
+=== try
+Predict: if each forest had only 5 trees instead of 50, would the forest dots spread out more? Change `n_estimators=50` to `5` in the Part 2 cell, rerun both cells, and compare.
+
+*Your answer:* ...
+=== md
+## Try more
+Change `noise=0.35` to `0.1` in the first cell and run everything again. With little noise there's less to memorise. Does one tree still disagree with the others as much? Does the forest still win?
+
+*Your answer:* ...
+=== md
+## 4. Explain
+Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why do single deep trees change so much from sample to sample? Why does voting make a forest steadier? Was your prediction right?
+
+*What happened:* ...

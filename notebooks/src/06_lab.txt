@@ -1,0 +1,255 @@
+=== md
+# Module 06 lab: a tree you can read
+A decision tree is a flowchart of yes/no questions, like a game of 20 questions. In this lab you write one by hand, learn how a computer picks the best question to ask, grow a tree with scikit-learn, catch a deep tree memorising, and then build a forest of trees that vote.
+**Time:** about 80 minutes. **You'll practice:** writing rules with `if`, measuring how mixed a group is, reading a tree, choosing a depth, and combining many models by voting.
+=== md
+## 1. Look before you split
+The same penguins as always: 333 of them, with three measurements each. We split them into training and test sets, then plot the training penguins by flipper length and bill length. Look for a straight line, up-and-down or side-to-side, that would separate one species from the rest.
+=== code
+from sklearn.model_selection import train_test_split
+import matplotlib.pyplot as plt
+
+df = bp.load_penguins(dropna=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    df[bp.PENGUIN_FEATURES], df["species"], test_size=0.25, random_state=0)
+fig, ax = plt.subplots()
+for i, species in enumerate(["Adelie", "Chinstrap", "Gentoo"]):
+    s = X_train[y_train == species]
+    ax.scatter(s["flipper_length_mm"], s["bill_length_mm"], marker=bp.MARKERS[i], label=species)
+ax.set_title("Training penguins")
+ax.set_xlabel("flipper length (mm)")
+ax.set_ylabel("bill length (mm)")
+ax.legend()
+plt.show()
+=== md
+The Gentoos (green triangles) sit on their own to the right: almost every penguin with flippers longer than about 206 mm is a Gentoo. Among the rest, Chinstraps have longer bills than Adelies, with a gap at about 44 mm.
+That's two questions, one after the other:
+1. Is the flipper longer than 206 mm? If yes, say Gentoo.
+2. If not: is the bill longer than 44 mm? If yes, say Chinstrap. If not, say Adelie.
+
+A flowchart of questions like this is a **decision tree**. Each question is a **split**, and each final answer is a **leaf**.
+=== try
+On the chart, find the Gentoo that sits furthest to the left. Roughly what's its flipper length? Would question 1 get it right?
+
+*Your answer:* ...
+=== md
+## 2. Your turn: write the tree by hand
+Turn the two questions into a function. `my_rule` gets one penguin at a time; read a measurement with `penguin.flipper_length_mm` or `penguin.bill_length_mm`. The first question is written for you.
+=== task
+# your code here
+def my_rule(penguin):
+    if penguin.flipper_length_mm > 206:
+        return "Gentoo"
+    # now ask about the bill: longer than 44 means Chinstrap, otherwise Adelie
+    return None
+=== solution
+def my_rule(penguin):
+    if penguin.flipper_length_mm > 206:
+        return "Gentoo"
+    if penguin.bill_length_mm > 44:
+        return "Chinstrap"
+    return "Adelie"
+=== code
+bp.check_my_rule(my_rule, X_test, y_test)
+=== try
+Change `206` to `195` and run the check again. Predict first: better or worse? Then put it back to `206`.
+
+*Your answer:* ...
+=== md
+## 3. How mixed is a group?
+You picked 206 by eye. A computer needs a number that says how good a split is. The usual one is **Gini impurity**: how mixed the group is.
+For each species, take its share of the group (its count divided by the total), square it, add them up, and subtract from 1:
+gini = 1 − (share₁² + share₂² + share₃²)
+A group that's all one species has a share of 1, so gini = 1 − 1 = 0: perfectly pure. A 50/50 group has gini = 1 − (0.25 + 0.25) = 0.5: as mixed as two species get.
+=== try
+Work it out on paper before you code: a group of 4 penguins with 2 Adelies, 1 Chinstrap and 1 Gentoo. The shares are 0.5, 0.25 and 0.25. What's the gini?
+
+*Your answer:* ...
+=== md
+## 4. Your turn: write gini
+`gini(counts)` gets a list of how many penguins of each species are in a group, like `[50, 50]` or `[2, 1, 1]`, and returns the Gini impurity.
+=== task
+# your code here
+def gini(counts):
+    total = sum(counts)
+    squares = 0
+    for c in counts:
+        squares = squares + 0  # 1. add the square of this species' share: (c / total) ** 2
+    return None  # 2. one minus the sum of the squares
+=== solution
+def gini(counts):
+    total = sum(counts)
+    squares = 0
+    for c in counts:
+        squares = squares + (c / total) ** 2
+    return 1 - squares
+=== code
+bp.check_gini(gini)
+=== md
+## 5. Your turn: score a split
+A split makes two groups, left and right. Its score is the gini of each side, weighted by how many penguins are on that side, so a big messy group counts more than a small one:
+score = (size of left × gini(left) + size of right × gini(right)) / total
+Lower is better, and 0 means both sides are pure.
+=== task
+# your code here
+def split_score(left, right):
+    n_left, n_right = sum(left), sum(right)
+    return None  # use gini(left), gini(right), n_left and n_right
+=== solution
+def split_score(left, right):
+    n_left, n_right = sum(left), sum(right)
+    return (n_left * gini(left) + n_right * gini(right)) / (n_left + n_right)
+=== code
+bp.check_split_score(split_score)
+=== md
+Whatever you got above, the next cell defines the standard `gini` and `split_score`, so everyone carries on with working ones.
+=== code
+def gini(counts):
+    total = sum(counts)
+    return 1 - sum((c / total) ** 2 for c in counts)
+
+def split_score(left, right):
+    return (sum(left) * gini(left) + sum(right) * gini(right)) / (sum(left) + sum(right))
+=== md
+## 6. Find the best question
+Now let the computer do what you did by eye. For several flipper lengths, the next cell splits the training penguins into "shorter or equal" and "longer", counts the species on each side, and scores the split. `.value_counts()` counts how many of each species, and `.tolist()` turns the counts into a plain list.
+=== code
+for cut in [190, 195, 200, 206, 210, 215]:
+    left = y_train[X_train["flipper_length_mm"] <= cut].value_counts().tolist()
+    right = y_train[X_train["flipper_length_mm"] > cut].value_counts().tolist()
+    print(f"flipper > {cut}: score {split_score(left, right):.3f}")
+=== md
+The lowest score is at 206, the same cut you read off the chart. A decision tree does exactly this, but for every measurement and every possible cut, and keeps the best one. Then it does the same again inside each side. That's the whole algorithm.
+=== try
+Try the same loop with `"bill_length_mm"` instead, and cuts like `[40, 42, 44, 46, 48]`. Is the best bill question better or worse than the best flipper question? (Compare the lowest scores.)
+
+*Your answer:* ...
+--- code
+for cut in [40, 42, 44, 46, 48]:
+    left = y_train[X_train["bill_length_mm"] <= cut].value_counts().tolist()
+    right = y_train[X_train["bill_length_mm"] > cut].value_counts().tolist()
+    print(f"bill > {cut}: score {split_score(left, right):.3f}")
+=== md
+## 7. Let scikit-learn grow the tree
+`DecisionTreeClassifier` searches every split for you. `max_depth=2` means at most two questions in a row. `plot_tree` draws the tree it found: each box shows its question, its gini, how many training penguins reached it (`samples`), and the species it would guess (`class`).
+=== code
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+
+tree = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X_train, y_train)
+print(f"test accuracy: {tree.score(X_test, y_test):.2f}")
+fig, ax = plt.subplots(figsize=(10, 5))
+plot_tree(tree, feature_names=bp.PENGUIN_FEATURES, class_names=list(tree.classes_), impurity=True, ax=ax)
+plt.show()
+=== md
+Read it from the top. The first question should look familiar: flipper length, cut at about 206. On the left, it asks about bill length, close to your 44. The tree found the same rules you did, by trying every split and keeping the lowest score.
+Unlike most models, you can read this one and check it makes sense. That's a real advantage when a model's decisions matter.
+=== try
+Follow the tree by hand for a penguin with flippers of 210 mm, a bill 48 mm long and 15 mm deep. Which leaf does it reach, and what does the tree guess?
+
+*Your answer:* ...
+=== md
+## 8. Deeper trees memorise
+A tree can keep asking questions until every leaf is pure. That sounds good, but it's Module 05 all over again: with enough questions, it memorises the noise.
+Penguins are too easy to show this, so here's a harder dataset: two interlocking half-moons with lots of noise. `make_moons` makes it for us. We keep 30% aside as a validation set.
+=== code
+from sklearn.datasets import make_moons
+
+X, y = make_moons(400, noise=0.35, random_state=0)
+X_fit, X_val, y_fit, y_val = train_test_split(X, y, test_size=0.3, random_state=0)
+depths = [1, 2, 3, 4, 5, 6, 8, 10, None]  # None: keep splitting until every leaf is pure
+for d in depths:
+    t = DecisionTreeClassifier(max_depth=d, random_state=0).fit(X_fit, y_fit)
+    print(f"depth {str(d):>4}: training {t.score(X_fit, y_fit):.2f}, validation {t.score(X_val, y_val):.2f}")
+=== md
+Read down the list. Training accuracy climbs all the way to 1.00: the deepest tree gets every training point right. Validation accuracy peaks around depth 2 to 5, then falls. That's overfitting, the same shape as the curve you drew in Module 05.
+=== try
+Draw the boundaries of a shallow tree and a full-depth tree side by side. Predict what the deep one will look like, then run it.
+
+*Your answer:* ...
+--- code
+fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+for ax, d in zip(axes, [3, None]):
+    t = DecisionTreeClassifier(max_depth=d, random_state=0).fit(X_fit, y_fit)
+    bp.plot_boundary(t, X_fit, y_fit, ax=ax)
+    ax.set_title(f"max_depth={d}: validation {t.score(X_val, y_val):.2f}")
+plt.show()
+=== md
+The deep tree draws little boxes around single points that landed on the wrong side. Those boxes are noise it memorised, and new points that fall inside them get the wrong answer.
+## 9. Many trees vote
+A single deep tree is shaky: change a few training points and it grows quite differently. A **random forest** uses that shakiness. It grows many deep trees, each on a slightly different random sample of the training data, and lets them vote. Their mistakes are different, so they tend to cancel out, while the real pattern, which they all share, wins the vote.
+First you need the vote itself.
+=== md
+## 10. Your turn: write the vote
+`vote(predictions)` gets a list of answers, one from each tree, and returns the one that appears most often. `Counter` from Python's `collections` counts them for you: `Counter(["a", "b", "a"]).most_common(1)` gives `[("a", 2)]`, a list holding the winner and its count.
+=== task
+# your code here
+from collections import Counter
+
+def vote(predictions):
+    counts = Counter(predictions)
+    return None  # the winning answer: take it out of counts.most_common(1)
+=== solution
+from collections import Counter
+
+def vote(predictions):
+    counts = Counter(predictions)
+    return counts.most_common(1)[0][0]
+=== code
+bp.check_vote(vote)
+=== md
+## 11. A forest against one tree
+`RandomForestClassifier` grows the trees and runs the vote for you. `n_estimators=100` means 100 trees. Compare it with the single full-depth tree on the validation points.
+=== code
+from sklearn.ensemble import RandomForestClassifier
+
+deep_tree = DecisionTreeClassifier(random_state=0).fit(X_fit, y_fit)
+forest = RandomForestClassifier(n_estimators=100, random_state=0).fit(X_fit, y_fit)
+print(f"one deep tree, validation: {deep_tree.score(X_val, y_val):.2f}")
+print(f"a forest of 100, validation: {forest.score(X_val, y_val):.2f}")
+fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+for ax, m, name in zip(axes, [deep_tree, forest], ["one deep tree", "forest of 100 trees"]):
+    bp.plot_boundary(m, X_fit, y_fit, ax=ax)
+    ax.set_title(name)
+plt.show()
+=== md
+Every tree in the forest is just as deep, yet the forest's boundary is smoother and it does better on points it hasn't seen. Notice it isn't magic: a carefully chosen shallow tree from step 8 scores about the same. The forest's advantage is that you didn't have to choose the depth.
+=== try
+How many trees does it take? Predict the validation score with 1 tree, then with 10. Run it and describe what changes as the forest grows.
+
+*Your answer:* ...
+--- code
+for n in [1, 5, 10, 50, 200]:
+    f = RandomForestClassifier(n_estimators=n, random_state=0).fit(X_fit, y_fit)
+    print(f"{n:>3} trees: validation {f.score(X_val, y_val):.2f}")
+=== md
+## 12. Which measurements matter?
+A forest can also say how much each measurement helped, added up over every split in every tree. These numbers are called **feature importances**, and they add up to 1. Back to the penguins.
+=== code
+penguin_forest = RandomForestClassifier(n_estimators=100, random_state=0).fit(X_train, y_train)
+print(f"forest test accuracy: {penguin_forest.score(X_test, y_test):.2f}")
+fig, ax = plt.subplots()
+ax.barh(bp.PENGUIN_FEATURES, penguin_forest.feature_importances_)
+ax.set_title("How much each measurement helped the forest")
+ax.set_xlabel("importance (they add up to 1)")
+plt.show()
+=== md
+All three help, and none dominates: each species can be told apart in more than one way. Importances describe *this model*, not nature. A measurement can score low just because another one carries the same information.
+=== try
+Your hand rule and the depth-2 tree didn't use bill depth on the left side at all. Does the forest still find bill depth useful? Why might a forest spread its importance across measurements more than one tree does?
+
+*Your answer:* ...
+=== md
+## You built this
+Your penguin tree, the depth-2 one, as a picture: a model anyone can read and check. Click the **Download** link under the cell to save it.
+=== code
+fig, ax = plt.subplots(figsize=(10, 5))
+plot_tree(tree, feature_names=bp.PENGUIN_FEATURES, class_names=list(tree.classes_), impurity=False, ax=ax)
+ax.set_title(f"A penguin species tree (test accuracy {tree.score(X_test, y_test):.2f})")
+plt.show()
+bp.save_figure(fig, "m06_tree.png")
+=== md
+## Recap
+- A **decision tree** is a flowchart of yes/no questions. Each question is a **split**; each final answer is a **leaf**.
+- To choose a split, the tree tries every measurement and cut, and keeps the one with the lowest weighted **Gini impurity**.
+- Deep trees memorise. Limit the depth, and choose it with a validation set.
+- A **random forest** grows many trees on random samples of the data and lets them vote. It's usually steadier and more accurate than one tree, but much harder to read.
