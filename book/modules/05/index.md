@@ -54,7 +54,7 @@ What happens to precision and recall if the model gets more careful and only fla
 You'll fit curves with more and more bends to noisy data and watch the bendiest one memorise it. Then you'll write the function that catches it by scoring on points the curve never saw, choose the best curve with a validation set, and see accuracy get fooled by a rare group. Finally you'll write precision and recall and score a real model. Allow about 75 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=05_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/05_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
-<p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
+<p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://mlblueprnt.org/forms/question/">anonymous question form</a>.</p>
 
 ### Experiment (open-ended) – How to fool yourself
 
@@ -132,4 +132,4 @@ The lab saves your overfitting curve, with the degree the validation set chose m
 <p><a class="start-button" href="../06/index.html">Next: Module 06, Trees and Forests</a></p>
 </div>
 
-How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m05/) (no names, takes about a minute).
+How did it go? Let us know with the [anonymous "module finished" form](https://mlblueprnt.org/forms/finished-m05/) (no names, takes about a minute).

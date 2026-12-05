@@ -1,4 +1,4 @@
-# sphinx cfg for blueprnt.tech
+# sphinx cfg for mlblueprnt.org
 import re, sys
 from pathlib import Path
 
@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent / "_ext"))
 project = "BluePRNT"
 author = "BluePRNT contributors"
 copyright = "BluePRNT contributors. Code MIT, content CC BY 4.0"
-html_baseurl = "https://blueprnt.tech/"
+html_baseurl = "https://mlblueprnt.org/"
 html_title = "BluePRNT"
 
 
@@ -60,7 +60,7 @@ replite_show_banner = False
 replite_auto_execute = False  # code lands in the editable prompt; learner edits, then shift+enter runs it
 replite_prompt_cell_position = "top"  # code box on top, results underneath: same shape as a notebook cell
 
-# --- short links: blueprnt.tech/<key> ---
+# --- short links: mlblueprnt.org/<key> ---
 redirects = {
     "start/index": "../index.html",
     "start-here": "placement.html",  # the old start page: the home page does its job now

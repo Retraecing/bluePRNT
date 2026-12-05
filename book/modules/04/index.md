@@ -53,7 +53,7 @@ Try a score of 10, or -10. How close to 1 and 0 does it get?
 You'll draw your own boundary with two sliders, write the sigmoid, then let logistic regression find the line. It gets 0.98 on the test penguins, while always guessing the more common species gets 0.70. Can your hand-drawn line get close? Then you'll work out the model's score by hand, write the log loss it learns from, move the cut-off to trade one mistake for another, and sort all three species. Allow about 80 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=04_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/04_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
-<p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
+<p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://mlblueprnt.org/forms/question/">anonymous question form</a>.</p>
 
 ### Experiment (open-ended) – When the groups overlap
 
@@ -133,5 +133,5 @@ The lab saves your boundary over every penguin, with the shaded areas showing wh
 <p><a class="start-button" href="../05/index.html">Next: Module 05, Don't Fool Yourself</a></p>
 </div>
 
-How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m04/) (no names, takes about a minute).
+How did it go? Let us know with the [anonymous "module finished" form](https://mlblueprnt.org/forms/finished-m04/) (no names, takes about a minute).
 

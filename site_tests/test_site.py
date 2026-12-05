@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlparse
 import pytest
 
 SITE = Path(__file__).resolve().parents[1] / "book" / "_build" / "html"
-HOST = "blueprnt.tech"
+HOST = "mlblueprnt.org"
 SHORT = ["start", "project", "teachers"] + [f"m{i:02d}" for i in range(11)]
 SKIP = ("_static", "lite", "_sources", "_images", "genindex", "search")
 

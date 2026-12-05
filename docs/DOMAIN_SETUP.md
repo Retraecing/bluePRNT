@@ -1,4 +1,4 @@
-# Connecting blueprnt.tech to GitHub Pages
+# Connecting mlblueprnt.org to GitHub Pages
 
 Checked against GitHub's Pages docs in December 2026:
 [managing a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site),
@@ -11,15 +11,17 @@ Do the steps in this order: **verify first**, then set the domain. That closes t
 ## 1. Verify the domain in your account (prevents takeover)
 
 1. GitHub > your profile picture > **Settings** > **Pages** (under "Code, planning, and automation").
-2. **Add a domain** > enter `blueprnt.tech` > **Add domain**.
-3. GitHub shows a `TXT` record, named like `_github-pages-challenge-Retraecing.blueprnt.tech`, with a value.
+2. **Add a domain** > enter `mlblueprnt.org` > **Add domain**.
+3. GitHub shows a `TXT` record, named like `_github-pages-challenge-Retraecing.mlblueprnt.org`, with a value.
 4. Add that TXT record at your registrar (step 2 below shows where). Wait for it to propagate, then click **Verify**.
 
 Verification also covers subdomains such as `www`.
 
 ## 2. DNS records at the registrar
 
-Create these records for `blueprnt.tech` (remove any other `A`/`AAAA`/`ALIAS` records on `@`, and any wildcard `*` record; they block the HTTPS certificate):
+On Spaceship: **Domain Manager** > click `mlblueprnt.org` > **Nameservers & DNS** (keep the Spaceship nameservers) > **Advanced DNS**. Delete any parking or URL-redirect records Spaceship added, then add the records below.
+
+Create these records for `mlblueprnt.org` (remove any other `A`/`AAAA`/`ALIAS` records on `@`, and any wildcard `*` record; they block the HTTPS certificate):
 
 | Type | Name / host | Value |
 |---|---|---|
@@ -34,13 +36,13 @@ Create these records for `blueprnt.tech` (remove any other `A`/`AAAA`/`ALIAS` re
 | CNAME | `www` | `retraecing.github.io` |
 | TXT | (from step 1) | (from step 1) |
 
-The `www` CNAME points at your user site host, **not** at the repo name. GitHub then redirects `www.blueprnt.tech` to `blueprnt.tech`.
+The `www` CNAME points at your user site host, **not** at the repo name. GitHub then redirects `www.mlblueprnt.org` to `mlblueprnt.org`.
 
 ## 3. Set the custom domain on the repo
 
 1. Repo **BluePRNT** > **Settings** > **Pages**.
 2. **Build and deployment > Source**: choose **GitHub Actions** (the workflow in `.github/workflows/ci.yml` deploys the site).
-3. **Custom domain**: type `blueprnt.tech` > **Save**. GitHub runs a DNS check.
+3. **Custom domain**: type `mlblueprnt.org` > **Save**. GitHub runs a DNS check.
 
 **Is a `CNAME` file needed?** No. With an Actions deploy, GitHub ignores any `CNAME` file and uses the value in Settings. The build still writes one (from `html_baseurl`), which is harmless.
 
@@ -52,18 +54,18 @@ The `www` CNAME points at your user site host, **not** at the repo name. GitHub 
 ## 5. Check DNS propagation
 
 ```powershell
-Resolve-DnsName blueprnt.tech -Type A
-Resolve-DnsName blueprnt.tech -Type AAAA
-Resolve-DnsName www.blueprnt.tech -Type CNAME
+Resolve-DnsName mlblueprnt.org -Type A
+Resolve-DnsName mlblueprnt.org -Type AAAA
+Resolve-DnsName www.mlblueprnt.org -Type CNAME
 ```
 
-On macOS/Linux: `dig blueprnt.tech +noall +answer -t A` (and `-t AAAA`, `www.blueprnt.tech -t CNAME`).
+On macOS/Linux: `dig mlblueprnt.org +noall +answer -t A` (and `-t AAAA`, `www.mlblueprnt.org -t CNAME`).
 The answers should match the table above. A public checker such as dnschecker.org shows propagation worldwide.
 
 ## 6. Base URL
 
-Already set: `html_baseurl = "https://blueprnt.tech/"` in `book/conf.py`.
+Already set: `html_baseurl = "https://mlblueprnt.org/"` in `book/conf.py`.
 
 ## 7. Check the short links
 
-After deploy, open `https://blueprnt.tech/start`, `/m00`, `/m01`, `/m02`, `/project`, `/teachers`. CI already checks every short link resolves in the built site.
+After deploy, open `https://mlblueprnt.org/start`, `/m00`, `/m01`, `/m02`, `/project`, `/teachers`. CI already checks every short link resolves in the built site.

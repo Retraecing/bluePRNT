@@ -97,7 +97,7 @@ print("days:", len(temps))
 You'll write a tiny program, one small step at a time, then go further: make decisions with `if`, write your own version of `max`, and fix a classmate's buggy code. After each Allow about 85 minutes. "your turn" cell there's a check that tells you if you've got it, and gives you a hint if not.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=00_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
-<p class="lab-note">Opens in a new tab: come back here afterwards. First time? Your browser downloads Python once (about 50 MB), so give it a minute; it's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
+<p class="lab-note">Opens in a new tab: come back here afterwards. First time? Your browser downloads Python once (about 50 MB), so give it a minute; it's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://mlblueprnt.org/forms/question/">anonymous question form</a>.</p>
 
 ### Experiment (open-ended) – Break code on purpose
 
@@ -176,5 +176,5 @@ The lab ends by saving your chart as `m00_my_first_chart.png`. Click the **Downl
 <p><a class="start-button" href="../01/index.html">Next: Module 01, Data Is the Fuel</a></p>
 </div>
 
-How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m00/) (no names, takes about a minute).
+How did it go? Let us know with the [anonymous "module finished" form](https://mlblueprnt.org/forms/finished-m00/) (no names, takes about a minute).
 

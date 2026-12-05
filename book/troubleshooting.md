@@ -52,7 +52,7 @@ When we improve the labs, the lesson pages open the new versions automatically, 
 
 - Use an up-to-date Chrome, Edge, Firefox or Safari.
 - Private or incognito windows sometimes block the storage JupyterLite needs. Try a normal window.
-- At school, ask IT to allow `blueprnt.tech`. That's the only site it needs, because everything loads from there.
+- At school, ask IT to allow `mlblueprnt.org`. That's the only site it needs, because everything loads from there.
 
 ## Saving your work
 
@@ -60,4 +60,4 @@ JupyterLite keeps your notebooks in this browser, on this device. To keep a copy
 
 ## Still stuck?
 
-Ask us with the [anonymous question form](https://blueprnt.tech/forms/question/) and we'll do our best to help. Please leave out your name and any personal details.
+Ask us with the [anonymous question form](https://mlblueprnt.org/forms/question/) and we'll do our best to help. Please leave out your name and any personal details.

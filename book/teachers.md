@@ -62,9 +62,9 @@ The course also follows the third of the [AI4K12 "Five Big Ideas in AI"](https:/
 
 ## Short links for a slide
 
-- **blueprnt.tech/start**: where everyone begins
-- **blueprnt.tech/m00** to **blueprnt.tech/m10**: straight to one module
-- **blueprnt.tech/teachers**: this page
+- **mlblueprnt.org/start**: where everyone begins
+- **mlblueprnt.org/m00** to **mlblueprnt.org/m10**: straight to one module
+- **mlblueprnt.org/teachers**: this page
 
 ## What students need
 
@@ -73,7 +73,7 @@ The course also follows the third of the [AI4K12 "Five Big Ideas in AI"](https:/
 
 ## Network checklist
 
-- Allow `blueprnt.tech`. That's it. Python, the course helpers and the data all come from that one site.
+- Allow `mlblueprnt.org`. That's it. Python, the course helpers and the data all come from that one site.
 - Every lab also has an optional "open in Colab" link, which needs a Google account. It's always labelled optional, and nobody needs it to finish the course.
 
 ## Progress and privacy
@@ -82,4 +82,4 @@ The course also follows the third of the [AI4K12 "Five Big Ideas in AI"](https:/
 - You can't see students' progress, and neither can we. To check work, ask students to show you their finished lab or the chart it saves.
 - Students can tell us how a module went through an anonymous form. We only ever publish totals.
 
-The final-project rubric will appear here once the final project is ready. Questions, or something that didn't work in your classroom? Tell us with the [anonymous question form](https://blueprnt.tech/forms/question/).
+The final-project rubric will appear here once the final project is ready. Questions, or something that didn't work in your classroom? Tell us with the [anonymous question form](https://mlblueprnt.org/forms/question/).

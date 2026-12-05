@@ -9,7 +9,7 @@ Three forms, built in [Tally](https://tally.so). Tally was chosen because respon
    - turn **off** "collect email" / respondent identification,
    - turn **off** any Tally branding trackers or third-party integrations you don't need,
    - for form 1, add a **hidden field** named `module` (it is prefilled from the link, e.g. `?module=02`).
-3. Copy each form's share URL into `FORMS` in `book/conf.py`, then push. Lesson pages link to `blueprnt.tech/forms/...`, which redirects to these URLs, so nothing else needs changing.
+3. Copy each form's share URL into `FORMS` in `book/conf.py`, then push. Lesson pages link to `mlblueprnt.org/forms/...`, which redirects to these URLs, so nothing else needs changing.
 
 Never ask for names, emails, ages, schools or Colab links.
 

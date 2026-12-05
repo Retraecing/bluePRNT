@@ -69,7 +69,7 @@ Try changing `"flipper_length_mm"` to `"body_mass_g"`, or `.mean()` to `.max()`.
 You'll load the penguins, find and remove the missing values, summarise and filter the table, make a histogram, a scatter plot and a bar chart, build a new feature of your own, and answer questions with code. Allow about 80 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=01_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
-<p class="lab-note">Opens in a new tab: come back here afterwards. First time? Your browser downloads Python once (about 50 MB), so give it a minute; it's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
+<p class="lab-note">Opens in a new tab: come back here afterwards. First time? Your browser downloads Python once (about 50 MB), so give it a minute; it's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://mlblueprnt.org/forms/question/">anonymous question form</a>.</p>
 
 ### Experiment (open-ended) – Which measurement best separates the species?
 
@@ -147,5 +147,5 @@ The lab saves your scatter plot as `m01_penguins.png`. Click the **Download** li
 <p><a class="start-button" href="../02/index.html">Next: Module 02, What Is a Model?</a></p>
 </div>
 
-How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m01/) (no names, takes about a minute).
+How did it go? Let us know with the [anonymous "module finished" form](https://mlblueprnt.org/forms/finished-m01/) (no names, takes about a minute).
 

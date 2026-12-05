@@ -7,14 +7,14 @@
 A free, open, zero-to-hero machine-learning course for high-school students and other beginners.
 Every lesson runs in the browser: no installs, no accounts, no personal data.
 
-**Start learning: [blueprnt.tech/start](https://blueprnt.tech/start)** · Teachers: [blueprnt.tech/teachers](https://blueprnt.tech/teachers)
+**Start learning: [mlblueprnt.org/start](https://mlblueprnt.org/start)** · Teachers: [mlblueprnt.org/teachers](https://mlblueprnt.org/teachers)
 
 ## What's inside
 
 - 11 modules, from your first line of Python to a tiny text generator. Modules 00 to 02 are ready; 03 to 10 are in progress.
 - Each module: a lesson, an in-page Python console, a guided lab, an open-ended experiment, instant-feedback questions.
 - A final project you can submit anonymously.
-- Labs run in [JupyterLite](https://jupyterlite.readthedocs.io) (Python in the browser via Pyodide), fully self-hosted, so school networks only need to allow `blueprnt.tech`.
+- Labs run in [JupyterLite](https://jupyterlite.readthedocs.io) (Python in the browser via Pyodide), fully self-hosted, so school networks only need to allow `mlblueprnt.org`.
 
 ## Repository layout
 

@@ -63,7 +63,7 @@ Change the three numbers (bill length, bill depth, flipper length) and see how t
 You'll split the data, fit a kNN model, measure its accuracy and compare it with a baseline. Spoiler: the model scores about 0.99 on the test set, while always guessing the most common species gets 0.50. Then you'll look inside its mistakes with a confusion matrix, build kNN yourself from scratch, and see why measurements need a fair scale. Allow about 80 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=02_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/02_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
-<p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
+<p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://mlblueprnt.org/forms/question/">anonymous question form</a>.</p>
 
 ### Experiment (open-ended) – How does k change accuracy?
 
@@ -141,5 +141,5 @@ The lab saves a chart of the model's test guesses, with wrong guesses circled, a
 <p><a class="start-button" href="../03/index.html">Next: Module 03, Learning by Walking Downhill</a></p>
 </div>
 
-How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m02/) (no names, takes about a minute).
+How did it go? Let us know with the [anonymous "module finished" form](https://mlblueprnt.org/forms/finished-m02/) (no names, takes about a minute).
 

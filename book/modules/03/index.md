@@ -60,7 +60,7 @@ This code walks downhill on the loss (w - 3)², whose bottom is at w = 3. Change
 You'll write a loss function, then the two lines of gradient descent, and watch a line fit itself. After 1,000 steps it lands on w = 2.92, b = 5.04, which is exactly what the formula gives. Along the way you'll check the gradient by nudging, read a learning curve, and finish by training on real penguin measurements. Allow about 85 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=03_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
-<p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://blueprnt.tech/forms/question/">anonymous question form</a>.</p>
+<p class="lab-note">Opens in a new tab: come back here afterwards. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>, or ask us with the <a href="https://mlblueprnt.org/forms/question/">anonymous question form</a>.</p>
 
 ### Experiment (open-ended) – Learning rate: too small, too big, just right
 
@@ -140,5 +140,5 @@ The lab saves a chart of the line at four moments while it learns (steps 0, 10, 
 <p><a class="start-button" href="../04/index.html">Next: Module 04, Drawing Boundaries</a></p>
 </div>
 
-How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m03/) (no names, takes about a minute).
+How did it go? Let us know with the [anonymous "module finished" form](https://mlblueprnt.org/forms/finished-m03/) (no names, takes about a minute).
 
