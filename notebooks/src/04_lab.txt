@@ -103,10 +103,13 @@ print("b =", model.intercept_[0].round(3))
 X_test.head(1)
 === md
 ## 7. Your turn: work out one score
-Work out `z` for the first test penguin, the row shown above. `X_test.iloc[0]` gives that row, so `X_test.iloc[0]["bill_length_mm"]` is its bill length.
+Work out `z` for the first test penguin, the row shown above. The model's numbers are already pulled out for you: `X_test.iloc[0]` is the first row (`iloc` means "row by position"), `model.coef_[0]` holds w₁ and w₂, and `model.intercept_[0]` is b. Write the formula on the last line.
 === task
 # your code here
-z = None
+row = X_test.iloc[0]
+w1, w2 = model.coef_[0]
+b = model.intercept_[0]
+z = None  # use w1, w2, b, row["bill_length_mm"] and row["bill_depth_mm"]
 === solution
 row = X_test.iloc[0]
 w1, w2 = model.coef_[0]
@@ -114,7 +117,7 @@ z = w1 * row["bill_length_mm"] + w2 * row["bill_depth_mm"] + model.intercept_[0]
 === code
 bp.check_score(z, model, X_test)
 === md
-Now put your score through your sigmoid and compare with the model's own probability. They should match.
+Now put your score through your sigmoid and compare with the model's own probability. They should match. (`predict_proba` gives two probabilities per penguin, Adelie then Chinstrap, so `[0, 1]` means "first penguin, Chinstrap".)
 === code
 if z is not None:
     print("your sigmoid(z):", round(float(sigmoid(z)), 3))
@@ -149,8 +152,13 @@ print("the model guesses:", model.predict(new_penguin)[0])
 In Module 03 the loss was mean squared error. Classifiers use **log loss** instead. For one penguin: if it really is a Chinstrap, the loss is −log(p), where p is the probability the model gave Chinstrap. If it's an Adelie, the loss is −log(1 − p).
 Sure and right costs almost nothing. Sure and *wrong* costs a lot. That pushes the model to be honest about how sure it is.
 === md
+**What's log?** You don't need the maths of logarithms here, only their shape: `-np.log(p)` is small when p is close to 1, and shoots up as p gets close to 0. Run this and look at the numbers.
+=== code
+for p in [0.99, 0.9, 0.5, 0.1, 0.01]:
+    print(f"p = {p}: -log(p) = {-np.log(p):.2f}")
+=== md
 ## 11. Your turn: log loss for one penguin
-Write `log_loss_one(p, is_chinstrap)` using `np.log`.
+Write `log_loss_one(p, is_chinstrap)`. It's an `if`/`else` like `decide`: when `is_chinstrap` is True, return `-np.log(p)`; otherwise return `-np.log(1 - p)`.
 === task
 # your code here
 def log_loss_one(p, is_chinstrap):
@@ -164,7 +172,7 @@ def log_loss_one(p, is_chinstrap):
 bp.check_log_loss(log_loss_one)
 === md
 ## 12. Moving the cut-off
-The model guesses Chinstrap above 0.5. But what if missing a Chinstrap were worse than a false alarm? A lower cut-off catches more Chinstraps but raises more false alarms. This chart shows the trade-off on the test penguins.
+The model guesses Chinstrap above 0.5. But what if missing a Chinstrap were worse than a false alarm? A lower cut-off catches more Chinstraps but raises more false alarms. This chart shows the trade-off on the test penguins. In the code, `probs` holds each test penguin's probability of Chinstrap. For each cut-off, the first line is the share of real Chinstraps above it (caught), and the second is the share of real Adelies above it (false alarms).
 === code
 probs = model.predict_proba(X_test)[:, 1]
 is_c = (y_test == "Chinstrap").to_numpy()

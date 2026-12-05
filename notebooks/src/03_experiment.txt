@@ -64,7 +64,7 @@ for start in [(0, 0), (10, -10), (-5, 20)]:
 === md
 For a straight line, the loss valley has only one bottom, so every start arrives at the same place. Neural networks (Module 07) have valleys with many dips, so there the start *does* matter.
 ## Part 3: steps versus learning rate
-A smaller learning rate needs more steps. This grid shows the final loss for each pair; the number in each square is the loss, and darker means lower.
+A smaller learning rate needs more steps. The code below trains once for every pair of learning rate and number of steps (16 runs), then shows the final loss for each pair as a grid. The number in each square is the loss, and darker means lower.
 === code
 lrs, step_counts = [0.001, 0.005, 0.01, 0.02], [50, 200, 1000, 3000]
 grid = np.array([[train(lr, steps)[-1] for steps in step_counts] for lr in lrs])

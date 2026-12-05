@@ -13,6 +13,7 @@ Look back at your charts from the lab. Double-click this cell and write your gue
 ## 3. Run
 We test each measurement with a simple rule: work out each species' average, then guess that every penguin belongs to the species whose average is **closest** to its own value.
 The **score** is the fraction of penguins this rule gets right (1.0 means all of them).
+You don't need to follow every line of the code. In words, for one measurement it: works out each species' average, measures how far every penguin is from each average, guesses the closest, then counts how many guesses are right. The `[:, None]` part is a numpy trick for comparing every penguin with every species in one go.
 === code
 df = bp.load_penguins(dropna=True)
 measurements = ["bill_length_mm", "bill_depth_mm", "flipper_length_mm", "body_mass_g"]
@@ -42,7 +43,7 @@ What if you used the **median** (middle value) instead of the average? Change `.
 === md
 ## Part 2: two measurements at once
 One measurement couldn't separate all three species. What about two? Now "closest average" means closest on a chart with two axes: we measure the straight-line distance to each species' average point.
-There's a catch. Body mass is in thousands of grams and bill depth in tens of millimetres, so mass would swamp everything. We first **standardise** each column: subtract its mean and divide by its spread, so every column uses the same units.
+There's a catch. Body mass is in thousands of grams and bill depth in tens of millimetres, so mass would swamp everything. We first **standardise** each column: subtract its mean and divide by its spread, so every column uses the same units. For example, if the average mass is 4200 g and the spread is 800 g, a 5000 g penguin becomes (5000 − 4200) / 800 = 1: "one spread above average". A bill measurement gets the same treatment, so now both count equally.
 === code
 from itertools import combinations
 

@@ -49,9 +49,16 @@ print(len("hello world"))
 === md
 Here's why. Python does `*` before `+`, just like in maths. Text in quotes is a **string**, and `+` joins strings together instead of adding them. `//` divides and throws away the remainder, and `%` gives just the remainder. `len` counts every character, including the space.
 === md
-## 6. Your turn: the average temperature
+## 6. Printing nicely with f-strings
+Put an `f` before the quotes and you can drop values straight into text using curly brackets. Add `:.1f` inside the brackets to round to 1 decimal place (`:.2f` gives 2). You'll see these in every module from now on.
+=== code
+name, score = "Ada", 0.98765
+print(f"{name} scored {score}")
+print(f"{name} scored {score:.2f}")
+=== md
+## 7. Your turn: the average temperature
 The **average** is the total of all the numbers divided by how many there are.
-Replace `None` with code that works out the average of `temps`. You can use a loop, or `sum(temps)`.
+Replace `None` with code that works out the average of `temps`. Two built-in tools help: `sum(temps)` adds up every number in the list, and `len(temps)` counts how many there are.
 === task
 # your code here
 average = None
@@ -65,15 +72,16 @@ Run the check below. It tells you if your answer is right, or gives you a hint.
 === code
 bp.check_average(average, temps)
 === md
-## 7. Functions
+## 8. Functions
 A **function** is a reusable recipe. You give it an input, and `return` hands back the result.
+In the tasks below you'll see `pass`. It means "do nothing yet": a placeholder, so an unfinished function is still valid Python. Replace it with your own code.
 === code
 def add_exclamation(word):
     return word + "!"
 
 print(add_exclamation("wow"))
 === md
-## 8. Your turn: write a function
+## 9. Your turn: write a function
 Write a function called `double` that takes a number `x` and returns twice that number.
 === task
 # your code here
@@ -86,25 +94,6 @@ def double(x):
 Check your function:
 === code
 bp.check_double(double)
-=== md
-## 9. Your turn: a tiny program
-Write a function `count_vowels(word)` that returns how many vowels (a, e, i, o, u) are in a word.
-Hint: loop over the letters, and use `letter in "aeiou"` to test each one. Watch out for capital letters!
-=== task
-# your code here
-def count_vowels(word):
-    pass
-=== solution
-def count_vowels(word):
-    count = 0
-    for letter in word.lower():
-        if letter in "aeiou":
-            count = count + 1
-    return count
-=== md
-Check your program:
-=== code
-bp.check_count_vowels(count_vowels)
 === md
 ## 10. Making decisions with if
 `if` runs code only when something is true. `elif` ("else if") checks another condition, and `else` catches everything that's left. Python checks them from the top and stops at the first one that's true.
@@ -142,7 +131,39 @@ Now use your function on every day of the week. If `describe` isn't finished yet
 for t in temps:
     print(t, describe(t))
 === md
-## 12. Your turn: Celsius to Fahrenheit
+## 12. Counting with a loop
+Here's a pattern you'll use all the time: start a counter at 0, loop over the items, and add 1 whenever an item passes a test. This counts the warm days (above 20 degrees). Read it line by line before you run it.
+=== code
+warm_days = 0
+for t in temps:
+    if t > 20:
+        warm_days = warm_days + 1
+print(warm_days, "warm days")
+=== md
+## 13. Your turn: a tiny program
+Now use the same counting pattern on letters. Write `count_vowels(word)`, which returns how many vowels (a, e, i, o, u) are in a word.
+Most of it is written for you. A `for` loop over a word goes through it one letter at a time, and `word.lower()` makes every letter small, so "E" counts as well as "e". You only need to fill in the `if`: `letter in "aeiou"` is True when the letter is a vowel.
+=== task
+# your code here
+def count_vowels(word):
+    count = 0
+    for letter in word.lower():
+        # add 1 to count when the letter is a vowel
+        pass
+    return count
+=== solution
+def count_vowels(word):
+    count = 0
+    for letter in word.lower():
+        if letter in "aeiou":
+            count = count + 1
+    return count
+=== md
+Check your program:
+=== code
+bp.check_count_vowels(count_vowels)
+=== md
+## 14. Your turn: Celsius to Fahrenheit
 To turn Celsius into Fahrenheit, multiply by 9/5 and then add 32. Write `fahrenheit(c)`.
 === task
 # your code here
@@ -154,13 +175,17 @@ def fahrenheit(c):
 === code
 bp.check_fahrenheit(fahrenheit)
 === md
-## 13. Your turn: find the biggest number yourself
+## 15. Your turn: find the biggest number yourself
 Python already has `max()`, but writing it yourself is how you learn to think in loops. Write `biggest(numbers)` **without** using `max`.
 A plan: remember the first number as "the biggest so far". Loop over the numbers; whenever you see a bigger one, remember that one instead.
 === task
 # your code here
 def biggest(numbers):
-    pass
+    best = numbers[0]  # the biggest so far: start with the first number
+    for n in numbers:
+        # if n is bigger than best, make best equal to n
+        pass
+    return best
 === solution
 def biggest(numbers):
     best = numbers[0]
@@ -171,7 +196,7 @@ def biggest(numbers):
 === code
 bp.check_biggest(biggest)
 === md
-## 14. Debug it: a function that's almost right
+## 16. Debug it: a function that's almost right
 A classmate wrote this to find the average of any list. It works for this week's temperatures but gives wrong answers for other lists. Run it and see.
 === code
 def mean_of(numbers):
@@ -199,7 +224,7 @@ def mean_of(numbers):
 === code
 bp.check_mean_of(mean_of)
 === md
-## 15. Draw your data
+## 17. Draw your data
 A chart turns a list of numbers into a picture. This one shows the 7 temperatures, one dot per day.
 === code
 import matplotlib.pyplot as plt

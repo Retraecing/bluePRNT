@@ -12,7 +12,7 @@ Before you run anything, double-click this cell and write your guess. For exampl
 *My prediction:* ...
 === md
 ## 3. Run
-Here are six small pieces of broken code, stored as text so they can't stop the notebook.
+Here are six small pieces of broken code, stored as text so they can't stop the notebook. They're kept in a **dictionary**: inside the curly brackets, each name on the left is paired with a piece of code on the right, like words and meanings in a real dictionary.
 === code
 broken = {
     "missing quote": 'print("hello)',

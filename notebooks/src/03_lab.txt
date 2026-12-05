@@ -82,11 +82,14 @@ Both numbers are negative, which means the loss goes *down* if `w` and `b` go *u
 === md
 ## 6. Your turn: check the gradient by nudging
 You don't have to trust the formula. Nudge `w` by a tiny amount `h` and see how much the loss changes. The change divided by `h` is the slope of the loss there: the gradient.
-Work out `numeric_dw` at w = 1, b = 2: the loss with `w = 1 + h`, minus the loss with `w = 1`, all divided by `h`. Use `mse(y, w * x + b)` for the loss.
+For example, if nudging `w` up by 0.0001 made the loss drop by 0.0178, the gradient would be −0.0178 / 0.0001 = −178.
+Your turn, at w = 1 and b = 2. The loss there is filled in for you. Fill in the loss with `w = 1 + h` (keep b = 2), then `numeric_dw`: the change in loss divided by `h`.
 === task
 # your code here
 h = 0.0001
-numeric_dw = None
+loss_here = mse(y, 1 * x + 2)  # the loss at w = 1, b = 2
+loss_nudged = None  # the loss at w = 1 + h, b = 2
+numeric_dw = None  # (loss_nudged - loss_here) divided by h
 === solution
 h = 0.0001
 numeric_dw = (mse(y, (1 + h) * x + 2) - mse(y, 1 * x + 2)) / h
@@ -132,6 +135,7 @@ print(f"w = {w:.2f}, b = {b:.2f}, loss = {mse(y, w * x + b):.2f}")
 === md
 ## 8. Read the learning curve
 A **learning curve** plots the loss after every step. It's the first thing to look at when you train any model: a curve that drops and then flattens means learning worked.
+The y axis uses a **log scale**: each grid line up is 10 times the one below. That lets the huge early losses and the tiny late ones fit on one chart.
 === code
 losses = [mse(y, hw * x + hb) for hw, hb in history]
 fig, ax = plt.subplots()
@@ -179,7 +183,7 @@ print(f"learned:  w = {w:.2f}, b = {b:.2f}")
 === md
 ## 12. Real data: heavier penguins, longer flippers?
 Now the same method on real measurements: predict a penguin's body mass from its flipper length.
-There's a snag. Flipper lengths are around 200, so the gradient is huge and `lr = 0.02` would make `w` explode. The fix is to **standardise** x: subtract its mean and divide by its spread, so it sits around 0. We do the same to y, so both are measured in "spreads from average".
+There's a snag. Flipper lengths are around 200, so the gradient is huge and `lr = 0.02` would make `w` explode. The fix is to **standardise** x: subtract its mean and divide by its spread, so it sits around 0. For example, the average flipper is about 201 mm and the spread about 14 mm, so a 215 mm flipper becomes (215 − 201) / 14 = 1: "one spread above average". We do the same to y, so both are measured in "spreads from average".
 === code
 pg = bp.load_penguins(dropna=True)
 fx, fy = pg["flipper_length_mm"].to_numpy(), pg["body_mass_g"].to_numpy()
@@ -192,10 +196,14 @@ ax.set_ylabel("body mass (spreads from average)")
 plt.show()
 === md
 ## 13. Your turn: train on the penguins
-Write the gradient descent loop again, this time on `px` and `py` instead of `x` and `y`: 500 steps with `lr = 0.1`. Store the results in `pw` and `pb`.
+This is the same gradient descent loop as before, on `px` and `py` instead of `x` and `y`, for 500 steps with `lr = 0.1`. The start is written for you: fill in the two update lines, exactly like you did for `w` and `b`.
 === task
 # your code here
-pw, pb = 0.0, 0.0
+pw, pb, lr = 0.0, 0.0, 0.1
+for step in range(500):
+    dw, db = gradients(px, py, pw, pb)
+    # update pw and pb here, then delete the pass line
+    pass
 === solution
 pw, pb, lr = 0.0, 0.0, 0.1
 for step in range(500):

@@ -58,7 +58,7 @@ plt.show()
 Try distances between 1 and 2, like 1.5. Or change the 1 in `rng.normal(..., 1, ...)` to 0.5 to make each cloud tighter. What happens?
 === md
 ## Part 2: does more data help?
-When two groups overlap, would more examples let the model do better? Keep the distance at 1.5 and train on more and more points, always testing on the same 10,000 fresh ones.
+When two groups overlap, would more examples let the model do better? Keep the distance at 1.5 and train on more and more points, always testing on the same 10,000 fresh ones. (`make_n` gives back a pair, the points and their labels; the `*` in `fit(*make_n(n))` unpacks that pair into the two things `fit` needs.)
 === code
 def make_n(n, distance=1.5, seed=1):
     rng = np.random.default_rng(seed)

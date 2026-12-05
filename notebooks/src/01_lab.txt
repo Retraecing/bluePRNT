@@ -58,6 +58,7 @@ The **mean** is the usual average. The **median** is the middle value once every
 import pandas as pd
 
 masses = df_clean["body_mass_g"]
+# pd.concat sticks two columns end to end: all the real penguins, plus one 60000 g giant
 with_giant = pd.concat([masses, pd.Series([60000])])
 print(f"mean:   {masses.mean():6.0f} g, with the giant: {with_giant.mean():6.0f} g")
 print(f"median: {masses.median():6.0f} g, with the giant: {with_giant.median():6.0f} g")
@@ -102,6 +103,7 @@ plt.show()
 === md
 ## 11. Chart 2: bill length against bill depth
 A **scatter plot** puts one dot per penguin. Each species gets its own colour **and** its own marker shape, so you can tell them apart without colour.
+`zip` walks through several lists side by side: the first species with the first colour and the first marker, then the second of each, and so on.
 === code
 fig2, ax = plt.subplots()
 for s, colour, marker in zip(species, bp.PALETTE, bp.MARKERS):
@@ -150,8 +152,15 @@ df_clean["bill_ratio"] = df_clean["bill_length_mm"] / df_clean["bill_depth_mm"]
 === code
 bp.check_ratio(df_clean)
 === md
-## 16. Your turn: answer a question with code
-Which species has the longest flippers on average? Don't read it off a chart: write code that works it out, and store the species name in `answer`. Hint: group, take the mean, then `.idxmax()` gives the label of the biggest value.
+## 16. A question answered with code
+Here's how to answer a question with code, one step at a time: which species has the shortest bills on average? First the average bill length for each species, then `.idxmin()`, which gives the *label* of the smallest value (the species name, not the number).
+=== code
+bill_means = df_clean.groupby("species")["bill_length_mm"].mean()
+print(bill_means)
+print("shortest bills:", bill_means.idxmin())
+=== md
+## 17. Your turn: answer a question with code
+Which species has the longest flippers on average? Do the same as above, with two changes: use the `"flipper_length_mm"` column, and `.idxmax()` (the label of the *biggest* value). Store the species name in `answer`.
 === task
 # your code here
 answer = None

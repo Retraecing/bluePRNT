@@ -82,9 +82,18 @@ import pandas as pd
 
 pd.crosstab(y_test, preds, rownames=["true"], colnames=["guessed"])
 === md
-## 10. kNN by hand
+## 10. A new tool: argsort
+To find the closest penguins we need to sort distances, but we want to know *which* penguins are closest, not just the distances. `np.argsort` gives the *positions* of the values in sorted order, smallest first.
+=== code
+import numpy as np
+
+demo = np.array([30, 10, 20])
+print(np.argsort(demo))  # [1 2 0]: the smallest (10) is at position 1, then 20 at 2, then 30 at 0
+=== md
+## 11. kNN by hand
 `KNeighborsClassifier` hides a simple idea. To guess a new penguin: measure its distance to every training penguin, sort, take the k closest, and let them vote.
 For distance we square the difference in each measurement and add them up. (The usual distance also takes a square root, but that doesn't change which penguins are closest, so we skip it.)
+Line by line, the cell below: turns the training data into numpy arrays; makes one new penguin; works out its distance to every training penguin at once; uses `argsort` to find the positions of the 5 smallest distances (`[:5]` keeps the first 5); and prints those penguins' species.
 === code
 import numpy as np
 
@@ -94,14 +103,24 @@ dist = ((Xa - new) ** 2).sum(axis=1)
 closest = np.argsort(dist)[:5]
 print("the 5 closest training penguins are:", list(ya[closest]))
 === md
-## 11. Your turn: your own kNN
-Turn the cell above into a function `nearest_species(new, X, y, k)` that returns the most common species among the k nearest. `X` and `y` are numpy arrays. To vote, `Counter(...).most_common(1)[0][0]` gives the most common item.
+To hold the vote, `Counter` counts how often each item appears. `.most_common(1)` gives the winner with its number of votes, like `[("Adelie", 2)]`, so adding `[0][0]` picks out just the name.
+=== code
+from collections import Counter
+
+votes = Counter(["Adelie", "Gentoo", "Adelie"])
+print(votes.most_common(1), "->", votes.most_common(1)[0][0])
+=== md
+## 12. Your turn: your own kNN
+Put the last two cells together into a function `nearest_species(new, X, y, k)`. The outline is written for you: replace each `...` using the kNN-by-hand cell, with `X` instead of `Xa` and `k` instead of 5.
 === task
 # your code here
 from collections import Counter
 
 def nearest_species(new, X, y, k):
-    return None
+    dist = ...  # 1. the distance from new to every row of X
+    closest = ...  # 2. the positions of the k smallest distances
+    votes = Counter(y[closest])  # 3. count the species of those k penguins
+    return votes.most_common(1)[0][0]
 === solution
 from collections import Counter
 
@@ -111,14 +130,14 @@ def nearest_species(new, X, y, k):
 === code
 bp.check_knn(nearest_species, X_train, y_train)
 === md
-## 12. Distance needs fair units
+## 13. Distance needs fair units
 Flipper lengths are around 200 mm and bill depths around 17 mm, so in the distance a 10 mm difference counts the same for both, even though 10 mm is huge for a bill and small for a flipper. **Standardising** each column (subtract the mean, divide by the spread) puts them on equal footing.
 A **pipeline** chains steps together, here "standardise, then kNN", so `fit` and `predict` do both.
 === code
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 === md
-## 13. Your turn: a scaled model
+## 14. Your turn: a scaled model
 Make `model2 = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))`, then fit it on the training set.
 === task
 # your code here
@@ -135,7 +154,7 @@ print(f"without scaling: {model.score(X_test, y_test):.2f}")
 if model2 is not None:
     print(f"with scaling:    {model2.score(X_test, y_test):.2f}")
 === md
-## 14. Guess a brand-new penguin
+## 15. Guess a brand-new penguin
 Change the three numbers and see what the model guesses: bill length (mm), bill depth (mm), flipper length (mm).
 === code
 import pandas as pd
