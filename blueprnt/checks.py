@@ -10,6 +10,7 @@ __all__ = [
     "check_wrong", "check_knn", "check_scaled",
     "check_numeric_grad", "check_prediction",
     "check_score", "check_log_loss",
+    "check_poly_error", "check_best_degree", "check_precision_recall",
 ]
 
 
@@ -460,3 +461,64 @@ def check_log_loss(fn):
         if not _close(got, want, 1e-6):
             return _hint("if it is a Chinstrap use -log(p); if not, use -log(1 - p).")
     return _ok("sure and right costs almost nothing (0.11); sure and wrong costs a lot (4.6 at 0.01).")
+
+
+# --- module 05 ---
+
+def check_poly_error(fn):
+    import numpy as np
+
+    rng = np.random.default_rng(3)
+    xf, xe = rng.uniform(0, 1, 12), rng.uniform(0, 1, 8)
+    yf, ye = np.sin(2 * np.pi * xf), np.sin(2 * np.pi * xe)
+    for degree in (1, 3):
+        want = float(((ye - np.polyval(np.polyfit(xf, yf, degree), xe)) ** 2).mean())
+        got, err = _call(fn, degree, xf, yf, xe, ye)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if got is None:
+            return _hint("poly_error gave back None. end it with return and the mean squared error.")
+        on_fit = float(((yf - np.polyval(np.polyfit(xf, yf, degree), xf)) ** 2).mean())
+        if _close(got, on_fit, 1e-6) and not _close(on_fit, want, 1e-6):
+            return _hint("that's the error on the points it was fitted to. predict and score on x_eval and y_eval instead.")
+        if not _close(got, want, 1e-6):
+            return _hint("fit with np.polyfit(x_fit, y_fit, degree), predict with np.polyval(coeffs, x_eval), then take the mse against y_eval.")
+    return _ok("fit on one set, score on another: that's the whole trick for catching memorising.")
+
+
+def check_best_degree(best_degree, degrees, val_errors):
+    import numpy as np
+
+    want = list(degrees)[int(np.argmin(val_errors))]
+    if best_degree is None:
+        return _hint("best_degree is still None.")
+    if best_degree == list(degrees)[int(np.argmax(val_errors))]:
+        return _hint("that's the worst one. use np.argmin (the smallest error), not np.argmax.")
+    if best_degree == int(np.argmin(val_errors)) and best_degree != want:
+        return _hint("np.argmin gives a position in the list. look that position up in degrees: degrees[...].")
+    if best_degree != want:
+        return _hint("pick the degree whose validation error is smallest.")
+    return _ok(f"degree {want}. simple enough to follow the pattern, not so wiggly that it memorises the noise.")
+
+
+def check_precision_recall(precision, recall):
+    for fn, name in ((precision, "precision"), (recall, "recall")):
+        if not callable(fn):
+            return _hint(f"{name} should be a function.")
+    p, err = _call(precision, 8, 2)
+    if err:
+        return _hint(f"precision crashed: {err}")
+    r, err = _call(recall, 8, 4)
+    if err:
+        return _hint(f"recall crashed: {err}")
+    if p is None or r is None:
+        return _hint("one of your functions gave back None. both need a return.")
+    if _close(p, 8 / 12) and _close(r, 0.8):
+        return _hint("they're swapped: precision uses false positives (fp), recall uses false negatives (fn).")
+    if _close(p, 2 / 10) or _close(r, 4 / 12):
+        return _hint("upside down: the true positives go on top. precision = tp / (tp + fp).")
+    if not _close(p, 0.8):
+        return _hint("precision(8, 2) should be 0.8: of the 10 things the model flagged, 8 were right. tp / (tp + fp).")
+    if not _close(r, 8 / 12):
+        return _hint("recall(8, 4) should be 0.67: of the 12 real ones, the model found 8. tp / (tp + fn).")
+    return _ok("precision: when it says yes, how often is it right? recall: of the real ones, how many did it find?")

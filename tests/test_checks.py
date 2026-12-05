@@ -241,3 +241,18 @@ def test_name_error_shown_with_hint():
     hints.install()
     ip.run_cell("not_made_yet + 1")
     assert shown and "not_made_yet" in shown[-1][-1] and "Run All" in shown[-1][-1]
+
+
+def test_module_05(capsys):
+    import numpy as np
+
+    def poly_error(d, xf, yf, xe, ye):
+        return ((ye - np.polyval(np.polyfit(xf, yf, d), xe)) ** 2).mean()
+    assert ok(capsys, bp.check_poly_error, poly_error)
+    assert "x_eval" in hint(capsys, bp.check_poly_error, lambda d, xf, yf, xe, ye: poly_error(d, xf, yf, xf, yf))
+    degrees, val = [1, 3, 9], [0.4, 0.1, 0.9]
+    assert ok(capsys, bp.check_best_degree, 3, degrees, val)
+    assert "argmin" in hint(capsys, bp.check_best_degree, 9, degrees, val)
+    assert "degrees[" in hint(capsys, bp.check_best_degree, 1, degrees, val)
+    assert ok(capsys, bp.check_precision_recall, lambda tp, fp: tp / (tp + fp), lambda tp, fn: tp / (tp + fn))
+    assert "swapped" in hint(capsys, bp.check_precision_recall, lambda tp, fn: tp / (tp + fn + 2), lambda tp, fp: 0.8)
