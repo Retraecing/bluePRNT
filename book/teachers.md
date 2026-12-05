@@ -12,16 +12,53 @@ BluePRNT is a free, self-paced machine-learning course for high-school students 
 | [03 Learning by Walking Downhill](modules/03/index.md) | about 2½ hours | A line that learns its own slope by gradient descent, with no calculus |
 | [04 Drawing Boundaries](modules/04/index.md) | about 2½ hours | A hand-drawn boundary with sliders, then logistic regression |
 | [05 Don't Fool Yourself](modules/05/index.md) | about 2½ hours | An overfitting curve that catches a model memorising, plus precision and recall |
+| [06 Trees and Forests](modules/06/index.md) | about 2½ hours | A decision tree they can read, then a random forest that beats a single deep tree |
 
-We're writing Modules 06 to 10 and the final project now. The [syllabus](syllabus.md) shows the whole plan and what's ready.
+We're writing Modules 07 to 10 and the final project now. The [syllabus](syllabus.md) shows the whole plan and what's ready.
 
 ## Three ways to use it
 
 - **One lesson (about 1 to 2 class periods): Module 02 or 03.** In 02, students train their first model and learn why you test on data the model has never seen. In 03, they watch a model learn by gradient descent. If your class has never coded, start with Module 00.
-- **A 4-week unit: Modules 01 to 05.** Data, models, how models learn, boundaries, and testing honestly. All five are ready now.
+- **A 4-week unit: Modules 01 to 05.** Data, models, how models learn, boundaries, and testing honestly. Add Module 06 (decision trees) for a fifth week.
 - **Independent study or club track: the whole course.** About 2½ hours a week. Students go at their own pace, and the [placement check](placement.md) helps them pick where to start.
 
 Every module has the same shape: a short lesson, a Python console right in the page, a guided lab, an open-ended experiment, and self-check questions with instant feedback. The labs check each step and give specific hints, so students can keep going without waiting for you.
+
+## A module in three class periods
+
+Each module is about 2½ hours of work, which fits three 50-minute periods. Students can work alone or in pairs; pairs talk through the predictions, which is where much of the learning happens.
+
+| Period | Students do | You can |
+|---|---|---|
+| 1 | Read the lesson, run the code in the page console, answer the "Check yourself" questions | Pause after "Check yourself" and discuss the question most students missed |
+| 2 | Work through the guided lab: every task checks itself | Circulate. A student stuck for over five minutes can open the folded worked answer under the check |
+| 3 | Finish the lab, then do the open-ended experiment and write its explanation | Ask two or three students to share their prediction and what really happened |
+
+## Checking work
+
+- **Inside the labs:** every task is checked as soon as it runs, with a ✅ or a specific hint. Under each check, a folded worked answer shows one way to do it.
+- **Answer keys:** a complete solved copy of every lab is in the [`solutions` folder](https://github.com/Retraecing/BluePRNT/tree/main/solutions) of the course's public repository. Students can find it too, so grade the experiment write-up rather than the lab.
+- **Handing in:** in the lab, **File > Download** saves the notebook as a `.ipynb` file that students can upload to your learning platform. Each lab also saves one finished chart as an image, which works well for a quick check.
+- **Grading the experiment:** each experiment asks students to predict, run, and explain. This short rubric fits all of them.
+
+| | Beginning | Developing | Secure |
+|---|---|---|---|
+| **Prediction** | Missing, or a guess with no reason | A prediction with a reason | A specific prediction (a number or a direction) with a reason from the lesson |
+| **Evidence** | Cells not run | Results shown, not referred to | Quotes the actual numbers or chart in the explanation |
+| **Explanation** | Restates what happened | Says why, in general terms | Says why, using the module's ideas, and says whether the prediction was right |
+
+## Standards
+
+The ready modules support these CSTA K–12 Computer Science Standards (2017 revision). Please check them against your own state's standards, which often build on CSTA.
+
+| Standard | What it asks | Where |
+|---|---|---|
+| 3A-DA-11 | Create interactive data visualizations to help others understand real-world phenomena | Modules 00, 01 and 04 (charts and the boundary sliders) |
+| 3A-DA-12 | Create computational models of the relationships in data from a phenomenon | Modules 02, 03, 04 and 06 (every model students train) |
+| 3B-DA-05 | Use data analysis tools and techniques to identify patterns in data | Modules 01, 02 and 06 |
+| 3B-DA-07 | Evaluate the ability of models to test and refine hypotheses | Modules 02, 05 and 06 (fair tests, validation, overfitting) |
+
+The course also follows the third of the [AI4K12 "Five Big Ideas in AI"](https://ai4k12.org/): computers can learn from data.
 
 ## Short links for a slide
 
@@ -37,7 +74,7 @@ Every module has the same shape: a short lesson, a Python console right in the p
 ## Network checklist
 
 - Allow `blueprnt.tech`. That's it. Python, the course helpers and the data all come from that one site.
-- Some optional "Go deeper" sections can open Google Colab, which needs a Google account. They're always labelled, and nobody needs them to finish the course.
+- Every lab also has an optional "open in Colab" link, which needs a Google account. It's always labelled optional, and nobody needs it to finish the course.
 
 ## Progress and privacy
 
@@ -45,4 +82,4 @@ Every module has the same shape: a short lesson, a Python console right in the p
 - You can't see students' progress, and neither can we. To check work, ask students to show you their finished lab or the chart it saves.
 - Students can tell us how a module went through an anonymous form. We only ever publish totals.
 
-The final-project rubric will appear here once the final project is ready.
+The final-project rubric will appear here once the final project is ready. Questions, or something that didn't work in your classroom? Tell us with the [anonymous question form](https://blueprnt.tech/forms/question/).
