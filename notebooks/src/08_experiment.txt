@@ -39,7 +39,9 @@ def shift(X, dx):
     else:
         moved = imgs.copy()
     return moved.reshape(-1, 64)
-
+=== md
+Here's the first test digit moved by each amount, with the network's guess for each.
+=== code
 fig, axes = plt.subplots(1, 5, figsize=(12, 2.8))
 for ax, dx in zip(axes, [-2, -1, 0, 1, 2]):
     img = shift(X_test[:1], dx)
