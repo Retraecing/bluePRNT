@@ -5,6 +5,11 @@ __all__ = [
     "check_split", "check_accuracy",
     "check_mse", "check_trained",
     "check_sigmoid", "check_decide",
+    "check_fahrenheit", "check_describe", "check_biggest", "check_mean_of",
+    "check_filter", "check_ratio", "check_longest_flipper",
+    "check_wrong", "check_knn", "check_scaled",
+    "check_numeric_grad", "check_prediction",
+    "check_score", "check_log_loss",
 ]
 
 
@@ -169,7 +174,7 @@ def check_mse(fn):
     return _ok("mse([1, 2, 3], [1, 2, 5]) = 1.33: only the last guess is off, by 2, and 2 squared is 4, over 3 points.")
 
 
-def check_trained(w, b, x, y):
+def check_trained(w, b, x, y, note="the data was made with 3 and 4; the noise moves the best line a little."):
     import numpy as np
 
     best_w, best_b = np.polyfit(x, y, 1)
@@ -185,8 +190,8 @@ def check_trained(w, b, x, y):
     if loss(w, b) > loss(best_w, best_b) * 1.05:
         if loss(w, b) > loss(0, 0):
             return _hint("the loss went up, not down. you need w = w - lr * dw: the minus sign walks downhill.")
-        return _hint("going the right way, but not at the bottom yet. run all 1000 steps with lr = 0.02.")
-    return _ok(f"w = {w:.2f}, b = {b:.2f}. the data was made with 3 and 4; the noise moves the best line a little.")
+        return _hint("going the right way, but not at the bottom yet. run all the steps, with the learning rate the notebook gives.")
+    return _ok(f"w = {w:.2f}, b = {b:.2f}. " + note)
 
 
 # --- module 04 ---
@@ -237,3 +242,221 @@ def check_decide(fn):
     if got != [w for _, w in tests]:
         return _hint("decide(0.9) should give \"Chinstrap\" and decide(0.1) \"Adelie\". check the spelling too.")
     return _ok("above 0.5 means Chinstrap, below means Adelie. the boundary is exactly where the model is 50/50.")
+
+
+# --- module 00, extra ---
+
+def check_fahrenheit(fahrenheit):
+    if not callable(fahrenheit):
+        return _hint("fahrenheit should be a function. start with: def fahrenheit(c):")
+    for c in [0, 100, -40, 21]:
+        got, err = _call(fahrenheit, c)
+        if err:
+            return _hint(f"fahrenheit({c}) gave an error: {err}")
+        if got is None:
+            return _hint("your function gave back None. did you forget return?")
+        if _close(got, c * 9 / 5):
+            return _hint("almost: after multiplying by 9/5, add 32.")
+        if _close(got, (c + 32) * 9 / 5):
+            return _hint("the order matters: multiply by 9/5 first, then add 32. brackets can help: c * 9 / 5 + 32.")
+        if not _close(got, c * 9 / 5 + 32):
+            return _hint(f"fahrenheit({c}) should be {c * 9 / 5 + 32:g}, but your function gave {got}.")
+    return _ok("0°C is 32°F and 100°C is 212°F. at -40 both scales agree!")
+
+
+def check_describe(describe):
+    if not callable(describe):
+        return _hint("describe should be a function. start with: def describe(t):")
+    cases = {5: "cold", 14: "cold", 15: "mild", 24: "mild", 25: "hot", 31: "hot"}
+    for t, want in cases.items():
+        got, err = _call(describe, t)
+        if err:
+            return _hint(f"describe({t}) gave an error: {err}")
+        if got is None:
+            return _hint(f"describe({t}) gave back None. every branch needs a return.")
+        if got != want:
+            if t in (15, 25):
+                return _hint(f"describe({t}) should be \"{want}\". check the edges: is it < or <=?")
+            return _hint(f"describe({t}) should be \"{want}\", but your function gave {got!r}.")
+    return _ok("the edges are the tricky part: 15 is mild and 25 is hot.")
+
+
+def check_biggest(biggest):
+    if not callable(biggest):
+        return _hint("biggest should be a function. start with: def biggest(numbers):")
+    for nums in ([3, 9, 2], [-5, -2, -9], [7], [1, 4, 4, 0]):
+        got, err = _call(biggest, list(nums))
+        if err:
+            return _hint(f"biggest({nums}) gave an error: {err}")
+        if got is None:
+            return _hint("your function gave back None. did you forget return?")
+        if got != max(nums):
+            if nums[0] < 0 and got == 0:
+                return _hint("with all-negative numbers you got 0. start from the first number (numbers[0]), not from 0.")
+            return _hint(f"biggest({nums}) should be {max(nums)}, but your function gave {got}.")
+    return _ok("starting from the first item, not 0, is what makes negative numbers work.")
+
+
+def check_mean_of(mean_of):
+    if not callable(mean_of):
+        return _hint("mean_of should be a function.")
+    for nums in ([2, 4, 6], [10], [1, 2, 3, 4, 5, 6, 7, 8]):
+        got, err = _call(mean_of, list(nums))
+        if err:
+            return _hint(f"mean_of({nums}) gave an error: {err}")
+        if got is None:
+            return _hint("mean_of gave back None. is the return inside the loop, or missing?")
+        if not _close(got, sum(nums) / len(nums)):
+            return _hint(f"mean_of({nums}) should be {sum(nums) / len(nums):g} but gave {got}. "
+                         "read the function line by line: what does each line really do?")
+    return _ok("fixed! dividing by len(numbers) works for any length of list, not just 7.")
+
+
+# --- module 01, extra ---
+
+def check_filter(heavy, df_clean):
+    want = df_clean[df_clean["body_mass_g"] > 5000]
+    if heavy is None:
+        return _hint("heavy is still None.")
+    if not hasattr(heavy, "columns"):
+        return _hint("heavy should be a table of penguins. put the condition inside df_clean[ ... ].")
+    if len(heavy) == len(df_clean[df_clean["body_mass_g"] >= 5000]) and len(heavy) != len(want):
+        return _hint("use > (heavier than 5000), not >=.")
+    if len(heavy) == len(df_clean[df_clean["body_mass_g"] < 5000]):
+        return _hint("that's the light ones. flip the comparison: > 5000.")
+    if len(heavy) != len(want):
+        return _hint(f"expected {len(want)} penguins but got {len(heavy)}. try df_clean[df_clean['body_mass_g'] > 5000].")
+    return _ok(f"{len(want)} penguins weigh over 5 kg, and {(want['species'] == 'Gentoo').mean():.0%} of them are Gentoo.")
+
+
+def check_ratio(df_clean):
+    if "bill_ratio" not in getattr(df_clean, "columns", []):
+        return _hint("there's no bill_ratio column yet. make it with df_clean[\"bill_ratio\"] = ...")
+    want = df_clean["bill_length_mm"] / df_clean["bill_depth_mm"]
+    got = df_clean["bill_ratio"]
+    if ((got - 1 / want).abs() < 1e-6).all():
+        return _hint("it's upside down: divide length by depth, not depth by length.")
+    if not ((got - want).abs() < 1e-6).all():
+        return _hint("bill_ratio should be bill_length_mm divided by bill_depth_mm, for every row.")
+    return _ok("a new feature made from two old ones. long, thin bills give a big ratio.")
+
+
+def check_longest_flipper(answer, df_clean):
+    want = df_clean.groupby("species")["flipper_length_mm"].mean().idxmax()
+    if answer is None:
+        return _hint("answer is still None. it should be a species name, as text.")
+    if str(answer).strip().lower() != want.lower():
+        return _hint("not that one. group by species, take the mean flipper length, and look for the biggest.")
+    return _ok(f"{want}. .idxmax() gives the label of the biggest value, so code can answer the question for you.")
+
+
+# --- module 02, extra ---
+
+def check_wrong(n_wrong, preds, y_test):
+    import numpy as np
+
+    want = int((np.asarray(preds) != np.asarray(y_test)).sum())
+    if n_wrong is None:
+        return _hint("n_wrong is still None.")
+    if _close(n_wrong, len(y_test) - want):
+        return _hint("that's the number of right guesses. use != to count the wrong ones.")
+    if not _close(n_wrong, want):
+        return _hint("compare preds with y_test using !=, then .sum() counts the True values.")
+    return _ok(f"{want} wrong out of {len(y_test)}. the table below shows which species got mixed up.")
+
+
+def check_knn(fn, X_train, y_train):
+    import numpy as np
+    from sklearn.neighbors import KNeighborsClassifier
+
+    Xa, ya = np.asarray(X_train, dtype=float), np.asarray(y_train)
+    tests = Xa[::23][:6] + 0.5
+    for k in (1, 5):
+        ref = KNeighborsClassifier(n_neighbors=k).fit(Xa, ya)
+        for row in tests:
+            _, idx = ref.kneighbors(row[None, :])
+            votes = np.unique(ya[idx[0]], return_counts=True)[1]
+            if (votes == votes.max()).sum() > 1:
+                continue  # a tied vote can fairly go either way: don't judge it
+            got, err = _call(fn, row, Xa, ya, k)
+            if err:
+                return _hint(f"your function crashed: {err}")
+            if got is None:
+                return _hint("nearest_species gave back None. return the most common species among the k nearest.")
+            if got != ref.predict(row[None, :])[0]:
+                return _hint(f"with k = {k} your answer differs from sklearn's. sort by distance (np.argsort) and take the first k.")
+    return _ok("same answers as sklearn. that's all kNN is: distances, sort, vote.")
+
+
+def check_scaled(model, X_test, y_test):
+    from sklearn.exceptions import NotFittedError
+
+    steps = [type(s).__name__ for s in getattr(model, "named_steps", {}).values()]
+    if "StandardScaler" not in steps:
+        return _hint("model should be make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)).")
+    try:
+        acc = model.score(X_test, y_test)
+    except NotFittedError:
+        return _hint("the pipeline hasn't learned yet. call model.fit(X_train, y_train).")
+    return _ok(f"test accuracy with scaling: {acc:.2f}. now every measurement gets a fair say in the distance.")
+
+
+# --- module 03, extra ---
+
+def check_numeric_grad(numeric_dw, x, y):
+    h = 0.0001
+    loss = lambda w_: float(((y - (w_ * x + 2.0)) ** 2).mean())
+    want = (loss(1.0 + h) - loss(1.0)) / h
+    if numeric_dw is None:
+        return _hint("numeric_dw is still None.")
+    if _close(numeric_dw, loss(1.0 + h) - loss(1.0), 1e-3):
+        return _hint("you found how much the loss changed. now divide by h to get the slope.")
+    if _close(numeric_dw, -want, 0.05):
+        return _hint("right size, wrong sign: it's loss(w + h) minus loss(w), in that order.")
+    if not _close(numeric_dw, want, 0.05):
+        return _hint("work out mse at w + h and at w (both with b = 2), subtract, then divide by h.")
+    return _ok(f"about {want:.1f}, the same as dw from the formula. the formula is just a fast, exact version of this nudge.")
+
+
+def check_prediction(pred, w, b):
+    if pred is None:
+        return _hint("pred is still None. use the line: w * 12 + b.")
+    if _close(pred, w * 12, 1e-6):
+        return _hint("don't forget to add the intercept b.")
+    if not _close(pred, w * 12 + b, 1e-3):
+        return _hint("use your learned w and b: pred = w * 12 + b.")
+    return _ok(f"about {pred:.1f}. the true rule (3 × 12 + 4) gives 40, so the line has learned it well.")
+
+
+# --- module 04, extra ---
+
+def check_score(z, model, X_test):
+    import numpy as np
+
+    first = np.asarray(X_test, dtype=float)[0]
+    want = float(first @ model.coef_[0] + model.intercept_[0])
+    if z is None:
+        return _hint("z is still None.")
+    if _close(z, want - model.intercept_[0], 1e-6):
+        return _hint("close: add the intercept b (model.intercept_[0]) at the end.")
+    if not _close(z, want, 1e-6):
+        return _hint("z = w₁ × bill length + w₂ × bill depth + b, using model.coef_[0] and model.intercept_[0].")
+    return _ok(f"z = {want:.2f}, so the sigmoid gives {1 / (1 + np.exp(-want)):.2f}: exactly what predict_proba says.")
+
+
+def check_log_loss(fn):
+    import math
+
+    cases = [(0.9, True), (0.9, False), (0.5, True), (0.01, True)]
+    for p, is_c in cases:
+        got, err = _call(fn, p, is_c)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if got is None:
+            return _hint("log_loss_one gave back None.")
+        want = -math.log(p if is_c else 1 - p)
+        if _close(got, -want, 1e-6):
+            return _hint("it's negative. put a minus sign in front: -np.log(...), so the loss is positive.")
+        if not _close(got, want, 1e-6):
+            return _hint("if it is a Chinstrap use -log(p); if not, use -log(1 - p).")
+    return _ok("sure and right costs almost nothing (0.11); sure and wrong costs a lot (4.6 at 0.01).")

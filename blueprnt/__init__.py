@@ -4,5 +4,5 @@ from .plots import PALETTE, MARKERS, style, save_figure, plot_boundary
 from .checks import *  # noqa: F401,F403
 from .checks import __all__ as _checks
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 __all__ = ["load_penguins", "make_line_data", "PENGUIN_FEATURES", "PALETTE", "MARKERS", "style", "save_figure", "plot_boundary", *_checks]

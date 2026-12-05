@@ -156,3 +156,69 @@ def test_pyodide_matches_kernel():
     from jupyterlite_pyodide_kernel.constants import PYODIDE_VERSION
     src = (Path(__file__).resolve().parents[1] / "scripts" / "build_lite_assets.py").read_text(encoding="utf-8")
     assert re.search(r'^PYODIDE = "([^"]+)"', src, re.M).group(1) == PYODIDE_VERSION
+
+
+def test_extra_00(capsys):
+    assert ok(capsys, bp.check_fahrenheit, lambda c: c * 9 / 5 + 32)
+    assert "add 32" in hint(capsys, bp.check_fahrenheit, lambda c: c * 9 / 5)
+    assert ok(capsys, bp.check_describe, lambda t: "cold" if t < 15 else "mild" if t < 25 else "hot")
+    assert "edges" in hint(capsys, bp.check_describe, lambda t: "cold" if t <= 15 else "mild" if t < 25 else "hot")
+    assert ok(capsys, bp.check_biggest, max)
+    assert "numbers[0]" in hint(capsys, bp.check_biggest, lambda n: max([0, *n]))
+    assert ok(capsys, bp.check_mean_of, lambda n: sum(n) / len(n))
+    assert "line by line" in hint(capsys, bp.check_mean_of, lambda n: sum(n) / 7)
+
+
+def test_extra_01(capsys):
+    df = bp.load_penguins(dropna=True)
+    assert ok(capsys, bp.check_filter, df[df["body_mass_g"] > 5000], df)
+    assert "light" in hint(capsys, bp.check_filter, df[df["body_mass_g"] < 5000], df)
+    assert "no bill_ratio" in hint(capsys, bp.check_ratio, df)
+    df2 = df.assign(bill_ratio=df["bill_depth_mm"] / df["bill_length_mm"])
+    assert "upside down" in hint(capsys, bp.check_ratio, df2)
+    assert ok(capsys, bp.check_ratio, df.assign(bill_ratio=df["bill_length_mm"] / df["bill_depth_mm"]))
+    assert ok(capsys, bp.check_longest_flipper, "gentoo", df)
+    assert "not that one" in hint(capsys, bp.check_longest_flipper, "Adelie", df)
+
+
+def test_extra_02(capsys):
+    import numpy as np
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    df = bp.load_penguins(dropna=True)
+    Xtr, Xte, ytr, yte = train_test_split(df[bp.PENGUIN_FEATURES], df["species"], test_size=0.25, random_state=0)
+    preds = KNeighborsClassifier(5).fit(Xtr, ytr).predict(Xte)
+    n = int((preds != yte).sum())
+    assert ok(capsys, bp.check_wrong, n, preds, yte)
+    assert "right guesses" in hint(capsys, bp.check_wrong, len(yte) - n, preds, yte)
+
+    def knn(row, X, y, k):
+        idx = np.argsort(((X - row) ** 2).sum(1))[:k]
+        vals, counts = np.unique(y[idx], return_counts=True)
+        return vals[counts.argmax()]
+    assert ok(capsys, bp.check_knn, knn, Xtr, ytr)
+    assert "sklearn" in hint(capsys, bp.check_knn, lambda r, X, y, k: y[0], Xtr, ytr)
+    assert ok(capsys, bp.check_scaled, make_pipeline(StandardScaler(), KNeighborsClassifier(5)).fit(Xtr, ytr), Xte, yte)
+    assert "make_pipeline" in hint(capsys, bp.check_scaled, KNeighborsClassifier(5).fit(Xtr, ytr), Xte, yte)
+
+
+def test_extra_03_04(capsys):
+    import math
+    from sklearn.linear_model import LogisticRegression
+
+    x, y = bp.make_line_data()
+    loss = lambda w: ((y - (w * x + 2.0)) ** 2).mean()
+    assert ok(capsys, bp.check_numeric_grad, (loss(1.0001) - loss(1.0)) / 0.0001, x, y)
+    assert "divide by h" in hint(capsys, bp.check_numeric_grad, loss(1.0001) - loss(1.0), x, y)
+    assert ok(capsys, bp.check_prediction, 3 * 12 + 4, 3, 4)
+    assert "intercept" in hint(capsys, bp.check_prediction, 36, 3, 4)
+    df = bp.load_penguins(dropna=True)
+    two = df[df["species"].isin(["Adelie", "Chinstrap"])]
+    X = two[["bill_length_mm", "bill_depth_mm"]]
+    m = LogisticRegression().fit(X, two["species"])
+    z = float(X.to_numpy()[0] @ m.coef_[0] + m.intercept_[0])
+    assert ok(capsys, bp.check_score, z, m, X)
+    assert "intercept" in hint(capsys, bp.check_score, z - m.intercept_[0], m, X)
+    assert ok(capsys, bp.check_log_loss, lambda p, c: -math.log(p if c else 1 - p))
+    assert "minus" in hint(capsys, bp.check_log_loss, lambda p, c: math.log(p if c else 1 - p))

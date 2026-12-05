@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "blueprnt"
-version = "0.2.0"
+version = "0.3.0"
 description = "Helper functions for the BluePRNT machine-learning course."
 readme = "README.md"
 license = "MIT"
