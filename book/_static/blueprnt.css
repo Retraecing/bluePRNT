@@ -65,8 +65,8 @@ body { line-height: 1.6; }
 /* chrome: quieter header and sidebars */
 .bd-header-article { border-bottom: 1px solid var(--pst-color-border); }
 .bd-sidebar-primary { border-right: 1px solid var(--pst-color-border); }
-.bd-sidebar-primary .caption-text { font-family: var(--bp-mono); font-size: 0.72rem; font-weight: 500;
-  letter-spacing: 0.08em; text-transform: uppercase; color: var(--bp-label); }
+.bd-sidebar-primary .caption-text { font-family: var(--bp-mono); font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--bp-label); }
 .bd-sidebar-primary .bd-links__title, .bd-sidebar-primary p.caption { margin-top: 1.6rem; }
 .bd-sidebar-primary .toctree-l1 > a { font-size: 0.92rem; }
 .search-button-field { background: var(--pst-color-surface) !important; border: 1px solid var(--pst-color-border) !important;
@@ -101,11 +101,14 @@ body { line-height: 1.6; }
 .bd-article table.table, .bd-article table.table :is(td, th, thead, tbody, tr) { border-left: 0; border-right: 0; border-top: 0; }
 .bd-article table.table thead th { background: none !important; }
 
-/* depth: the 4 hands-on template sections (ids come from the lesson template headings) */
-.bd-article section:is(#try-it, #lab-guided, #experiment-open-ended, #check-yourself) {
-  background: var(--bp-tint); border: 1px solid var(--bp-tint-border); border-radius: 6px;
-  padding: 1.5rem 1.75rem 0.75rem; margin: 2rem 0; }  /* one gap between stacked hands-on cards */
-.bd-article section:is(#try-it, #lab-guided, #experiment-open-ended, #check-yourself) > h2 { margin-top: 0; }
+/* lesson phases (learn / do / check / wrap up): a mono label with a rule above is the only divider;
+   section titles under it are plain h3s. hands-on sections get a thin left rule, not a box */
+.bd-article section:is(#learn, #do, #check, #wrap-up) > h2 { font-family: var(--bp-mono); font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--bp-label); margin: 4rem 0 0; padding: 1rem 0 0;
+  border-bottom: 0; border-top: 1px solid var(--pst-color-border); }
+.bd-article section:is(#learn, #do, #check, #wrap-up) > section > h3 { margin-top: 2rem; }
+.bd-article section:is(#learn, #do, #check, #wrap-up) > section:first-of-type > h3 { margin-top: 0.75rem; }
+.bd-article section:is(#try-it, #lab-guided, #experiment-open-ended) { border-left: 2px solid var(--bp-lab); padding-left: 1.25rem; margin: 2rem 0; }
 
 /* module header card (replaces the theme's tip box and its side bar) */
 .bd-article .admonition.at-a-glance { border: 1px solid var(--bp-tint-border); border-radius: 6px;
@@ -126,8 +129,7 @@ body { line-height: 1.6; }
 .jupyterlite_sphinx_iframe_container:hover .jupyterlite_sphinx_try_it_button { background: var(--bp-lab-hover) !important; }
 
 /* quiz */
-.quiz { border: 1px solid var(--pst-color-border); border-radius: 6px; padding: 1rem 1.25rem 0.75rem; margin: 0.75rem 0;
-  background: var(--pst-color-background); }
+.quiz { margin: 1.75rem 0; }  /* questions are separated by space; only the answers you press are surfaces */
 .quiz .q { font-weight: 500; margin-bottom: 0.6rem; }
 .quiz .q-code { margin: 0 0 0.75rem; }
 .quiz button { display: block; width: 100%; text-align: left; margin: 0.4rem 0; padding: 0.6rem 0.85rem;
@@ -137,7 +139,6 @@ body { line-height: 1.6; }
 .quiz button[aria-pressed="true"] { border-color: var(--pst-color-primary); background: var(--pst-color-background);
   box-shadow: inset 0 0 0 1px var(--pst-color-primary); }
 .quiz .feedback { margin: 0.6rem 0 0; min-height: 1.5em; }
-.quiz[data-result="right"] { border-color: var(--bp-ok); }
 .quiz[data-result="right"] .feedback { color: var(--bp-ok); }
 .quiz[data-result="wrong"] .feedback { color: var(--bp-miss); }
 .placement-result { font-weight: 600; font-size: 1.05rem; }
@@ -206,8 +207,7 @@ ol.steps strong { display: block; font-weight: 600; }
 .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.75rem 0; }
 @media (max-width: 900px) { .strip { grid-template-columns: repeat(2, 1fr); } }
 .strip img { width: 100%; aspect-ratio: 5 / 4; object-fit: contain; padding: 0.4rem; border: 1px solid var(--pst-color-border);
-  border-radius: 6px; background: #fff; }
-.strip img { filter: brightness(0.92); }
+  border-radius: 6px; background: var(--pst-color-surface); }
 
 /* progress (stored only in this browser, see progress.js) */
 .progress-count:empty { display: none; }

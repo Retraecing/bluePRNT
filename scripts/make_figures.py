@@ -12,6 +12,11 @@ import blueprnt as bp
 OUT = Path(__file__).resolve().parents[1] / "book" / "_static" / "fig"
 OUT.mkdir(parents=True, exist_ok=True)
 bp.style()
+# site figures sit on the dark page, so draw them in its palette (labs keep matplotlib's light default)
+BG, INK, MUTED, LINE = "#161b22", "#e6edf3", "#9198a1", "#30363d"
+plt.rcParams.update({"figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG, "axes.edgecolor": LINE,
+                     "text.color": INK, "axes.labelcolor": INK, "axes.titlecolor": INK, "xtick.color": MUTED, "ytick.color": MUTED,
+                     "grid.color": MUTED, "legend.facecolor": "#0d1117", "legend.edgecolor": LINE, "patch.edgecolor": INK})
 rng = np.random.default_rng(0)
 
 
@@ -46,7 +51,7 @@ def boundary():
     z = m.predict(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape)
     fig, ax = tile("A decision boundary")
     ax.contourf(gx, gy, z, alpha=0.15, colors=[bp.PALETTE[0], bp.PALETTE[1]])
-    ax.contour(gx, gy, z, levels=[0.5], colors="black", linewidths=1)
+    ax.contour(gx, gy, z, levels=[0.5], colors=INK, linewidths=1)
     ax.scatter(*a.T, marker="o", s=15, label="class A"); ax.scatter(*b.T, marker="^", s=15, label="class B")
     ax.set(xlabel="feature 1", ylabel="feature 2"); ax.legend(fontsize=8)
     save(fig, "home_boundary.png")
@@ -56,7 +61,7 @@ def digit():
     from sklearn.datasets import load_digits
     d = load_digits()
     fig, ax = tile("A digit recognizer")
-    ax.imshow(d.images[0], cmap="gray_r"); ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
+    ax.imshow(d.images[0], cmap="gray"); ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
     ax.set_xlabel(f"8 x 8 pixels, label: {d.target[0]}")
     save(fig, "home_digit.png")
 
@@ -72,10 +77,10 @@ def text():
 def m00_cell():
     fig, ax = plt.subplots(figsize=(7, 2)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(0, 2)
     for x, label in [(0.2, 'code cell\nprint(2 + 3)'), (3.7, "Python\nruns it"), (7.2, "output\n5")]:
-        ax.add_patch(FancyBboxPatch((x, 0.4), 2.6, 1.2, boxstyle="round,pad=0.05", fc="#eef5fb", ec=bp.PALETTE[0]))
+        ax.add_patch(FancyBboxPatch((x, 0.4), 2.6, 1.2, boxstyle="round,pad=0.05", fc="#0d1117", ec=bp.PALETTE[0]))
         ax.text(x + 1.3, 1.0, label, ha="center", va="center", fontsize=11, family="monospace")
     for x in (2.9, 6.4):
-        ax.annotate("", (x + 0.7, 1.0), (x, 1.0), arrowprops=dict(arrowstyle="->", lw=2))
+        ax.annotate("", (x + 0.7, 1.0), (x, 1.0), arrowprops=dict(arrowstyle="->", lw=2, color=INK))
     ax.text(3.25, 1.75, "Shift + Enter", ha="center", fontsize=9)
     save(fig, "m00_cell.png")
 
@@ -100,8 +105,8 @@ def m02_knn():
     for s, c, mk in zip(sorted(df.species.unique()), bp.PALETTE, bp.MARKERS):
         d = df[df.species == s]
         ax.scatter(d.bill_length_mm, d.flipper_length_mm, c=c, marker=mk, label=s, alpha=0.4)
-    ax.scatter(*X[near].T, s=120, facecolors="none", edgecolors="black", label="5 nearest neighbours")
-    ax.scatter(*new, marker="*", s=300, c="black", label="new penguin")
+    ax.scatter(*X[near].T, s=120, facecolors="none", edgecolors=INK, label="5 nearest neighbours")
+    ax.scatter(*new, marker="*", s=300, c=INK, label="new penguin")
     ax.set(title="kNN: the new penguin gets the most common species\namong its 5 nearest neighbours",
            xlabel="bill length (mm)", ylabel="flipper length (mm)")
     ax.legend(fontsize=8)
@@ -138,8 +143,8 @@ def m04_boundary():
     a.set_title("1. A line splits the chart in two")
     z = np.linspace(-6, 6, 200)
     b.plot(z, 1 / (1 + np.exp(-z)), color=bp.PALETTE[0])
-    b.axhline(0.5, ls="--", color="grey"); b.axvline(0, ls=":", color="grey")
-    b.annotate("on the line: 50/50", (0, 0.5), xytext=(0.6, 0.3), fontsize=9, arrowprops={"arrowstyle": "->"})
+    b.axhline(0.5, ls="--", color=MUTED); b.axvline(0, ls=":", color=MUTED)
+    b.annotate("on the line: 50/50", (0, 0.5), xytext=(0.6, 0.3), fontsize=9, arrowprops={"arrowstyle": "->", "color": INK})
     b.set(title="2. The sigmoid turns a score into a probability", xlabel="score (distance past the line)", ylabel="probability of Chinstrap")
     fig.tight_layout()
     save(fig, "m04_boundary.png")

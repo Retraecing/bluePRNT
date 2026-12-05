@@ -67,7 +67,7 @@ Every module follows the same steps, so you always know what comes next.
 
 <div class="strip">
 <img src="_static/fig/home_line.png" alt="Scatter plot of points with three lines; the last line passes through the middle of the points, showing a line fitting itself to data.">
-<img src="_static/fig/home_boundary.png" alt="Two groups of points, circles and triangles, separated by a straight black decision boundary.">
+<img src="_static/fig/home_boundary.png" alt="Two groups of points, circles and triangles, separated by a straight light-grey decision boundary.">
 <img src="_static/fig/home_digit.png" alt="A blurry 8 by 8 pixel image of the handwritten digit 0, the kind of image the digit recognizer learns to read.">
 <img src="_static/fig/home_text.png" alt="Tile reading: next letter, question mark. Built in Module 10.">
 </div>

@@ -60,11 +60,11 @@ def plot_boundary(model, X, y, ax=None):
     z = pd.Series(model.predict(grid)).map({c: i for i, c in enumerate(classes)}).to_numpy(float).reshape(g0.shape)
     n = len(classes)
     ax.contourf(g0, g1, z, levels=np.arange(n + 1) - 0.5, colors=PALETTE[:n], alpha=0.12)
-    ax.contour(g0, g1, z, levels=np.arange(n - 1) + 0.5, colors="black", linewidths=1)
+    ax.contour(g0, g1, z, levels=np.arange(n - 1) + 0.5, colors=plt.rcParams["text.color"], linewidths=1)  # ink follows the theme (black in labs)
     labels = np.asarray(y)
     for i, c in enumerate(classes):
         m = labels == c
-        ax.scatter(xs[m, 0], xs[m, 1], c=PALETTE[i], marker=MARKERS[i], label=str(c), edgecolors="white", linewidths=0.4)
+        ax.scatter(xs[m, 0], xs[m, 1], c=PALETTE[i], marker=MARKERS[i], label=str(c), edgecolors=plt.rcParams["axes.facecolor"], linewidths=0.4)
     if hasattr(X, "columns"):
         ax.set_xlabel(_axis_label(X.columns[0]))
         ax.set_ylabel(_axis_label(X.columns[1]))

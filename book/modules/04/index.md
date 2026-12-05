@@ -20,7 +20,7 @@ Adelie and Chinstrap penguins look alike, but Chinstraps tend to have longer bil
 {term}`Logistic regression` is a classifier that finds the line for you. It gives each penguin a score: 0 exactly on the line, bigger the further you go onto the Chinstrap side, more negative on the Adelie side. The {term}`sigmoid` function squashes that score into a {term}`probability` between 0 and 1. It learns where to put the line with a smarter version of what you did in Module 03: walking downhill on a loss.
 
 ```{image} ../../_static/fig/m04_boundary.png
-:alt: Two charts side by side. Left, Adelie penguins as blue circles and Chinstrap penguins as orange squares, plotted by bill length and bill depth, with a slanted black line between them; the area on each side is lightly shaded in that species' colour. Right, an S-shaped sigmoid curve rising from 0 to 1, with a dashed line at probability 0.5 and an arrow pointing to the middle, labelled on the line: 50/50.
+:alt: Two charts side by side. Left, Adelie penguins as blue circles and Chinstrap penguins as orange squares, plotted by bill length and bill depth, with a slanted white line between them; the area on each side is lightly shaded in that species' colour. Right, an S-shaped sigmoid curve rising from 0 to 1, with a dashed line at probability 0.5 and an arrow pointing to the middle, labelled on the line: 50/50.
 ```
 
 The model guesses whichever species is more likely, so the boundary is exactly where it's 50/50. Penguins right next to the line are the ones it's least sure about.

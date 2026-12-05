@@ -44,7 +44,7 @@ html_theme_options = {
     # header kept to search + theme toggle: download/fullscreen/repo buttons were noise for learners
     "use_download_button": False,
     "use_fullscreen_button": False,
-    "home_page_in_toc": True,
+    "home_page_in_toc": False,  # the logo already links home
     "show_navbar_depth": 1,
 }
 html_last_updated_fmt = None
