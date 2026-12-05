@@ -2,7 +2,7 @@
 # Module 02 lab: a penguin species guesser
 A **model** is a program that learns a pattern from examples, then uses it to make guesses about new examples.
 Here you build one that guesses a penguin's species from 3 measurements.
-**Time:** about 80 minutes. **You'll practise:** splitting data fairly, training and testing a model, reading its mistakes, building kNN from scratch, and putting measurements on a fair scale.
+**Time:** about 80 minutes. **You'll practice:** splitting data fairly, training and testing a model, reading its mistakes, building kNN from scratch, and putting measurements on a fair scale.
 === md
 ## 1. Features and labels
 **Features** are the measurements the model looks at (called `X`). The **label** is the answer we want it to guess (called `y`): the species.

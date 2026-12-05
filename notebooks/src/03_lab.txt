@@ -2,7 +2,7 @@
 # Module 03 lab: a line that fits itself
 In Module 02 the model just stored examples. Most models instead **learn numbers**: they start with a bad guess and improve it, step by step.
 Here you watch that happen with the simplest model there is: a straight line.
-**Time:** about 85 minutes. **You'll practise:** measuring error with a loss, checking a gradient by nudging, gradient descent, reading a learning curve, making predictions, and training on real data.
+**Time:** about 85 minutes. **You'll practice:** measuring error with a loss, checking a gradient by nudging, gradient descent, reading a learning curve, making predictions, and training on real data.
 === md
 ## 1. The data
 These points are made up on purpose. They were created from the rule *y = 3 × x + 4*, plus some random wobble (**noise**). Because we know the rule, we can check whether learning finds it.

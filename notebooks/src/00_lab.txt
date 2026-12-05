@@ -2,7 +2,7 @@
 # Module 00 lab: your first code
 In this lab you write a tiny program, one small step at a time.
 Run each grey code cell with **Shift + Enter**. Read the text above it first.
-**Time:** about 75 minutes, with breaks whenever you like. **You'll practise:** variables, lists, loops, decisions with `if`, writing functions, reading and fixing other people's code, and drawing a chart.
+**Time:** about 75 minutes, with breaks whenever you like. **You'll practice:** variables, lists, loops, decisions with `if`, writing functions, reading and fixing other people's code, and drawing a chart.
 === md
 ## Before you start: a tour of the notebook
 Take a few minutes to learn your way around. Each number on the picture is explained underneath. (Your screen may be wider, but the buttons are the same.)

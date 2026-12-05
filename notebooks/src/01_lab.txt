@@ -2,7 +2,7 @@
 # Module 01 lab: exploring the Palmer Penguins
 Machine learning learns from **data**. Before building any model, you need to look at the data closely.
 Here you explore measurements of 344 real penguins from Antarctica and make 3 charts.
-**Time:** about 80 minutes. **You'll practise:** loading a table, summarising columns, handling missing values, filtering rows, grouping, making a new feature, and choosing the right chart.
+**Time:** about 80 minutes. **You'll practice:** loading a table, summarising columns, handling missing values, filtering rows, grouping, making a new feature, and choosing the right chart.
 === md
 ## 1. Load the data
 `pandas` stores data in a **DataFrame**: a table with named columns. Each row is one penguin.

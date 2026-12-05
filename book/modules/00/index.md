@@ -101,7 +101,7 @@ You'll write a tiny program, one small step at a time, then go further: make dec
 
 ### Experiment (open-ended)
 
-**Break code on purpose.** You get six broken bits of code. Run each one, read the error message, and fix it. Reading errors calmly is a real skill, and this is where you practise it. Then read a real traceback and make a function that refuses to crash. Allow about 30 minutes.
+**Break code on purpose.** You get six broken bits of code. Run each one, read the error message, and fix it. Reading errors calmly is a real skill, and this is where you practice it. Then read a real traceback and make a function that refuses to crash. Allow about 30 minutes.
 
 <p><a class="lab-button" href="../../lite/notebooks/index.html?path=00_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 <p class="lab-note">Opens in a new tab. Best after the lab: it builds on what you did there.</p>
