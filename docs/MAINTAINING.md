@@ -40,7 +40,7 @@ A clean rebuild of the site: delete `book/_build`, `book/_contents`, `book/.jupy
 
 1. Copy `book/modules/02/index.md` (the template) and `notebooks/src/02_*.txt`.
 2. Add any new `check_*` to `blueprnt/checks.py` with tests for the right answer and common wrong ones.
-3. Add new terms to `book/glossary.md`; add the video kit `video/mNN.md`.
+3. Add new terms to `book/glossary.md`.
 4. Go through the quality checklist in the spec.
 
 ## Forms

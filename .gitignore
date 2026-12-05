@@ -22,8 +22,6 @@ book/.labs/
 book/.jupyterlite.doit.db
 book/.cache/
 
-# rendered media (large)
-video/renders/
 
 # os / editor
 .DS_Store

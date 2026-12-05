@@ -25,7 +25,6 @@ Every lesson runs in the browser: no installs, no accounts, no personal data.
 | `blueprnt/` | Helper package used in every notebook (checks, data, plotting). No network calls. |
 | `tests/`, `site_tests/` | Package/notebook tests and built-site tests |
 | `forms/` | Question lists for the anonymous forms |
-| `video/` | Reel scripts and YouTube outlines |
 | `docs/` | `MAINTAINING.md`, `DOMAIN_SETUP.md` |
 
 See [docs/MAINTAINING.md](docs/MAINTAINING.md) to build and test locally.
