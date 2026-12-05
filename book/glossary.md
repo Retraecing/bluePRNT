@@ -1,6 +1,6 @@
 # Glossary
 
-Every term used in a lesson is defined here, in plain words. Lessons link to these definitions.
+Every term the lessons use, explained in plain words. Whenever a lesson links a word, it links here.
 
 ```{glossary}
 accuracy

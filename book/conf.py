@@ -10,7 +10,6 @@ copyright = "BluePRNT contributors. Code MIT, content CC BY 4.0"
 html_baseurl = "https://blueprnt.tech/"
 html_title = "BluePRNT"
 
-REPO = "Retraecing/BluePRNT"
 
 extensions = [
     "myst_nb",
@@ -38,8 +37,9 @@ html_static_path = ["_static"]
 html_css_files = ["blueprnt.css"]
 html_js_files = ["quiz.js", "progress.js"]
 html_theme_options = {
-    "repository_url": f"https://github.com/{REPO}",
-    "use_repository_button": True,
+    # header kept to search + theme toggle: download/fullscreen/repo buttons were noise for learners
+    "use_download_button": False,
+    "use_fullscreen_button": False,
     "home_page_in_toc": True,
     "show_navbar_depth": 1,
 }

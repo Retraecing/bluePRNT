@@ -11,18 +11,18 @@ html_theme.sidebar_secondary.remove: true
 
 ## Ready now
 
-Each module takes about 2 hours and ends with something you made.
+Each module is about 2 hours, and you finish every one with something you made yourself.
 
 | Module | You'll build |
 |---|---|
-| [00 Start Here: Your First Code](modules/00/index.md) <span class="done-mark" data-module="00"></span> | A tiny program and your first chart. No coding experience needed. |
-| [01 Data Is the Fuel](modules/01/index.md) <span class="done-mark" data-module="01"></span> | An exploration of 344 real penguins, with 3 charts. |
-| [02 What Is a Model?](modules/02/index.md) <span class="done-mark" data-module="02"></span> | A penguin species guesser, right about 99% of the time on penguins it has never seen. |
-| [03 Learning by Walking Downhill](modules/03/index.md) <span class="done-mark" data-module="03"></span> | A line that fits itself to data, and a slider to replay every step of its learning. |
+| [00 Start Here: Your First Code](modules/00/index.md) <span class="done-mark" data-module="00"></span> | A tiny program and your first chart. You don't need to have coded before. |
+| [01 Data Is the Fuel](modules/01/index.md) <span class="done-mark" data-module="01"></span> | A look at 344 real penguins, in 3 charts. |
+| [02 What Is a Model?](modules/02/index.md) <span class="done-mark" data-module="02"></span> | A model that guesses a penguin's species, and gets it right about 99% of the time on penguins it has never seen. |
+| [03 Learning by Walking Downhill](modules/03/index.md) <span class="done-mark" data-module="03"></span> | A line that fits itself to data, plus a slider to replay every step it took. |
 
-Modules 04 to 10 and the final project are being written. See the full plan in the [syllabus](syllabus.md).
+We're still writing Modules 04 to 10 and the final project. The [syllabus](syllabus.md) has the whole plan.
 
-## Where the course goes
+## Where it's heading
 
 <div class="strip">
 <img src="_static/fig/home_line.png" alt="Scatter plot of points with three lines; the last line passes through the middle of the points, showing a line fitting itself to data.">
@@ -31,26 +31,26 @@ Modules 04 to 10 and the final project are being written. See the full plan in t
 <img src="_static/fig/home_text.png" alt="Tile reading: next letter, question mark. Built in Module 10.">
 </div>
 
-Where the course goes: a line that fits itself to data (Module 03, ready now), a decision boundary, a digit recognizer, and a tiny text generator.
+A line that fits itself (that's Module 03, ready now), then a decision boundary, a digit recognizer, and a tiny text generator of your own.
 
 ## How it works
 
-- **Everything runs in your browser.** Python runs inside the web page, so there's nothing to install and no account to make.
-- **Learn by doing.** Every module has a short lesson, a guided lab, an open-ended experiment and instant-feedback questions.
-- **Your pace.** About 2 hours a week, or faster. Tick "I finished this module" at the end of a lesson and this browser remembers where you are. Nothing is sent anywhere.
-- Lessons work on a phone. **Labs work best on a laptop or Chromebook.**
+- **It all runs in your browser.** Python runs right inside the page. Nothing to install, no account to make.
+- **You learn by doing.** Each module has a short lesson, a guided lab, an open-ended experiment, and quick questions that tell you straight away if you've got it.
+- **Go at your own pace.** About 2 hours a week works well, but there are no deadlines. Tick "I finished this module" at the end of a lesson and this browser will remember where you got to. That stays on your device.
+- Lessons are fine on a phone. **For the labs, use a laptop or Chromebook.**
 
-## Pick your track
+## Where to start
 
-- **Starter:** never coded, or just started. Begin at [Module 00](modules/00/index.md) and do every lab; skip "Go deeper".
-- **Builder:** knows basic Python. Skim Module 00, then start at [Module 01](modules/01/index.md).
-- **Hero:** comfortable with Python and some ML. Jump in anywhere and do every "Go deeper".
+- **Never coded, or only just started?** Begin with [Module 00](modules/00/index.md) and do every lab. You can skip the "Go deeper" bits.
+- **Know some Python already?** Skim Module 00, then start properly at [Module 01](modules/01/index.md).
+- **Comfortable with Python and a bit of ML?** Jump in wherever looks interesting, and try every "Go deeper".
 
-Not sure? The [placement check](start-here.md) takes 2 minutes and suggests a track.
+Not sure which you are? The [placement check](start-here.md) is six questions and takes about 2 minutes.
 
 ## For teachers
 
-No student accounts, no student data, nothing to install. The [teachers page](teachers.md) has ways to assign it, short links for a slide, and a network checklist.
+No student accounts, no student data, nothing to install. The [teachers page](teachers.md) covers ways to fit it into a class, short links for a slide, and what your network needs to allow.
 
 ```{toctree}
 :hidden:

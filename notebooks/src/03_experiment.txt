@@ -5,7 +5,7 @@
 **How does the learning rate change how quickly the line learns, and can it be too big?**
 === md
 ## 2. Prediction
-You'll try three learning rates: 0.001, 0.02 and 0.03. Double-click and write what you expect to happen to the loss for each one over 200 steps.
+You'll try three learning rates: 0.001, 0.02 and 0.03. Double-click this cell and write what you expect to happen to the loss for each one over 200 steps.
 
 *My prediction:* ...
 === md
@@ -49,6 +49,6 @@ plt.show()
 Change the list of learning rates and rerun. Can you find the largest one that still works? What about 0.025?
 === md
 ## 4. Explain
-Double-click and write 2 or 3 sentences. Why does a tiny learning rate learn so slowly? What happens to the steps when it's too big? Was your prediction right?
+Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why does a tiny learning rate learn so slowly? What happens to the steps when it's too big? Was your prediction right?
 
 *What happened:* ...

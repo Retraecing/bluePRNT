@@ -1,9 +1,9 @@
 # Syllabus
 
-Three ways to take the course. Every page shows its estimated time, so you can also go **self-paced** with no deadlines.
+There's no fixed schedule. Pick a pace that suits you, or ignore the weeks and go **self-paced**. Every lesson tells you roughly how long it takes.
 
-- **Standard:** 12 weeks, about 2 hours a week. One module a week, final project in week 12.
-- **Fast track:** about 6 weeks, 4 to 5 hours a week. Two modules a week.
+- **Standard:** 12 weeks at about 2 hours a week. One module a week, with the final project in week 12.
+- **Fast track:** about 6 weeks at 4 to 5 hours a week. Two modules a week.
 
 | Week (fast track) | Module | What you'll build | Status |
 |---|---|---|---|
@@ -20,6 +20,6 @@ Three ways to take the course. Every page shows its estimated time, so you can a
 | 11 (6) | [10 How AI Writes](modules/10/index.md) | A character-level text generator | Coming soon |
 | 12 (6) | [Final project](project/brief.md) | Your own model, honestly evaluated | Coming soon |
 
-Modules 00 to 03 are ready. Modules 04 to 10 and the final project are being written now.
+Modules 00 to 03 are ready to go. We're writing Modules 04 to 10 and the final project now.
 
 <p class="progress-count"></p>

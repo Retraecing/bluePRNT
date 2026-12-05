@@ -27,7 +27,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random
 === code
 bp.check_split(X_train, X_test, y_train, y_test)
 === md
-So everyone continues with the same split, the next cell does it the standard way. (It matches the right answer above.)
+Whatever you got above, the next cell makes the split the standard way (the same as the right answer), so everyone carries on from the same place.
 === code
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)
 === md

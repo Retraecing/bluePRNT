@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const right = b.dataset.choice === q.dataset.answer;
         q.dataset.result = right ? "right" : "wrong";
         q.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-        fb.textContent = (right ? "✅ Right. " : "💡 Not quite. ") + (q.dataset.explain || "");
+        fb.textContent = (right ? "Right. " : "Not quite. ") + (q.dataset.explain || "");
         updatePlacement();
       });
     });
@@ -22,8 +22,8 @@ function updatePlacement() {
   const out = box.querySelector(".placement-result");
   if (qs.some((q) => !q.dataset.result)) return;
   const n = qs.filter((q) => q.dataset.result === "right").length;
-  const track = n <= 2 ? "Starter: begin at Module 00." :
-    n <= 4 ? "Builder: skim Module 00, then start Module 01." :
-    "Hero: jump to any module and do every Go deeper section.";
-  out.textContent = `You got ${n} of ${qs.length}. Suggested track: ${track}`;
+  const track = n <= 2 ? "Starter. Begin with Module 00; it starts from zero." :
+    n <= 4 ? "Builder. Skim Module 00, then dig into Module 01." :
+    "Hero. Jump into any module, and try every Go deeper section.";
+  out.textContent = `You got ${n} of ${qs.length}. We'd suggest: ${track}`;
 }

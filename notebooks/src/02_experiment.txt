@@ -5,7 +5,7 @@
 **How does the number of neighbours, k, change the model's accuracy on training data and on test data?**
 === md
 ## 2. Prediction
-Think about k = 1 (copy the single closest penguin) and k = 100 (a vote among 100 penguins). Double-click and write what you expect for training accuracy and for test accuracy.
+Think about k = 1 (copy the single closest penguin) and k = 100 (a vote among 100 penguins). Double-click this cell and write what you expect for training accuracy and for test accuracy.
 
 *My prediction:* ...
 === md
@@ -47,6 +47,6 @@ print("best k on the test data:", best_k)
 Picking k by looking at test accuracy uses the test set to make a choice, so it is no longer a fair final exam. Module 05 shows the honest way: a separate **validation set**.
 === md
 ## 4. Explain
-Double-click and write 2 or 3 sentences. Why is training accuracy perfect at k = 1? What happens when k gets very large? Was your prediction right?
+Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why is training accuracy perfect at k = 1? What happens when k gets very large? Was your prediction right?
 
 *What happened:* ...

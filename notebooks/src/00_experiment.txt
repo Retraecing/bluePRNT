@@ -67,6 +67,6 @@ for mistake, code in fixed.items():
 print("still broken:", still_broken or "none, well done!")
 === md
 ## 4. Explain
-Double-click and write 2 or 3 sentences. Which error surprised you? Was your prediction right? Which part of an error message is most useful?
+Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Which error surprised you? Was your prediction right? Which part of an error message is most useful?
 
 *What happened:* ...

@@ -41,7 +41,7 @@ df_clean = df.dropna()
 === code
 bp.check_clean(df_clean, df)
 === md
-So that everyone continues from the same table, the next cell loads a cleaned copy. (It matches the right answer above.)
+Whatever you got above, the next cell loads a cleaned copy (the same as the right answer), so everyone carries on from the same table.
 === code
 df_clean = bp.load_penguins(dropna=True)
 len(df_clean)

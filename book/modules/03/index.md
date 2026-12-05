@@ -45,16 +45,16 @@ This walks downhill on the loss (w - 3)², whose bottom is at w = 3. Change the 
 
 ## Lab (guided)
 
-Write a loss function, then write the two lines of gradient descent and watch a line fit itself. After 1,000 steps it lands on w = 2.92, b = 5.04, the same answer as the exact formula.
+You'll write a loss function, then the two lines of gradient descent, and watch a line fit itself. After 1,000 steps it lands on w = 2.92, b = 5.04, which is exactly what the formula gives.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=03_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_lab.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
-<p class="lab-note">First time? Your browser downloads Python once (about 50 MB), then it loads faster. Works best on a laptop or Chromebook. Stuck? See <a href="../../troubleshooting.html">troubleshooting</a>.</p>
+<p><a class="lab-button" href="../../lite/lab/index.html?path=03_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p class="lab-note">First time? Your browser downloads Python once (about 50 MB), so give it a minute. It's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>.</p>
 
 ## Experiment (open-ended)
 
 **Learning rate: too small, too big, just right.** Train with learning rates of 0.001, 0.02 and 0.03 and plot the loss after every step.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=03_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_experiment.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
+<p><a class="lab-button" href="../../lite/lab/index.html?path=03_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/03_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 
 ## Check yourself
 
@@ -117,12 +117,12 @@ The lab saves a chart of the line at four moments while it learns (steps 0, 10, 
 
 <div class="progress-box" data-module="03">
 <label><input type="checkbox"> I finished this module</label>
-<p class="progress-note">Saved only in this browser, so you can see your progress next time. Nothing is sent anywhere.</p>
+<p class="progress-note">This is saved in your browser so you can pick up where you left off. It isn't sent anywhere.</p>
 <p><a class="start-button" href="../../syllabus.html">See what's coming next</a></p>
 </div>
 
-How did it go? Tell us with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m03/) (no names, about 1 minute). Module 04 is being written now.
+How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m03/) (no names, takes about a minute). Module 04 is being written now.
 
 ## Stuck?
 
-Try [Troubleshooting](../../troubleshooting.md), or ask with the [anonymous question form](https://blueprnt.tech/forms/question/).
+Happens to everyone. Have a look at [troubleshooting](../../troubleshooting.md), or ask us with the [anonymous question form](https://blueprnt.tech/forms/question/).

@@ -1,22 +1,22 @@
 # Start here
 
-Welcome! BluePRNT teaches machine learning from zero. You don't need to install anything or sign up for anything.
+Hi! BluePRNT teaches machine learning from the very beginning. There's nothing to install and nothing to sign up for, so you can start right now.
 
 ## What you need
 
-- A laptop or Chromebook with a modern browser (Chrome, Edge, Firefox or Safari). Phones are fine for reading, but the labs are hard on a small screen.
-- About 2 hours a week.
-- No coding experience. Module 00 starts from the very beginning.
+- A laptop or Chromebook with an up-to-date browser (Chrome, Edge, Firefox or Safari). You can read lessons on a phone, but the labs are fiddly on a small screen.
+- About 2 hours a week, give or take.
+- That's it. You don't need to know how to code; Module 00 starts from zero.
 
 ## How each module works
 
-Every module has the same parts: a short lesson, a **Try it** console, a guided **lab**, an open-ended **experiment**, a few **Check yourself** questions, and a recap. Your answers to questions are never recorded or sent anywhere.
+Every module follows the same pattern, so you always know what's coming: a short lesson, a **Try it** console to play with, a guided **lab**, an open-ended **experiment**, a few **Check yourself** questions, and a recap. Your answers to the questions are never recorded or sent anywhere.
 
-The first time you open a lab, your browser downloads Python (about 50 MB). After that it loads much faster.
+One heads-up: the first time you open a lab, your browser downloads Python (about 50 MB), so give it a minute. After that it loads much faster.
 
 ## Placement check
 
-Six quick questions. Click an answer to see if you're right. When you've answered all six, we suggest a track. Nothing is saved.
+Six quick questions, no pressure. Click an answer to see if you're right. Once you've answered all six, we'll suggest where to start. Nothing is saved.
 
 <div class="placement">
 
@@ -83,6 +83,6 @@ What does gradient descent do?
 
 ## Ready?
 
-- **Starter:** [Module 00: Your First Code](modules/00/index.md)
-- **Builder:** skim Module 00, then [Module 01: Data Is the Fuel](modules/01/index.md)
-- **Hero:** pick any module from the [syllabus](syllabus.md)
+- **Starter:** go to [Module 00: Your First Code](modules/00/index.md).
+- **Builder:** skim Module 00, then start [Module 01: Data Is the Fuel](modules/01/index.md).
+- **Hero:** pick anything from the [syllabus](syllabus.md) that looks fun.

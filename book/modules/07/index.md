@@ -1,3 +1,3 @@
 # 07 Build a Brain (coming soon)
 
-This module is being written. See the [syllabus](../../syllabus.md) for what's coming, or go back to [Module 02](../02/index.md).
+We're still writing this one. The [syllabus](../../syllabus.md) shows what it will cover. Meanwhile, [Module 03](../03/index.md) is the latest ready module.

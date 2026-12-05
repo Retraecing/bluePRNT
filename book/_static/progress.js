@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // counts and per-module marks (home + syllabus)
   const done = p.done.filter((m) => BP_READY.includes(m));
   document.querySelectorAll(".progress-count").forEach((el) => {
-    el.textContent = done.length ? `You've finished ${done.length} of ${BP_READY.length} ready modules on this device.` : "";
+    el.textContent = done.length ? `${done.length} of ${BP_READY.length} ready modules finished on this device` : "";
   });
   document.querySelectorAll(".done-mark[data-module]").forEach((el) => {
     if (done.includes(el.dataset.module)) el.textContent = "Done";
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // privacy page: clear everything (shared chromebooks)
   document.querySelectorAll(".reset-progress").forEach((b) => b.addEventListener("click", () => {
     try { localStorage.removeItem(BP_KEY); } catch {}
-    b.textContent = "Cleared. This device no longer remembers your progress.";
+    b.textContent = "Done. This device has forgotten your progress.";
     b.disabled = true;
   }));
 });

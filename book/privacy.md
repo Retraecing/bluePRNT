@@ -1,6 +1,6 @@
 # Privacy
 
-BluePRNT is built for learners, many of whom are under 18. We collect as little as possible.
+Lots of people learning with BluePRNT are under 18, so we keep this simple: we collect as little as we possibly can.
 
 ## What we never collect
 
@@ -8,18 +8,18 @@ BluePRNT is built for learners, many of whom are under 18. We collect as little 
 - No names, emails, ages, schools, photos or voices.
 - No tracking cookies and no tracking across other websites.
 - Your code and notebooks stay in your own browser. They are not uploaded anywhere.
-- Answers to "Check yourself" questions and the placement check are never recorded or sent.
+- Your answers to "Check yourself" questions and the placement check are never recorded or sent.
 
 ## What we do collect
 
 - **Page view counts.** We use a privacy-friendly, cookie-free counter that records totals (for example "Module 02 was viewed 40 times this week"). It does not identify you.
 - **Only what you choose to type into our anonymous forms.** The forms (module finished, ask a question, submit a project) don't ask who you are. Please don't type your name or any personal information into them.
 
-We use form answers only to improve the course, and we publish only totals.
+We only use form answers to make the course better, and we only ever publish totals.
 
 ## Progress saved on your device
 
-If you tick "I finished this module", your browser remembers it (and the last module you opened) using local storage. This stays on your device: it is never sent to us or anyone else, and it isn't a cookie. On a shared computer, clear it here:
+When you tick "I finished this module", your browser remembers it, along with the last module you opened. It's kept in your browser's local storage, on your device. It's never sent to us or anyone else, and it isn't a cookie. On a shared computer, you can wipe it here:
 
 <p><button type="button" class="reset-progress">Clear my progress on this device</button></p>
 
@@ -29,4 +29,4 @@ Some optional "Go deeper" notebooks open in Google Colab, which needs a Google a
 
 ## Questions
 
-Adults (parents, teachers) can open an issue on our [GitHub repository](https://github.com/Retraecing/BluePRNT/issues).
+Parents and teachers can reach us by opening an issue on our [GitHub repository](https://github.com/Retraecing/BluePRNT/issues).

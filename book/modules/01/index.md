@@ -52,16 +52,16 @@ Try changing `"flipper_length_mm"` to `"body_mass_g"`, or `.mean()` to `.max()`.
 
 ## Lab (guided)
 
-Load the penguins, find and remove missing values, then make a histogram, a scatter plot and a bar chart.
+You'll load the penguins, find and remove the missing values, then make a histogram, a scatter plot and a bar chart.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=01_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_lab.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
-<p class="lab-note">First time? Your browser downloads Python once (about 50 MB), then it loads faster. Works best on a laptop or Chromebook. Stuck? See <a href="../../troubleshooting.html">troubleshooting</a>.</p>
+<p><a class="lab-button" href="../../lite/lab/index.html?path=01_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p class="lab-note">First time? Your browser downloads Python once (about 50 MB), so give it a minute. It's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>.</p>
 
 ## Experiment (open-ended)
 
 **Which single measurement best separates the species?** Predict first, then score each measurement with a simple "closest average" rule.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=01_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_experiment.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
+<p><a class="lab-button" href="../../lite/lab/index.html?path=01_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/01_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 
 ## Check yourself
 
@@ -124,12 +124,12 @@ The lab saves your scatter plot as `m01_penguins.png`. Right-click it in the Jup
 
 <div class="progress-box" data-module="01">
 <label><input type="checkbox"> I finished this module</label>
-<p class="progress-note">Saved only in this browser, so you can see your progress next time. Nothing is sent anywhere.</p>
+<p class="progress-note">This is saved in your browser so you can pick up where you left off. It isn't sent anywhere.</p>
 <p><a class="start-button" href="../02/index.html">Next: Module 02, What Is a Model?</a></p>
 </div>
 
-How did it go? Tell us with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m01/) (no names, about 1 minute).
+How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m01/) (no names, takes about a minute).
 
 ## Stuck?
 
-Try [Troubleshooting](../../troubleshooting.md), or ask with the [anonymous question form](https://blueprnt.tech/forms/question/).
+Happens to everyone. Have a look at [troubleshooting](../../troubleshooting.md), or ask us with the [anonymous question form](https://blueprnt.tech/forms/question/).

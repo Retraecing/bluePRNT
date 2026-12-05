@@ -9,7 +9,7 @@
 
 ## Why this matters
 
-Every machine-learning model is code. Before a computer can learn to recognise a digit or write text, someone types instructions for it. This module gives you the handful of building blocks used in every lab after this one.
+Every machine-learning model is code. Before a computer can learn to recognise a digit or write text, someone has to type instructions for it. This module gives you the handful of building blocks you'll use in every lab after this one.
 
 ## Concept
 
@@ -71,16 +71,16 @@ print("days:", len(temps))
 
 ## Lab (guided)
 
-Write a tiny program, one small step at a time. Each "your turn" cell is followed by a check that gives you a hint if something's off.
+You'll write a tiny program, one small step at a time. After each "your turn" cell there's a check that tells you if you've got it, and gives you a hint if not.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=00_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_lab.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
-<p class="lab-note">First time? Your browser downloads Python once (about 50 MB), then it loads faster. Works best on a laptop or Chromebook. Stuck? See <a href="../../troubleshooting.html">troubleshooting</a>.</p>
+<p><a class="lab-button" href="../../lite/lab/index.html?path=00_lab.ipynb" target="_blank" rel="noopener">Open the lab in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_lab.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
+<p class="lab-note">First time? Your browser downloads Python once (about 50 MB), so give it a minute. It's quicker after that. Best on a laptop or Chromebook. Stuck? Try <a href="../../troubleshooting.html">troubleshooting</a>.</p>
 
 ## Experiment (open-ended)
 
-**Break code on purpose.** Run six broken pieces of code, read each error message, then fix them all.
+**Break code on purpose.** You get six broken bits of code. Run each one, read the error message, and fix it. Reading errors calmly is a real skill, and this is where you practise it.
 
-<p><a class="lab-button" href="../../lite/lab/index.html?path=00_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_experiment.ipynb">or open in Colab</a> (optional; needs a Google account)</p>
+<p><a class="lab-button" href="../../lite/lab/index.html?path=00_experiment.ipynb" target="_blank" rel="noopener">Open the experiment in JupyterLite</a> <a href="https://colab.research.google.com/github/Retraecing/BluePRNT/blob/main/notebooks/00_experiment.ipynb">or open in Colab</a> (optional, needs a Google account)</p>
 
 ## Check yourself
 
@@ -144,12 +144,12 @@ The lab ends by saving your chart as `m00_my_first_chart.png`. Find it in the Ju
 
 <div class="progress-box" data-module="00">
 <label><input type="checkbox"> I finished this module</label>
-<p class="progress-note">Saved only in this browser, so you can see your progress next time. Nothing is sent anywhere.</p>
+<p class="progress-note">This is saved in your browser so you can pick up where you left off. It isn't sent anywhere.</p>
 <p><a class="start-button" href="../01/index.html">Next: Module 01, Data Is the Fuel</a></p>
 </div>
 
-How did it go? Tell us with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m00/) (no names, about 1 minute).
+How did it go? Let us know with the [anonymous "module finished" form](https://blueprnt.tech/forms/finished-m00/) (no names, takes about a minute).
 
 ## Stuck?
 
-Try [Troubleshooting](../../troubleshooting.md), or ask with the [anonymous question form](https://blueprnt.tech/forms/question/).
+Happens to everyone. Have a look at [troubleshooting](../../troubleshooting.md), or ask us with the [anonymous question form](https://blueprnt.tech/forms/question/).
