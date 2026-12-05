@@ -33,7 +33,8 @@ The models you've used so far take one row of numbers per example, like one row 
 def flatten(image):
     pixels = []
     for row in image:
-        pass  # add each value in this row to pixels
+        for value in row:
+            pass  # add value to pixels (replace this line)
     return pixels
 === solution
 def flatten(image):
