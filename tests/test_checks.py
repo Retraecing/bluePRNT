@@ -147,3 +147,12 @@ def test_decide(capsys):
     assert "flipped" in hint(capsys, bp.check_decide, lambda p: "Adelie" if p > 0.5 else "Chinstrap")
     assert "not True" in hint(capsys, bp.check_decide, lambda p: p > 0.5)
     assert "cut-off" in hint(capsys, bp.check_decide, lambda p: "Chinstrap" if p > 0.7 else "Adelie")
+
+
+def test_pyodide_matches_kernel():
+    # a pyodide the kernel wasn't built for loads but can't run code (ASM_CONSTS error in the browser)
+    import re
+    from pathlib import Path
+    from jupyterlite_pyodide_kernel.constants import PYODIDE_VERSION
+    src = (Path(__file__).resolve().parents[1] / "scripts" / "build_lite_assets.py").read_text(encoding="utf-8")
+    assert re.search(r'^PYODIDE = "([^"]+)"', src, re.M).group(1) == PYODIDE_VERSION

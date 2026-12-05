@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.14"  # == pyodide 314.0.8's python
+          python-version: "3.14"  # == pyodide 314.0.6's python
           cache: pip
       - run: pip install -e ".[dev]"
       - name: pkg + notebook standards + solutions pass checks

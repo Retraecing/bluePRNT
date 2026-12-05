@@ -5,7 +5,7 @@
 import json, shutil, subprocess, sys, tarfile, urllib.request
 from pathlib import Path
 
-PYODIDE = "314.0.8"  # kernel 0.8.7 defaults to 314.0.6; same python/abi + pkg versions, so the patch release is a drop-in
+PYODIDE = "314.0.6"  # must match jupyterlite-pyodide-kernel's PYODIDE_VERSION: 314.0.8 with kernel 0.8.7 fails at runtime (ASM_CONSTS error)
 URL = f"https://github.com/pyodide/pyodide/releases/download/{PYODIDE}/pyodide-{PYODIDE}.tar.bz2"
 KEEP = ["micropip", "packaging", "ipython", "comm", "jedi",  # jedi etc: kernel startup deps
         "numpy", "pandas",

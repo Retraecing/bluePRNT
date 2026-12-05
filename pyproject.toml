@@ -13,7 +13,7 @@ requires-python = ">=3.12"
 dependencies = ["numpy", "pandas", "matplotlib", "scikit-learn", "ipywidgets"]
 
 [project.optional-dependencies]
-# pins match pyodide 314.0.8 so ci results == browser results
+# pins match pyodide 314.0.6 so ci results == browser results
 course = [
   "numpy==2.4.6",
   "pandas==3.0.2",
