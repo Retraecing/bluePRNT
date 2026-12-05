@@ -20,13 +20,26 @@ def style():
 
 def save_figure(fig, filename):
     # save png next to the notebook + show a one-click download link (data url: no server, works offline)
-    import base64, io
-    from html import escape
+    import io
 
     fig.savefig(filename, dpi=150, bbox_inches="tight")
     buf = io.BytesIO()
     fig.savefig(buf, format="png", dpi=150, bbox_inches="tight")
-    href = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+    return _offer(filename, buf.getvalue(), "image/png")
+
+
+def save_text(text, filename):
+    # same as save_figure, for plain text (eg the m09 dataset card as markdown)
+    with open(filename, "w", encoding="utf-8") as f:
+        f.write(text)
+    return _offer(filename, text.encode("utf-8"), "text/markdown")
+
+
+def _offer(filename, data, mime):
+    import base64
+    from html import escape
+
+    href = f"data:{mime};base64," + base64.b64encode(data).decode()
     try:
         from IPython.display import HTML, display
         display(HTML(f'<a download="{escape(filename)}" href="{href}">Download {escape(filename)}</a>'))

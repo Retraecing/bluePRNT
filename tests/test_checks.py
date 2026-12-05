@@ -329,3 +329,40 @@ def test_name_error_inside_fn(capsys):
         return pixels
     out = hint(capsys, bp.check_flatten, flatten)
     assert "`value`" in out and "for value in" in out
+
+
+def test_module_09(capsys):
+    def shares(counts):
+        total = sum(counts.values())
+        return {k: v / total for k, v in counts.items()}
+    assert ok(capsys, bp.check_shares, shares)
+    assert "percentages" in hint(capsys, bp.check_shares, lambda c: {k: 100 * v / sum(c.values()) for k, v in c.items()})
+    assert "count" in hint(capsys, bp.check_shares, lambda c: dict(c))
+
+    def group_accuracy(y_true, y_pred, groups):
+        out = {}
+        for g in set(groups):
+            idx = [i for i, x in enumerate(groups) if x == g]
+            out[g] = sum(y_true[i] == y_pred[i] for i in idx) / len(idx)
+        return out
+    assert ok(capsys, bp.check_group_accuracy, group_accuracy)
+    import numpy as np, pandas as pd
+    yt, yp, gr = ["male", "female", "male"], ["male", "male", "male"], ["A", "A", "B"]
+    assert group_accuracy(pd.Series(yt).tolist(), np.array(yp), gr) == {"A": 0.5, "B": 1.0}
+    assert "overall" in hint(capsys, bp.check_group_accuracy, lambda t, p, g: {x: sum(a == b for a, b in zip(t, p)) / len(t) for x in set(g)})
+    assert "counts" in hint(capsys, bp.check_group_accuracy, lambda t, p, g: {x: sum(t[i] == p[i] for i in range(len(g)) if g[i] == x) for x in set(g)})
+
+    assert ok(capsys, bp.check_worst_group, lambda acc: min(acc, key=acc.get))
+    assert "key, not the value" in hint(capsys, bp.check_worst_group, lambda acc: min(acc.values()))
+    assert "best group" in hint(capsys, bp.check_worst_group, lambda acc: max(acc, key=acc.get))
+
+    card = {f: "a full answer here" for f in bp.checks.CARD_FIELDS}
+    assert ok(capsys, bp.check_card, card)
+    assert "isn't filled" in hint(capsys, bp.check_card, {**card, "not_for": "..."})
+    assert "short" in hint(capsys, bp.check_card, {**card, "good_for": "sex"})
+
+
+def test_save_text(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    bp.save_text("# card", "c.md")
+    assert (tmp_path / "c.md").read_text(encoding="utf-8") == "# card"

@@ -14,6 +14,7 @@ __all__ = [
     "check_my_rule", "check_gini", "check_split_score", "check_vote",
     "check_relu", "check_neuron", "check_band_net", "check_n_params",
     "check_flatten", "check_closest", "check_drawing",
+    "check_shares", "check_group_accuracy", "check_worst_group", "check_card",
 ]
 
 
@@ -716,3 +717,81 @@ def check_drawing(fn):
     if a != want:
         return _hint('every "#" should become 1 and every "." 0, row by row.')
     return _ok("your drawing is 64 numbers now, the same shape as every digit the network learned from.")
+
+
+# --- module 09 ---
+
+def check_shares(fn):
+    counts = {"Adelie": 152, "Gentoo": 124, "Chinstrap": 68}
+    total = sum(counts.values())
+    got, err = _call(fn, counts)
+    if err:
+        return _hint(f"your function crashed: {err}")
+    if not isinstance(got, dict):
+        return _hint("shares should give back a dictionary, like {\"Adelie\": 0.44, ...}. end it with return result.")
+    for name, n in counts.items():
+        g = got.get(name)
+        if g is None:
+            return _hint(f"{name} has no share yet. give every name in counts a value.")
+        if _close(g, 100 * n / total, 1e-3):
+            return _hint("those are percentages. leave out the × 100, so the shares add up to 1.")
+        if _close(g, n):
+            return _hint(f"{name} is still its count, {n}. divide it by the total of all the counts.")
+        if not _close(g, n / total, 1e-3):
+            return _hint(f"{name} should be {n} / {total} = {n / total:.3f}. divide each count by the total, sum(counts.values()).")
+    return _ok("adelie 0.44, gentoo 0.36, chinstrap 0.20. now you know who's in the data, and how much of it.")
+
+
+def check_group_accuracy(fn):
+    y_true = ["male", "female", "male", "female", "male", "female", "male"]
+    y_pred = ["male", "female", "female", "male", "male", "male", "male"]
+    groups = ["A", "A", "A", "B", "B", "B", "C"]
+    want = {"A": 2 / 3, "B": 1 / 3, "C": 1.0}
+    got, err = _call(fn, y_true, y_pred, groups)
+    if err:
+        return _hint(f"your function crashed: {err}")
+    if not isinstance(got, dict):
+        return _hint("group_accuracy should give back a dictionary: one accuracy per group. end it with return result.")
+    if set(got) != set(want):
+        return _hint(f"expected one entry per group, {sorted(want)}, but got {sorted(got)}.")
+    if all(_close(got[g], 4 / 7) for g in want):
+        return _hint("every group got the overall accuracy. only count the examples whose group is g.")
+    if all(_close(got[g], v * groups.count(g)) for g, v in want.items()):
+        return _hint("those are counts of right guesses. divide by how many examples are in the group.")
+    for g, v in want.items():
+        if not _close(got[g], v):
+            return _hint(f"group {g} should be {v:.2f}: of its {groups.count(g)} examples, the share the model got right.")
+    return _ok("one score per group. an overall score can hide a group the model fails.")
+
+
+def check_worst_group(fn):
+    for acc, want in (({"Adelie": 0.82, "Chinstrap": 0.85, "Gentoo": 0.47}, "Gentoo"), ({"x": 0.9, "y": 0.6, "z": 0.95}, "y")):
+        got, err = _call(fn, acc)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if got is None:
+            return _hint("worst_group gave back None. end it with return.")
+        if _close(got, min(acc.values())):
+            return _hint("that's the lowest score. give back the group's name instead: the key, not the value.")
+        if got == max(acc, key=acc.get):
+            return _hint("that's the best group. you want the lowest accuracy: use min instead of max.")
+        if got != want:
+            return _hint(f"for {acc} the worst group is {want!r}. try min(acc, key=acc.get).")
+    return _ok("always ask which group a model serves worst, not just how it does on average.")
+
+
+CARD_FIELDS = ["name", "made_by", "when_and_where", "each_row", "who_is_missing", "good_for", "not_for"]
+
+
+def check_card(card):
+    if not isinstance(card, dict):
+        return _hint("card should be the dictionary from the cell, with your answers in its quotes.")
+    for field in CARD_FIELDS:
+        if field not in card:
+            return _hint(f"the card has lost its {field!r} line. copy it back from the cell above.")
+        v = card[field]
+        if not isinstance(v, str) or "..." in v or not v.strip():
+            return _hint(f"{field!r} isn't filled in yet. replace the ... with your answer.")
+        if len(v.split()) < 3:
+            return _hint(f"{field!r} is very short. write a full phrase, so someone who's never seen the data understands it.")
+    return _ok("every field is filled in. a dataset card like this is how real datasets tell people what they can and can't be trusted for.")
