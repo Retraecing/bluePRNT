@@ -1,0 +1,102 @@
+=== md
+# Module 08 experiment: does moving a digit fool it?
+**Time:** about 35 minutes.
+=== md
+## 1. Question
+**If you slide a digit one pixel to the side, does the network still recognise it?**
+=== md
+## 2. Prediction
+A person reads a 3 the same way wherever it sits on the page. You'll take the network from the lab, which reads about 97 test digits in 100, and test it on the same digits moved 1 or 2 pixels left or right. Double-click this cell and write: what test accuracy do you expect for digits moved 1 pixel? And 2 pixels?
+
+*My prediction:* ...
+=== md
+## 3. Run
+The digits and the network from the lab.
+=== code
+import warnings
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_digits
+from sklearn.exceptions import ConvergenceWarning
+from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPClassifier
+warnings.filterwarnings("ignore", category=ConvergenceWarning)
+
+digits = load_digits()
+X_train, X_test, y_train, y_test = train_test_split(digits.data / 16, digits.target, test_size=0.25, random_state=0)
+net = MLPClassifier(hidden_layer_sizes=(32,), learning_rate_init=0.01, max_iter=300, random_state=0).fit(X_train, y_train)
+print(f"test accuracy: {net.score(X_test, y_test):.2f}")
+=== md
+`shift` moves every image `dx` pixels to the right (a negative `dx` moves left). The columns that slide off the edge are dropped, and the new columns on the other side are blank.
+=== code
+def shift(X, dx):
+    imgs = X.reshape(-1, 8, 8)
+    moved = np.zeros_like(imgs)
+    if dx > 0:
+        moved[:, :, dx:] = imgs[:, :, :-dx]
+    elif dx < 0:
+        moved[:, :, :dx] = imgs[:, :, -dx:]
+    else:
+        moved = imgs.copy()
+    return moved.reshape(-1, 64)
+
+fig, axes = plt.subplots(1, 5, figsize=(12, 2.8))
+for ax, dx in zip(axes, [-2, -1, 0, 1, 2]):
+    img = shift(X_test[:1], dx)
+    ax.imshow(img.reshape(8, 8), cmap="gray_r")
+    ax.set_title(f"moved {dx:+d}: says {net.predict(img)[0]}")
+    ax.axis("off")
+plt.show()
+=== md
+That's one digit. Now score every test digit at each shift.
+=== code
+moves = [-2, -1, 0, 1, 2]
+plain = [net.score(shift(X_test, dx), y_test) for dx in moves]
+for dx, s in zip(moves, plain):
+    print(f"moved {dx:+d}: test accuracy {s:.2f}")
+=== md
+One pixel is enough to cut the score roughly in half. The network never learned "a loop on top of a stroke". It learned "ink in *these* pixels", so when the ink moves to the pixels next door, it's looking at something it has never seen.
+=== try
+Was your prediction close? Why does moving the ink to the next pixel matter so much to a model that reads 64 separate numbers?
+
+*Your answer:* ...
+=== md
+## Part 2: show it moved digits
+If the network only knows what it has seen, show it more. Make two extra copies of every training image, one moved a pixel left and one moved a pixel right, and train again on all three. Making extra training examples by changing the ones you have is called **data augmentation**. The test digits stay exactly the same.
+=== code
+X_more = np.vstack([X_train, shift(X_train, 1), shift(X_train, -1)])
+y_more = np.concatenate([y_train, y_train, y_train])
+net_more = MLPClassifier(hidden_layer_sizes=(32,), learning_rate_init=0.01, max_iter=300, random_state=0).fit(X_more, y_more)
+more = [net_more.score(shift(X_test, dx), y_test) for dx in moves]
+for dx, a, b in zip(moves, plain, more):
+    print(f"moved {dx:+d}: plain {a:.2f}, augmented {b:.2f}")
+=== md
+Plot both, so you can see where augmentation helped and where it didn't.
+=== code
+fig, ax = plt.subplots()
+ax.plot(moves, plain, marker="o", label="trained on the original digits")
+ax.plot(moves, more, marker="s", linestyle="--", label="also trained on digits moved 1 pixel")
+ax.set_xticks(moves)
+ax.set_ylim(0, 1)
+ax.set_xlabel("pixels moved (negative is left)")
+ax.set_ylabel("test accuracy")
+ax.set_title("Moving the test digits")
+ax.legend()
+plt.show()
+=== try
+The augmented network handles 1-pixel moves, but look at 2 pixels. Predict what happens if you also add copies moved 2 pixels each way. Add `shift(X_train, 2), shift(X_train, -2)` to `X_more`, add two more `y_train` to `y_more`, and rerun both cells. (Training takes a little longer.)
+
+*Your answer:* ...
+=== md
+## Try more
+Maybe a bigger network would cope with moved digits on its own, without augmentation. Predict, then change `(32,)` to `(128,)` in the cell below and run it.
+
+*Your answer:* ...
+=== code
+big = MLPClassifier(hidden_layer_sizes=(32,), learning_rate_init=0.01, max_iter=300, random_state=0).fit(X_train, y_train)
+print(f"not moved: {big.score(X_test, y_test):.2f}, moved 1 pixel: {big.score(shift(X_test, 1), y_test):.2f}")
+=== md
+## 4. Explain
+Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why did a 1-pixel move fool the network? Why did augmentation fix 1-pixel moves but not 2-pixel ones? If you were building a recognizer for photos taken by real people, what kinds of augmentation would you add?
+
+*What happened:* ...

@@ -1,0 +1,219 @@
+=== md
+# Module 08 lab: teaching computers to see
+To a computer, a picture is just a grid of numbers. In this lab you turn images of handwritten digits into numbers, build a simple recognizer with no training at all, train a neural network that does better, and then test it on a digit you draw yourself.
+**Time:** about 80 minutes. **You'll practice:** reading images as numbers, measuring how alike two images are, training a network on images, and finding where a model breaks.
+=== md
+## 1. A picture is a grid of numbers
+scikit-learn comes with 1,797 small images of handwritten digits, each 8 pixels wide and 8 pixels tall. Every pixel is a number from 0 (blank) to 16 (full ink). Here's the first one, as numbers and as a picture.
+=== code
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_digits
+
+digits = load_digits()
+print(digits.images[0])
+print("label:", digits.target[0])
+
+fig, ax = plt.subplots(figsize=(3, 3))
+ax.imshow(digits.images[0], cmap="gray_r")
+ax.set_title(f"label: {digits.target[0]}")
+ax.axis("off")
+plt.show()
+=== md
+Find the zero in the numbers: the big values make a ring, and the middle is low. The picture and the grid hold exactly the same information.
+=== try
+Change `[0]` to `[1]` in all three places in the cell above, then try a few other positions. Before each one, look at the grid of numbers and guess the digit, then check the picture.
+
+*Your answer:* ...
+=== md
+## 2. Your turn: flatten an image
+The models you've used so far take one row of numbers per example, like one row per penguin. So we lay the 8 rows of pixels end to end: first the whole top row, then the second row, and so on, giving 64 numbers. This is called **flattening**.
+=== task
+# your code here
+def flatten(image):
+    pixels = []
+    for row in image:
+        pass  # add each value in this row to pixels
+    return pixels
+=== solution
+def flatten(image):
+    pixels = []
+    for row in image:
+        for value in row:
+            pixels.append(value)
+    return pixels
+=== code
+bp.check_flatten(flatten)
+=== md
+scikit-learn has already flattened every image for us: `digits.data` has one row of 64 numbers per image. We divide by 16 so every pixel is between 0 and 1, for the same reason you standardised measurements in Module 02. Then we split off a test set, as always.
+=== code
+from sklearn.model_selection import train_test_split
+
+X = digits.data / 16
+y = digits.target
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)
+print(len(X_train), "training images and", len(X_test), "test images, each", X_train.shape[1], "numbers long")
+=== md
+## 3. What does an average 3 look like?
+Take every 3 in the training set and average them, pixel by pixel. Do the same for every digit. Each average is a blurry "typical" version of that digit.
+=== code
+averages = np.array([X_train[y_train == d].mean(axis=0) for d in range(10)])
+
+fig, axes = plt.subplots(1, 10, figsize=(15, 2))
+for d, ax in enumerate(axes):
+    ax.imshow(averages[d].reshape(8, 8), cmap="gray_r")
+    ax.set_title(str(d))
+    ax.axis("off")
+plt.show()
+=== md
+`.reshape(8, 8)` is the opposite of flattening: it folds 64 numbers back into an 8 by 8 grid so we can draw it.
+## 4. Your turn: the closest average
+Here's a recognizer with no training loop at all: compare a new image with each of the 10 averages, and guess the digit whose average is closest. For the distance, use the same one as Module 02: subtract, square, and add up. With numpy that's `((pixels - avg) ** 2).sum()`.
+=== task
+# your code here
+def closest_average(pixels, averages):
+    distances = []
+    for avg in averages:
+        distances.append(None)  # 1. the distance from pixels to this average
+    return None  # 2. the position of the smallest distance: np.argmin(distances)
+=== solution
+def closest_average(pixels, averages):
+    distances = []
+    for avg in averages:
+        distances.append(((pixels - avg) ** 2).sum())
+    return int(np.argmin(distances))
+=== code
+bp.check_closest(closest_average)
+=== md
+Now use it on every test image and count how many it gets right.
+=== code
+guesses = np.array([closest_average(img, averages) for img in X_test])
+print(f"closest average, test accuracy: {(guesses == y_test).mean():.2f}")
+=== md
+About 9 out of 10, from nothing more than averages and a distance. But some digits are written in very different ways, and an average can only capture one way.
+=== try
+Which digits does it miss most? Predict first, then run the cell below. Can you think of a reason those digits are hard for this method?
+
+*Your answer:* ...
+--- code
+for d in range(10):
+    print(d, f"{(guesses[y_test == d] == d).mean():.2f}")
+=== md
+## 5. Train a network
+Now the network from Module 07, given all 64 pixels as inputs and 10 outputs, one per digit. It has one hidden layer of 32 neurons. As in Module 07, the first line hides a warning that appears when training stops before it has fully settled.
+=== code
+import warnings
+from sklearn.exceptions import ConvergenceWarning
+from sklearn.neural_network import MLPClassifier
+warnings.filterwarnings("ignore", category=ConvergenceWarning)
+
+net = MLPClassifier(hidden_layer_sizes=(32,), learning_rate_init=0.01, max_iter=300, random_state=0)
+net.fit(X_train, y_train)
+print(f"network, test accuracy: {net.score(X_test, y_test):.2f}")
+=== md
+The averages could only learn one picture of each digit. The network's 32 hidden neurons can each learn to spot a different part, like a loop at the top or a stroke on the left, and combine them.
+=== try
+How many hidden neurons does it need? Predict the test accuracy with 4, 8, 16 and 64, then run it.
+
+*Your answer:* ...
+--- code
+for n in [4, 8, 16, 64]:
+    m = MLPClassifier(hidden_layer_sizes=(n,), learning_rate_init=0.01, max_iter=300, random_state=0).fit(X_train, y_train)
+    print(f"{n:>2} neurons: test accuracy {m.score(X_test, y_test):.2f}")
+=== md
+## 6. Where it goes wrong
+Accuracy is one number. Looking at the actual mistakes tells you much more. Here are the test images the network got wrong.
+=== code
+preds = net.predict(X_test)
+wrong = np.where(preds != y_test)[0]
+print(f"{len(wrong)} wrong out of {len(y_test)}")
+
+fig, axes = plt.subplots(1, len(wrong), figsize=(1.2 * len(wrong), 2))
+for ax, i in zip(axes, wrong):
+    ax.imshow(X_test[i].reshape(8, 8), cmap="gray_r")
+    ax.set_title(f"said {preds[i]}\nreally {y_test[i]}", fontsize=9)
+    ax.axis("off")
+plt.show()
+=== try
+Look at each mistake. Would you have got it right? Are any of them hard even for a person?
+
+*Your answer:* ...
+=== md
+## 7. Your turn: draw a digit
+Now test it on a digit nobody has seen: yours. You'll draw it as text, 8 rows of 8 characters, with `#` for ink and `.` for blank. Write `drawing_to_pixels` to turn a drawing into 64 numbers: 1 for every `#` and 0 for every `.`, row by row.
+`drawing.split()` breaks the text into its 8 rows and skips the line breaks.
+=== task
+# your code here
+def drawing_to_pixels(drawing):
+    pixels = []
+    for row in drawing.split():
+        for ch in row:
+            pixels.append(None)  # 1 for "#", 0 for "."
+    return pixels
+=== solution
+def drawing_to_pixels(drawing):
+    pixels = []
+    for row in drawing.split():
+        for ch in row:
+            pixels.append(1 if ch == "#" else 0)
+    return pixels
+=== code
+bp.check_drawing(drawing_to_pixels)
+=== md
+Here's a 2. Run the cell to see what the network thinks. `predict_proba` gives its confidence in each of the 10 digits, and they add up to 1.
+=== code
+drawing = """
+..####..
+.#....#.
+......#.
+.....#..
+....#...
+...#....
+..#.....
+.######.
+"""
+
+def show_guess(drawing):
+    pixels = np.array(drawing_to_pixels(drawing))
+    probs = net.predict_proba([pixels])[0]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9, 3.5), gridspec_kw={"width_ratios": [1, 2]})
+    a.imshow(pixels.reshape(8, 8), cmap="gray_r")
+    a.set_title("your drawing")
+    a.axis("off")
+    b.bar(range(10), probs)
+    b.set_xticks(range(10))
+    b.set_ylim(0, 1)
+    b.set_xlabel("digit")
+    b.set_ylabel("confidence")
+    b.set_title(f"the network says {probs.argmax()} ({probs.max():.0%} sure)")
+    plt.show()
+    return fig
+
+fig = show_guess(drawing)
+=== try
+Change the drawing to a different digit: keep 8 rows of 8 characters, and use the whole box like the training digits do. Does the network read it? Try a 7, a 1 and a 5. Then draw a letter, like an A. What does it say, and how sure is it?
+
+*Your answer:* ...
+=== md
+When you draw a letter, the network still names a digit, and it can be very sure about it. It only knows the 10 answers it was trained on, so it has no way to say "that's not a digit". Every model has this limit: it can only choose among the answers it has seen, and a high confidence doesn't mean it's right.
+## You built this
+Your own digit and the network's reading of it. Draw the digit you want to keep in the cell below, run it, and click the **Download** link under the chart to save it.
+=== code
+my_digit = """
+.######.
+......#.
+.....#..
+....#...
+...#....
+...#....
+...#....
+...#....
+"""
+fig = show_guess(my_digit)
+bp.save_figure(fig, "m08_digit.png")
+=== md
+## Recap
+- To a computer, an image is a grid of numbers. **Flattening** lays the rows end to end so a model gets one row of numbers per image.
+- A recognizer with no training, the **closest average**, already reads about 9 digits in 10.
+- A neural network with one hidden layer reads about 97 in 100, because its neurons can each learn a different part of a digit.
+- Look at the mistakes, not just the score. And a model can only pick among the answers it was trained on, even when it's very sure.
