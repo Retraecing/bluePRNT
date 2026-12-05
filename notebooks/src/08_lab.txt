@@ -85,8 +85,11 @@ def closest_average(pixels, averages):
 === code
 bp.check_closest(closest_average)
 === md
-Now use it on every test image and count how many it gets right.
+Whatever you got above, the next cell defines the standard `closest_average`, so everyone carries on with a working one. Then it guesses every test image and counts how many it gets right.
 === code
+def closest_average(pixels, averages):
+    return int(np.argmin(((averages - pixels) ** 2).sum(axis=1)))
+
 guesses = np.array([closest_average(img, averages) for img in X_test])
 print(f"closest average, test accuracy: {(guesses == y_test).mean():.2f}")
 === md
@@ -160,8 +163,11 @@ def drawing_to_pixels(drawing):
 === code
 bp.check_drawing(drawing_to_pixels)
 === md
-Here's a 2. Run the cell to see what the network thinks. `predict_proba` gives its confidence in each of the 10 digits, and they add up to 1.
+The next cell defines the standard `drawing_to_pixels`, so the rest of the lab works whatever you got above. Here's a 2. Run the cell to see what the network thinks. `predict_proba` gives its confidence in each of the 10 digits, and they add up to 1.
 === code
+def drawing_to_pixels(drawing):
+    return [1 if ch == "#" else 0 for row in drawing.split() for ch in row]
+
 drawing = """
 ..####..
 .#....#.
