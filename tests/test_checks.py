@@ -366,3 +366,45 @@ def test_save_text(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     bp.save_text("# card", "c.md")
     assert (tmp_path / "c.md").read_text(encoding="utf-8") == "# card"
+
+
+def test_module_10(capsys):
+    from collections import Counter
+
+    def pairs(name):
+        s = "." + name + "."
+        return [(s[i], s[i + 1]) for i in range(len(s) - 1)]
+    assert ok(capsys, bp.check_pairs, pairs)
+    assert "start or end" in hint(capsys, bp.check_pairs, lambda n: [(n[i], n[i + 1]) for i in range(len(n) - 1)])
+    assert "None" in hint(capsys, bp.check_pairs, lambda n: [None] * (len(n) + 1))
+
+    assert ok(capsys, bp.check_next_probs, lambda c: {k: v / sum(c.values()) for k, v in c.items()})
+    assert "counts" in hint(capsys, bp.check_next_probs, lambda c: dict(c))
+
+    def make_name(pick_next):
+        name, letter = "", "."
+        while True:
+            letter = pick_next(letter)
+            if letter == ".":
+                return name
+            name = name + letter
+    assert ok(capsys, bp.check_make_name, make_name)
+
+    def with_dot(pick_next):
+        name, letter = "", "."
+        while True:
+            letter = pick_next(letter)
+            name = name + letter
+            if letter == ".":
+                return name
+    assert "stop" in hint(capsys, bp.check_make_name, with_dot)
+    assert len(bp.load_names()) == 828 and Counter(bp.load_names()).most_common(1)[0][1] == 1
+
+
+def test_make_name_never_stops(capsys):
+    def forever(pick_next):
+        name, letter = "", "."
+        while True:
+            letter = pick_next(letter)
+            name = name + letter
+    assert "never stopped" in hint(capsys, bp.check_make_name, forever)

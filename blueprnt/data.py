@@ -19,3 +19,8 @@ def make_line_data(n=40, seed=0):
     rng = np.random.default_rng(seed)
     x = np.sort(rng.uniform(0, 10, n))
     return x, 3 * x + 4 + rng.normal(0, 2, n)
+
+
+def load_names():
+    # 828 common first names, one per line, lowercase a-z. a list written for this course (names aren't copyrightable)
+    return (files("blueprnt") / "data" / "names.txt").read_text(encoding="utf-8").split()

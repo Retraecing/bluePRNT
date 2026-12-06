@@ -15,6 +15,7 @@ __all__ = [
     "check_relu", "check_neuron", "check_band_net", "check_n_params",
     "check_flatten", "check_closest", "check_drawing",
     "check_shares", "check_group_accuracy", "check_worst_group", "check_card",
+    "check_pairs", "check_next_probs", "check_make_name",
 ]
 
 
@@ -795,3 +796,69 @@ def check_card(card):
         if field != "name" and len(v.split()) < 3:
             return _hint(f"{field!r} is very short. write a full phrase, so someone who's never seen the data understands it.")
     return _ok("every field is filled in. a dataset card like this is how real datasets tell people what they can and can't be trusted for.")
+
+
+# --- module 10 ---
+
+def check_pairs(fn):
+    for name, want in (("emma", [(".", "e"), ("e", "m"), ("m", "m"), ("m", "a"), ("a", ".")]), ("al", [(".", "a"), ("a", "l"), ("l", ".")])):
+        got, err = _call(fn, name)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if got is None:
+            return _hint("pairs gave back None. end it with return result.")
+        got = [tuple(p) if isinstance(p, (list, tuple)) else p for p in got]
+        if None in got:
+            return _hint("some pairs are still None. append (s[i], s[i + 1]): a letter and the one after it.")
+        if got == want[1:-1] or got == want[:-1] or got == want[1:]:
+            return _hint('the start or end pair is missing. the "." before and after the name count too: they mark where a name starts and stops.')
+        if got != want:
+            return _hint(f'pairs("{name}") should be {want}.')
+    return _ok("every letter, paired with the one after it. that's all the model will learn from.")
+
+
+def check_next_probs(fn):
+    from collections import Counter
+    for counts, want in ((Counter({"a": 3, "b": 1}), {"a": 0.75, "b": 0.25}), (Counter({"u": 6}), {"u": 1.0})):
+        got, err = _call(fn, counts)
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if not isinstance(got, dict):
+            return _hint("next_probs should give back a dictionary, like {\"a\": 0.75, \"b\": 0.25}. end it with return result.")
+        if set(got) != set(want):
+            return _hint(f"expected one entry per letter, {sorted(want)}, but got {sorted(got)}.")
+        if all(_close(got[k], counts[k]) for k in want) and len(want) > 1:
+            return _hint("those are still counts. divide each one by the total of all the counts.")
+        for k, v in want.items():
+            if not _close(got[k], v):
+                return _hint(f"for {dict(counts)}, {k!r} should be {v}: its count divided by the total, {sum(counts.values())}.")
+    return _ok("counts became probabilities, and they add up to 1.")
+
+
+def check_make_name(fn):
+    class _NeverStopped(Exception):
+        pass
+
+    def model(rules):
+        calls = []
+
+        def pick(letter):
+            calls.append(letter)
+            if len(calls) > 50:  # a loop that ignores "." would run forever
+                raise _NeverStopped()
+            return rules[letter]
+        return pick
+
+    for rules, want in (({".": "a", "a": "b", "b": "."}, "ab"), ({".": "."}, "")):
+        got, err = _call(fn, model(rules))
+        if err and err.startswith("_NeverStopped"):
+            return _hint('your loop never stopped. when the picked letter is ".", return name.')
+        if err:
+            return _hint(f"your function crashed: {err}")
+        if got is None:
+            return _hint("make_name gave back None. add each letter to the end of name: name = name + letter.")
+        if isinstance(got, str) and "." in got:
+            return _hint('the "." got into the name. it means "stop", so return the name as soon as you pick one.')
+        if got != want:
+            return _hint(f"with a model that always picks a, then b, then stop, the name should be {want!r}, but yours gave {got!r}.")
+    return _ok("pick a letter, add it, repeat until stop. a chatbot writes with exactly this loop, just with word pieces.")
