@@ -378,7 +378,7 @@ fieldset.handin { border: 0; margin: 0 0 0.4rem; padding: 0; display: grid; gap:
 fieldset.handin legend { font-family: var(--bp-mono); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--bp-ink-2); margin-bottom: 0.6rem; padding: 0; }
 .schedule-tool { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; }
 .schedule-tool label, .cert-label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 500; }
-.schedule-tool input[type=date], .cert-label input[type=text] { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--bp-rule); border-radius: 3px; background: var(--bp-sheet); color: inherit; }
+.schedule-tool input[type=date], .cert-label input[type=text] { font: inherit; padding: 0.5rem 0.75rem; border: 1px solid var(--bp-rule); border-radius: 3px; background: var(--bp-sheet); color: inherit; }
 .wk-date { display: block; font-family: var(--bp-mono); font-size: 0.75rem; color: var(--bp-cobalt); }
 .wk-date:empty { display: none; }
 .certificate, .portfolio-sheet { max-width: 46rem; margin: 1.5rem 0; padding: 2.5rem 2.75rem; border: 1px solid var(--bp-ink); outline: 1px solid var(--bp-rule); outline-offset: 5px; background: var(--bp-sheet); }
@@ -389,7 +389,7 @@ fieldset.handin legend { font-family: var(--bp-mono); font-size: 0.74rem; letter
 .cert-name { font-size: 1.7rem; font-weight: 600; border-bottom: 1px solid var(--bp-ink); padding-bottom: 0.2rem; margin: 0.25rem 0 1.25rem; min-height: 2.6rem; }
 .cert-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem; }
 .cert-sign { display: inline-block; width: 100%; border-bottom: 1px solid var(--bp-ink); }
-.cert-small { font-family: var(--bp-mono); font-size: 0.72rem; color: var(--bp-ink-2); }
+.cert-small { font-family: var(--bp-mono); font-size: 0.8rem; color: var(--bp-ink-2); }
 .cert-honest { margin-top: 2rem; }
 .portfolio-name { color: var(--bp-ink); text-transform: none; letter-spacing: 0; margin-left: 0.5rem; }
 .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.25rem; }
