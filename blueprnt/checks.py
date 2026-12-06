@@ -16,6 +16,7 @@ __all__ = [
     "check_flatten", "check_closest", "check_drawing",
     "check_shares", "check_group_accuracy", "check_worst_group", "check_card",
     "check_pairs", "check_next_probs", "check_make_name",
+    "check_plan", "check_tried", "check_test", "check_verdict",
 ]
 
 
@@ -862,3 +863,75 @@ def check_make_name(fn):
         if got != want:
             return _hint(f"with a model that always picks a, then b, then stop, the name should be {want!r}, but yours gave {got!r}.")
     return _ok("pick a letter, add it, repeat until stop. a chatbot writes with exactly this loop, just with word pieces.")
+
+
+# --- final project: these only confirm results exist and add up. they can't judge how good the thinking is ---
+
+PLAN_FIELDS = ["client", "question", "prediction", "rule"]
+PROJECT_CARD_FIELDS = ["name", "trained_on", "works_worst_for", "verdict", "why"]
+VERDICTS = ["use it", "don't use it", "use it only for some groups"]
+
+
+def _filled(d, fields, what, exempt=()):
+    # ret a hint msg for the first empty/missing field, else None
+    if not isinstance(d, dict):
+        return f"{what} should be the dictionary from the cell, with your answers in its quotes."
+    for field in fields:
+        if field not in d:
+            return f"{what} has lost its {field!r} line. copy it back from the cell above."
+        v = d[field]
+        if not isinstance(v, str) or "..." in v or not v.strip():
+            return f"{field!r} isn't filled in yet. replace the ... with your answer."
+        if field not in exempt and len(v.split()) < 3:
+            return f"{field!r} is very short. write a full phrase, so someone who's never seen your notebook understands it."
+    return None
+
+
+def check_plan(plan):
+    if msg := _filled(plan, PLAN_FIELDS, "plan"):
+        return _hint(msg)
+    m = plan.get("min_score")
+    if isinstance(m, bool) or not isinstance(m, (int, float)) or not 0 < m <= 1:
+        return _hint("min_score should be a number between 0 and 1, like 0.85: the lowest score you'd accept for every group.")
+    return _ok(f"your rule is written down before you've seen a single score: every group needs at least {m}. no moving the goalposts later.")
+
+
+def check_tried(tried, chosen):
+    if not isinstance(tried, dict):
+        return _hint("tried should be a dictionary: a short description of each model, and its validation score.")
+    for k, v in tried.items():
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v <= 1:
+            return _hint(f"the score for {k!r} should be a number from 0 to 1. use score_on_validation(...) to get it.")
+    if len(tried) < 3:
+        return _hint(f"you've tried {len(tried)} so far. try at least 3 different models or settings, so your choice is a real choice.")
+    if chosen not in tried:
+        return _hint("chosen should be one of the descriptions in tried, copied exactly, quotes and all.")
+    best = max(tried, key=tried.get)
+    note = "" if chosen == best else f" it isn't the best on validation ({best!r} is), so say why in your card."
+    return _ok(f"{len(tried)} tried, all scored on validation, none on the test set.{note}")
+
+
+def check_test(test_looks):
+    if not isinstance(test_looks, int) or test_looks < 1:
+        return _hint("run the test cell above first. it counts its own runs in test_looks.")
+    if test_looks == 1:
+        return _ok("one look at the test set. that's an honest test.")
+    return _ok(f"you looked at the test set {test_looks} times. that's fine to admit: put it in your card, because each extra look makes the score a little less trustworthy.")
+
+
+def check_verdict(card, group_scores, plan):
+    if msg := _filled(card, PROJECT_CARD_FIELDS, "card", exempt=("name", "verdict")):
+        return _hint(msg)
+    verdict = card["verdict"].strip().lower().replace("’", "'")
+    if verdict not in VERDICTS:
+        return _hint(f"verdict should be one of: {', '.join(repr(v) for v in VERDICTS)}.")
+    if not isinstance(group_scores, dict) or not group_scores:
+        return _hint("group_scores is empty. run the group cell above first.")
+    m = plan.get("min_score", 0) if isinstance(plan, dict) else 0
+    passed = [g for g, s in group_scores.items() if s >= m]
+    if verdict == "use it" and len(passed) < len(group_scores):
+        failed = ", ".join(str(g) for g in group_scores if g not in passed)
+        return _hint(f"your rule needs at least {m} for every group, and {failed} is below it. you set the rule before testing so it can't bend: change the verdict, and say in 'why' what would fix the model.")
+    if verdict == "use it only for some groups" and not passed:
+        return _hint(f"no group reaches your rule of {m}, so there's no group to use it for.")
+    return _ok("your verdict follows from your own rule and your test. that's a decision backed by evidence.")

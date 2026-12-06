@@ -408,3 +408,55 @@ def test_make_name_never_stops(capsys):
             letter = pick_next(letter)
             name = name + letter
     assert "never stopped" in hint(capsys, bp.check_make_name, forever)
+
+
+PLAN = {"client": "a penguin field team", "question": "can size tell sex apart", "prediction": "about 0.85 overall",
+        "rule": "at least 0.8 for every species", "min_score": 0.8}
+CARD = {"name": "Sexer", "trained_on": "186 penguins, three islands", "works_worst_for": "Adelie, at 0.70",
+        "verdict": "use it only for some groups", "why": "Adelie is below my rule of 0.8"}
+
+
+def test_plan(capsys):
+    assert ok(capsys, bp.check_plan, PLAN)
+    assert "filled" in hint(capsys, bp.check_plan, {**PLAN, "rule": "..."})
+    assert "short" in hint(capsys, bp.check_plan, {**PLAN, "question": "sex?"})
+    assert "between 0 and 1" in hint(capsys, bp.check_plan, {**PLAN, "min_score": 85})
+    assert "lost" in hint(capsys, bp.check_plan, {"client": "x y z"})
+
+
+def test_tried(capsys):
+    t = {"a": 0.7, "b": 0.8, "c": 0.75}
+    bp.check_tried(t, "a")
+    assert "isn't the best" in capsys.readouterr().out
+    assert ok(capsys, bp.check_tried, t, "b")
+    assert "at least 3" in hint(capsys, bp.check_tried, {"a": 0.7}, "a")
+    assert "copied exactly" in hint(capsys, bp.check_tried, t, "d")
+    assert "0 to 1" in hint(capsys, bp.check_tried, {**t, "d": 80}, "a")
+
+
+def test_test_looks(capsys):
+    bp.check_test(1)
+    assert "honest" in capsys.readouterr().out
+    assert ok(capsys, bp.check_test, 3)
+    assert "run the test cell" in hint(capsys, bp.check_test, 0)
+
+
+def test_verdict(capsys):
+    g = {"Adelie": 0.7, "Chinstrap": 0.9, "Gentoo": 0.95}
+    assert ok(capsys, bp.check_verdict, CARD, g, PLAN)
+    assert ok(capsys, bp.check_verdict, {**CARD, "verdict": "Don’t use it"}, g, PLAN)
+    assert "Adelie" in hint(capsys, bp.check_verdict, {**CARD, "verdict": "use it"}, g, PLAN)
+    assert ok(capsys, bp.check_verdict, {**CARD, "verdict": "use it"}, {"x": 0.9}, PLAN)
+    assert "no group" in hint(capsys, bp.check_verdict, CARD, {"x": 0.5}, PLAN)
+    assert "one of" in hint(capsys, bp.check_verdict, {**CARD, "verdict": "maybe"}, g, PLAN)
+    assert "filled" in hint(capsys, bp.check_verdict, {**CARD, "why": "..."}, g, PLAN)
+    assert "empty" in hint(capsys, bp.check_verdict, CARD, {}, PLAN)
+
+
+def test_poster(tmp_path, monkeypatch, capsys):
+    import matplotlib
+    matplotlib.use("Agg")
+    monkeypatch.chdir(tmp_path)
+    bp.save_poster(PLAN, CARD, 0.87, 1, {"Adelie": 0.7, "Gentoo": 0.95})
+    bp.save_poster({"client": "..."}, {}, 0.5, 2, {"x": 0.5})  # unfinished cells still draw
+    assert (tmp_path / "project_poster.png").exists()

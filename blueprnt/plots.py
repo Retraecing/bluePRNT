@@ -35,6 +35,51 @@ def save_text(text, filename):
     return _offer(filename, text.encode("utf-8"), "text/markdown")
 
 
+def poster_figure(plan, card, test_score, test_looks, group_scores):
+    # the final project's one-page verdict poster, for a gallery walk. ret fig
+    import matplotlib.pyplot as plt
+    from textwrap import fill
+
+    get = lambda d, k: str(d.get(k, "...")) if isinstance(d, dict) else "..."
+    fig, (left, right) = plt.subplots(1, 2, figsize=(12, 6.5), gridspec_kw={"width_ratios": [1.4, 1]})
+    left.axis("off")
+    left.text(0, 1, get(card, "name"), fontsize=20, weight="bold", va="top", transform=left.transAxes)
+    y = 0.88
+    for label, text in (("For", get(plan, "client")), ("Question", get(plan, "question")), ("My rule, set before testing", get(plan, "rule")),
+                        ("Trained on", get(card, "trained_on")), ("Works worst for", get(card, "works_worst_for")), ("Why", get(card, "why"))):
+        body = fill(text, 62)
+        left.text(0, y, label.upper(), fontsize=8.5, color="#555555", va="top", transform=left.transAxes)
+        left.text(0, y - 0.035, body, fontsize=11, va="top", transform=left.transAxes)
+        y -= 0.11 + 0.045 * body.count("\n")
+    looks = "once" if test_looks == 1 else f"{test_looks} times"
+    left.text(0, 0.02, f"Verdict: {get(card, 'verdict')}", fontsize=16, weight="bold", color=PALETTE[0], transform=left.transAxes)
+    groups = [str(g) for g in group_scores]
+    m = plan.get("min_score") if isinstance(plan, dict) else None
+    m = m if isinstance(m, (int, float)) and not isinstance(m, bool) else None
+    low = [m is not None and s < m for s in group_scores.values()]
+    right.barh(groups, list(group_scores.values()), height=0.6, color=[PALETTE[5] if b else PALETTE[0] for b in low])
+    if m is not None:
+        right.axvline(m, color="#333333", linestyle="--", label=f"my rule: at least {m}")
+        right.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), frameon=False)
+    for i, (s, b) in enumerate(zip(group_scores.values(), low)):  # words too, so colour is never the only cue
+        right.text(s + 0.02, i, f"{s:.2f}" + (" below rule" if b else ""), va="center",
+                   bbox={"facecolor": right.get_facecolor(), "edgecolor": "none", "pad": 1})
+    right.set_xlim(0, 1.35)  # room for the labels past a full bar
+    right.set_xticks([0, 0.2, 0.4, 0.6, 0.8, 1])
+    right.invert_yaxis()
+    right.set_title(f"Test score {test_score:.2f} (test set looked at {looks})\nScore for each group", fontsize=11)
+    fig.tight_layout()
+    return fig
+
+
+def save_poster(plan, card, test_score, test_looks, group_scores, filename="project_poster.png"):
+    import matplotlib.pyplot as plt
+
+    fig = poster_figure(plan, card, test_score, test_looks, group_scores)
+    plt.show()
+    save_figure(fig, filename)
+
+
 def _offer(filename, data, mime):
     import base64
     from html import escape
