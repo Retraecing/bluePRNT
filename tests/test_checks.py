@@ -356,7 +356,7 @@ def test_module_09(capsys):
     assert "key, not the value" in hint(capsys, bp.check_worst_group, lambda acc: min(acc.values()))
     assert "best group" in hint(capsys, bp.check_worst_group, lambda acc: max(acc, key=acc.get))
 
-    card = {f: "a full answer here" for f in bp.checks.CARD_FIELDS}
+    card = {f: "a full answer here" for f in bp.checks.CARD_FIELDS} | {"name": "Palmer penguins"}
     assert ok(capsys, bp.check_card, card)
     assert "isn't filled" in hint(capsys, bp.check_card, {**card, "not_for": "..."})
     assert "short" in hint(capsys, bp.check_card, {**card, "good_for": "sex"})

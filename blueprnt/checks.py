@@ -792,6 +792,6 @@ def check_card(card):
         v = card[field]
         if not isinstance(v, str) or "..." in v or not v.strip():
             return _hint(f"{field!r} isn't filled in yet. replace the ... with your answer.")
-        if len(v.split()) < 3:
+        if field != "name" and len(v.split()) < 3:
             return _hint(f"{field!r} is very short. write a full phrase, so someone who's never seen the data understands it.")
     return _ok("every field is filled in. a dataset card like this is how real datasets tell people what they can and can't be trusted for.")
