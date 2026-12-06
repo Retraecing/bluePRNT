@@ -45,8 +45,7 @@ def _offer(filename, data, mime):
         display(HTML(f'<a download="{escape(filename)}" href="{href}">Download {escape(filename)}</a>'))
     except ImportError:  # plain python: the file is saved, nothing to click
         pass
-    print(f"saved {filename}.")
-    return filename
+    print(f"saved {filename}.")  # no return: a returned name would echo under the cell
 
 
 def _axis_label(name):
