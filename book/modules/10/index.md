@@ -132,7 +132,7 @@ The lab saves a list of names your model invented, new names only and not copies
 <div class="progress-box" data-module="10">
 <label><input type="checkbox"> I finished this module</label>
 <p class="progress-note">This is saved in your browser so you can pick up where you left off. It isn't sent anywhere.</p>
-<p><a class="start-button" href="../../coming-soon.html">See what's coming next</a></p>
+<p><a class="start-button" href="../../project/brief.html">Next: the final project</a></p>
 </div>
 
-How did it go? Let us know with the [anonymous "module finished" form](https://mlblueprnt.org/forms/finished-m10/) (no names, takes about a minute). The final project is being written now.
+How did it go? Let us know with the [anonymous "module finished" form](https://mlblueprnt.org/forms/finished-m10/) (no names, takes about a minute).

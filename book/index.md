@@ -26,7 +26,7 @@ html_theme.sidebar_secondary.remove: true
 
 ## The course
 
-Each module builds on the one before, so it's worth going in order. Modules 00 to 10 are ready now; we're writing the final project. The weeks assume about 2½ hours a week, but there are no deadlines.
+Each module builds on the one before, so it's worth going in order. Every module and the final project are ready. The weeks assume about 2½ hours a week, but there are no deadlines.
 
 <div class="table-scroll">
 <table class="course">
@@ -49,7 +49,7 @@ Each module builds on the one before, so it's worth going in order. Modules 00 t
 <tr><td class="wk">10</td><td><a href="modules/09/index.html"><span class="num">09</span>ML in the Real World</a></td><td>Ask who a dataset leaves out and where a model could do harm, then write a dataset card.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="09"></span></td></tr>
 <tr><td class="wk">11</td><td><a href="modules/10/index.html"><span class="num">10</span>How AI Writes</a></td><td>Learn how chatbots pick the next word by building a tiny text generator that writes one character at a time.</td><td class="st">Ready <span class="t">2½ h</span> <span class="done-mark" data-module="10"></span></td></tr>
 <tr class="stage"><th colspan="4" scope="rowgroup">Your own model</th></tr>
-<tr class="later"><td class="wk">12</td><td><a href="project/brief.html">Final project</a></td><td>Choose a question you care about, build a model to answer it, and report honestly how well it works.</td><td class="st"><span class="soon">Coming soon</span></td></tr>
+<tr><td class="wk">12</td><td><a href="project/brief.html">Final project</a></td><td>Review a model for someone who would use it: set a rule before testing, test it honestly, find who it fails, and decide whether to trust it.</td><td class="st">Ready <span class="t">4 periods</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -158,9 +158,9 @@ modules/10/index
 
 ```{toctree}
 :hidden:
-:caption: Coming soon
+:caption: Your own model
 
-coming-soon
+project/brief
 ```
 
 ```{toctree}

@@ -1,6 +1,6 @@
 # course map from the home table (book/index.md is the one source for stage, week, outcome, status)
 # adds to each module page: a "where am i" breadcrumb, the outcome in the at-a-glance box,
-# and on unwritten modules the outcome + a way back. also fills the coming-soon list.
+# and on unwritten modules the outcome + a way back.
 import re
 from pathlib import Path
 from urllib.parse import unquote
@@ -62,7 +62,7 @@ def first_use():
     seen = {}
     for m in MODS:
         if m["ready"]:
-            src = (Path(__file__).parents[1] / "modules" / m["id"] / "index.md").read_text(encoding="utf-8")
+            src = (Path(__file__).parents[1] / m["href"].replace(".html", ".md")).read_text(encoding="utf-8")
             for text, target in re.findall(r"\{term\}`([^`<]+?)(?:\s*<([^>]+)>)?`", src):
                 seen.setdefault((target or text).strip().lower(), m["id"])
     return seen
@@ -93,6 +93,7 @@ RESULT_ALT = {
     "08": "A handwritten 7 drawn as an 8 by 8 grid of black squares, next to a bar chart of the network's confidence for each digit from 0 to 9. The bar for 7 is tallest at about 0.83, with small bars for 2, 3 and 5, and the title says the network says 7, 83% sure.",
     "09": "A bar chart titled Who does the model work for, with two bars for each species. Trained on two islands, the model scores about 0.82 for Adelie, 0.85 for Chinstrap and 0.47 for Gentoo. Trained on all three islands, it scores about 0.82, 0.80 and 0.86.",
     "10": "A list of twelve made-up names under the title Names my model invented, memory of 3 letters: Rohamza, Amie, Chael, Aler, Kimberto, Suzanna, Dorent, Rendan, Kurtina, Geranthonda, Han and Frey.",
+    "project": "An example verdict poster. On the left: the model's name, who it is for, the question, the rule set before testing (at least 0.8 for every species), what it was trained on, which group it works worst for, and the verdict, use it only for some groups. On the right, a bar chart of the test score for each species, with a dashed line at 0.8: Adelie is below the line and marked below rule, Chinstrap and Gentoo are above it.",
     "04": "Adelie and Chinstrap penguins plotted by bill length and depth, with the area on each side of a slanted boundary line shaded in that species' colour.",
 }
 
@@ -125,20 +126,16 @@ def page(app, pagename, templatename, ctx, doctree):
         if m["ready"]:  # you built this: show what the lab's final chart looks like (scripts/make_figures.py results())
             body = re.sub(r'(<section id="you-built-this">.*?</p>)', lambda x: x[1] + result_fig(m["id"], root), body, count=1, flags=re.S)
         ctx["body"] = body
-    ctx["body"] = re.sub(r"\?path=(\d\d_(?:lab|experiment)\.ipynb)", rf"?path={LABS}/\1", ctx["body"])
+    ctx["body"] = re.sub(r"\?path=((?:\d\d_(?:lab|experiment)|project_\w+)\.ipynb)", rf"?path={LABS}/\1", ctx["body"])
     # try-it: show the console's starter code as a plain block, readable before (or without) starting python
     ctx["body"] = re.sub(r'<div[^>]*?class="jupyterlite_sphinx_iframe_container".*?&code=([^&\']*)',
                          lambda x: static_code(unquote(x[1])) + x[0], ctx["body"], flags=re.S)
     if pagename == "glossary":
         ctx["body"] = glossary(ctx["body"])
-    if pagename == "coming-soon":
-        items = "".join(f'<li><a href="{root}{m["href"]}">{(m["id"] + " ") if m["id"] != "project" else ""}{m["title"]}</a>'
-                        f' <span class="stage-name">{m["stage"]}</span><br>{m["outcome"]}</li>' for m in MODS if not m["ready"])
-        ctx["body"] = ctx["body"].replace('<div class="upcoming"></div>', f'<ol class="upcoming">{items}</ol>')
 
 
 def setup(app):
     app.connect("html-page-context", page)
     # these pages are built from other files (home table, lesson sources), so never trust the incremental cache
-    app.connect("env-get-outdated", lambda *a: ["glossary", "coming-soon", *(m["href"][:-5] for m in MODS)])
+    app.connect("env-get-outdated", lambda *a: ["glossary", *(m["href"][:-5] for m in MODS)])
     return {"parallel_read_safe": True}

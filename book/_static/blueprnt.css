@@ -255,12 +255,6 @@ nav.az { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin: 1rem 0 2re
   border-bottom: 1px solid var(--bp-rule); font-family: var(--bp-mono); font-size: 0.95rem; }
 .bd-article p.introduced { margin: 0 0 0.2rem; font-family: var(--bp-mono); font-size: 0.75rem; color: var(--bp-ink-2); }
 
-/* coming soon list */
-ol.upcoming { padding-left: 1.25rem; }
-ol.upcoming li { margin: 0 0 1rem; color: var(--bp-ink-2); }
-ol.upcoming a { font-weight: 600; }
-.stage-name { font-family: var(--bp-mono); font-size: 0.75rem; color: var(--bp-ink-2); margin-left: 0.4rem; }
-
 /* ---------- home: masthead + the curriculum as the centrepiece ---------- */
 .bd-main .bd-content .bd-article-container:has(table.course) { max-width: min(100%, 66rem); }
 .bd-article:has(table.course) > section > h1 { font-family: var(--bp-mono); font-size: 2.6rem; font-weight: 600;
@@ -306,9 +300,6 @@ table.course .num { display: inline-block; min-width: 2.1rem; font-family: var(-
 table.course td:nth-child(3) { grid-column: 1; color: var(--bp-ink-2); max-width: 40rem; margin-top: 0.25rem; padding-left: 2.1rem; }
 table.course td.st { grid-column: 2; grid-row: 1 / span 2; justify-self: end; text-align: right; font-family: var(--bp-mono); font-size: 0.8rem; color: var(--bp-ok); }
 table.course td.st .t { display: block; color: var(--bp-ink-2); }
-table.course tr.later td.st, table.course tr.later td:nth-child(2) a { color: var(--bp-ink-2); }
-table.course tr.later .num { color: var(--bp-ink-2); }
-.soon { font-size: 0.8rem; }
 @media (max-width: 640px) {
   table.course tbody { padding-left: 2.6rem; }
   table.course tbody::before { left: 0.8rem; }

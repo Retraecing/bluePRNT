@@ -19,7 +19,7 @@ extensions = [
     "quiz",
     "course",
 ]
-exclude_patterns = ["_build", "_ext", "jupyter_lite_config.json", "jupyter-lite.json", "**/.ipynb_checkpoints", "_contents", ".labs"]
+exclude_patterns = ["_build", "_ext", "jupyter_lite_config.json", "jupyter-lite.json", "**/.ipynb_checkpoints", "_contents", ".labs", "_snippets"]
 nb_execution_mode = "off"  # notebooks run in ci via nbmake, not at build
 
 myst_enable_extensions = ["colon_fence", "deflist", "attrs_block", "attrs_inline", "substitution", "html_image"]
@@ -64,11 +64,13 @@ replite_prompt_cell_position = "top"  # code box on top, results underneath: sam
 redirects = {
     "start/index": "../index.html",
     "start-here": "placement.html",  # the old start page: the home page does its job now
+    "coming-soon": "project/brief.html",  # every module is written now; old links land on the project
     "project/index": "../project/brief.html",
     "teachers/index": "../teachers.html",
     **{f"m{i:02d}/index": f"../modules/{i:02d}/index.html" for i in range(11)},
     # form links go via these pages so the real urls live only in FORMS
     **{f"forms/finished-m{i:02d}/index": f"{FORMS['finished']}?module={i:02d}" for i in range(11)},
+    "forms/finished-project/index": f"{FORMS['finished']}?module=project",
     "forms/question/index": FORMS["question"],
     "forms/project/index": FORMS["project"],
 }

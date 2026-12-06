@@ -110,7 +110,9 @@ def test_course_map():
         html = (SITE / "modules" / f"{i:02d}" / "index.html").read_text(encoding="utf-8")
         assert f"Module {i:02d} of 11" in html and 'class="goal"' in html and "try-code" in html, i
     nxt = re.search(r'rel="next"[^>]*href="([^"]+)"', (SITE / "modules" / "10" / "index.html").read_text(encoding="utf-8"))
-    assert nxt and nxt[1].endswith("coming-soon.html")  # the chain stops before the unwritten modules
+    assert nxt and nxt[1].endswith("project/brief.html")  # the course ends in the final project
+    proj = (SITE / "project" / "brief.html").read_text(encoding="utf-8")
+    assert "Final project</span>" in proj and 'class="goal"' in proj and "result_mproject.png" in proj
     assert 'class="introduced"' in (SITE / "glossary.html").read_text(encoding="utf-8")
 
 
@@ -122,3 +124,5 @@ def test_lab_links_resolve():
         assert len(paths) == 2, i
         for p in paths:
             assert (SITE / "lite" / "files" / p).exists(), p
+    paths = re.findall(r'lite/notebooks/index\.html\?path=([^"&]+)', (SITE / "project" / "brief.html").read_text(encoding="utf-8"))
+    assert len(paths) == 3 and all((SITE / "lite" / "files" / p).exists() for p in paths), paths

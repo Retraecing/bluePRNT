@@ -425,6 +425,26 @@ def results():
     save(fig, "result_m07.png")
 
 
+def project_result():
+    # an example poster, from the project notebook's starter model (not the best one: students should beat it)
+    from sklearn.model_selection import train_test_split
+    from sklearn.neighbors import KNeighborsClassifier
+    from blueprnt.plots import poster_figure
+    df = bp.load_penguins().dropna()
+    rest, test = train_test_split(df, test_size=0.25, random_state=0, stratify=df["species"])
+    train, _ = train_test_split(rest, test_size=0.25, random_state=0, stratify=rest["species"])
+    f = ["body_mass_g", "flipper_length_mm"]
+    preds = KNeighborsClassifier(5).fit(train[f], train["sex"]).predict(test[f])
+    right = preds == test["sex"]
+    groups = {s: round(float(right[test["species"] == s].mean()), 2) for s in sorted(test["species"].unique())}
+    plan = {"client": "A penguin field team", "question": "Can body mass and flipper length tell a penguin's sex, so the team can skip the blood test?",
+            "rule": "I'd let the team use it only if it's right at least 0.8 of the time for every species.", "min_score": 0.8}
+    card = {"name": "Example: the starter model", "trained_on": f"{len(train)} penguins from three islands, measured 2007 to 2009",
+            "works_worst_for": f"Adelie, at {groups['Adelie']:.2f}", "verdict": "use it only for some groups",
+            "why": "Adelie is below my rule. Chinstrap passes, but with only 17 test penguins, one more mistake would drop it to 0.76."}
+    save(poster_figure(plan, card, right.mean(), 1, groups), "result_mproject.png")
+
+
 if __name__ == "__main__":
-    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, m05_overfit, m06_forest, m07_network, m08_pixels, m08_result, m09_gap, m09_result, m10_model, m10_result, results):
+    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, m05_overfit, m06_forest, m07_network, m08_pixels, m08_result, m09_gap, m09_result, m10_model, m10_result, project_result, results):
         f()

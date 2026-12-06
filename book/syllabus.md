@@ -18,8 +18,8 @@ There's no fixed schedule. Pick a pace that suits you, or ignore the weeks and g
 | 9 (5) | [08 Teaching Computers to See](modules/08/index.md) | A digit recognizer, tested on a digit you draw | Ready <span class="done-mark" data-module="08"></span> |
 | 10 (5) | [09 ML in the Real World](modules/09/index.md) | A dataset card | Ready <span class="done-mark" data-module="09"></span> |
 | 11 (6) | [10 How AI Writes](modules/10/index.md) | A character-level text generator | Ready <span class="done-mark" data-module="10"></span> |
-| 12 (6) | [Final project](project/brief.md) | Your own model, honestly evaluated | Coming soon |
+| 12 (6) | [Final project](project/brief.md) | A model for a real client, honestly tested, with a verdict poster | Ready |
 
-Modules 00 to 10 are ready to go. We're writing the final project now.
+Every module and the final project are ready to go.
 
 <p class="progress-count"></p>
