@@ -105,21 +105,55 @@ document.addEventListener("DOMContentLoaded", () => {
     if (date) date.textContent = new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
   }
 
-  // counts and per-module marks (home + syllabus)
-  const done = p.done.filter((m) => BP_READY.includes(m));
+  // counts (home + syllabus) over the whole program: 11 modules and the project
+  const finished = order.filter((m) => p.done.includes(m));
+  const nextId = order.find((m) => !p.done.includes(m));
   document.querySelectorAll(".progress-count").forEach((el) => {
-    el.textContent = done.length ? `${done.length} of ${BP_READY.length} ready modules finished on this device` : "";
+    el.textContent = finished.length ? `${finished.length} of ${order.length} finished on this device` : "";
+  });
+  document.querySelectorAll(".course-progress").forEach((el) => {
+    el.hidden = !finished.length;
+    el.querySelector(".bar span").style.width = `${(100 * finished.length) / order.length}%`;
   });
   document.querySelectorAll(".done-mark[data-module]").forEach((el) => {
-    if (done.includes(el.dataset.module)) el.textContent = "Done";
+    if (p.done.includes(el.dataset.module)) el.textContent = "Done";
   });
 
-  // sidebar = course map: tick what's done, mark the first ready module not done yet
-  const next = BP_READY.find((m) => !done.includes(m));
+  // home course map: each module's parts, from the hand-in checklist
+  document.querySelectorAll("td.st[data-module]").forEach((td) => {
+    const id = td.dataset.module;
+    const items = (p.items || {})[id] || [];
+    td.querySelectorAll("li[data-part]").forEach((li) => {
+      const on = li.dataset.part === "lab" ? !!(p.codes || {})[id] : items.includes(li.dataset.part);
+      li.classList.toggle("on", on);
+      li.querySelector(".visually-hidden").textContent = on ? ": done" : ": not done";
+    });
+    const row = td.closest("tr");
+    row.classList.toggle("complete", p.done.includes(id));
+    row.classList.toggle("next", id === nextId && !!p.last);
+  });
+
+  // lesson: the lab panel says whether its completion code is in yet
+  const codeStatus = document.querySelector(".assignment.lab .code-status");
+  if (codeStatus && box) {
+    const code = (p.codes || {})[box.dataset.module];
+    codeStatus.innerHTML = code
+      ? `Your completion code is in: <code>${code}</code>`
+      : 'Your completion code isn\'t in yet. The lab\'s last cell prints it; paste it in <a href="#hand-in-this-module">Hand in this module</a>.';
+    codeStatus.classList.toggle("ok", !!code);
+  }
+
+  // sidebar = course map: progress on top, tick what's done, mark what's next
+  const side = document.querySelector(".bd-sidebar-primary nav.bd-docs-nav");
+  if (side && finished.length) {
+    side.insertAdjacentHTML("beforebegin", `<div class="side-progress"><p>Your progress: ${finished.length} of ${order.length}</p>`
+      + `<div class="bar" aria-hidden="true"><span style="width:${(100 * finished.length) / order.length}%"></span></div></div>`);
+  }
   document.querySelectorAll(".bd-sidebar-primary .toctree-l1 > a").forEach((a) => {
-    const id = a.href.match(/\/modules\/(\d\d)\/index\.html/)?.[1];  // resolved url: the current page's link is "#"
-    if (done.includes(id)) a.insertAdjacentHTML("beforeend", ' <span class="nav-mark done">done</span>');
-    else if (id === next) a.insertAdjacentHTML("beforeend", ' <span class="nav-mark">next</span>');
+    const id = a.href.match(/\/modules\/(\d\d)\/index\.html/)?.[1] || (/\/project\/brief\.html/.test(a.href) ? "project" : null);  // resolved url: the current page's link is "#"
+    if (!id) return;
+    if (p.done.includes(id)) a.insertAdjacentHTML("beforeend", ' <span class="nav-mark done">done</span>');
+    else if (id === nextId) a.insertAdjacentHTML("beforeend", ' <span class="nav-mark">next</span>');
   });
 
   // privacy page: clear everything (shared chromebooks)

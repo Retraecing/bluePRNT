@@ -1,3 +1,7 @@
+---
+orphan: true
+---
+
 # About BluePRNT
 
 BluePRNT is a free, self-paced course in machine learning for high-school students and other beginners. It goes from a first line of Python to training, testing and judging real models, in 11 modules and a final project. Everything runs inside the website, so learners need only a browser.

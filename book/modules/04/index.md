@@ -125,7 +125,7 @@ Logistic regression's score is z = w₁ × bill length + w₂ × bill depth + b,
 
 The lab saves your boundary over every penguin, with the shaded areas showing what the model would guess anywhere on the chart, as `m04_boundary.png`.
 
-### Finished?
+### Hand in this module
 
 <div class="progress-box" data-module="04">
 <label><input type="checkbox"> I finished this module</label>

@@ -103,10 +103,39 @@ REVIEWED = "December 2026"  # shortcut: one date for every module, make it per-m
 # what counts towards finishing (syllabus "Finishing the course"); the checklist ticks are kept by progress.js
 PARTS = ('<p class="parts"><strong>Required:</strong> the lesson, the guided lab and Check yourself. '
          '<strong>Optional:</strong> the experiment, the Challenge and Go deeper.</p>')
-CHECKLIST = ('<fieldset class="handin"><legend>Hand-in checklist: all three finish this module</legend>'
+CHECKLIST = ('<fieldset class="handin"><legend>All three finish this module.</legend>'
              + CODE +
              '<label><input type="checkbox" data-item="built"> I saved the lab and what I built (File &gt; Download, and the image at the end)</label>'
              '<label><input type="checkbox" data-item="quiz" disabled> Check yourself: every answer right (this ticks itself)</label></fieldset>')
+
+
+def marks(mid, time):
+    # home course map: which parts of a module are done on this device (progress.js fills in the states)
+    parts = [("lab", "Lab code"), ("quiz", "Quiz"), ("built", "Saved")] if mid != "project" else [("lab", "Code"), ("handed", "Handed in")]
+    items = "".join(f'<li data-part="{k}">{label}<span class="visually-hidden">: not done</span></li>' for k, label in parts)
+    return f'<td class="st" data-module="{mid}"><span class="t">{time}</span><ul class="marks" aria-label="Your progress">{items}</ul></td>'
+
+
+def assignment(x):
+    # the lab and experiment sections become assignment panels, with their time and what they ask for up top
+    kind, head, body = x[1], x[2], x[3]
+    mins = re.search(r" Allow about (\d+) minutes\.", body)
+    body = body.replace(mins[0], "", 1) if mins else body
+    t = f"about {mins[1]} minutes" if mins else ""
+    meta = (f"Required · {t} · checks your work as you go and ends with your completion code" if kind == "lab"
+            else f"Optional · {t} · predict, run, then explain what happened")
+    status = '<p class="code-status"></p>' if kind == "lab" else ""
+    return f'<section class="assignment {kind}" {head}<p class="assignment-meta">{meta}</p>{body}{status}</section>'
+
+
+def up_next(m, root):
+    i = MODS.index(m)
+    if i + 1 >= len(MODS):
+        return ""
+    n = MODS[i + 1]
+    num = f"{n['id']} " if n["id"] != "project" else ""
+    return (f'<a class="up-next" href="{root}{n["href"]}"><span class="up-next-title">Up next: {num}{n["title"]}</span>'
+            f'<span class="up-next-desc">{n["outcome"]}</span></a>')
 
 
 def result_fig(mid, root):
@@ -139,11 +168,19 @@ def page(app, pagename, templatename, ctx, doctree):
             body = body.replace("</h1>", "</h1>" + goal, 1)
         if m["ready"]:  # you built this: show what the lab's final chart looks like (scripts/make_figures.py results())
             body = re.sub(r'(<section id="you-built-this">.*?</p>)', lambda x: x[1] + result_fig(m["id"], root), body, count=1, flags=re.S)
-        ctx["body"] = body.replace('<label><input type="checkbox"> I finished this module</label>', CHECKLIST.replace("{tag}", m["id"]))
+        body = body.replace('<label><input type="checkbox"> I finished this module</label>', CHECKLIST.replace("{tag}", m["id"]))
+        body = re.sub(r'<section (id="(lab|experiment)-[^"]*">\s*<span[^>]*></span><h3>.*?</h3>)(.*?)</section>',
+                      lambda x: assignment((None, x[2], x[1], x[3])), body, flags=re.S)
+        # the next step leaves the hand-in box and becomes its own card
+        body = re.sub(r'\s*<p><a class="start-button" href="[^"]+">Next: [^<]+</a></p>\s*</div>', lambda x: "</div>" + up_next(m, root), body, count=1)
+        ctx["body"] = body
     ctx["body"] = re.sub(r"\?path=((?:\d\d_(?:lab|experiment)|project_\w+)\.ipynb)", rf"?path={LABS}/\1", ctx["body"])
     # try-it: show the console's starter code as a plain block, readable before (or without) starting python
     ctx["body"] = re.sub(r'<div[^>]*?class="jupyterlite_sphinx_iframe_container".*?&code=([^&\']*)',
                          lambda x: static_code(unquote(x[1])) + x[0], ctx["body"], flags=re.S)
+    if pagename == "index":
+        ctx["body"] = re.sub(r'<td class="st">Ready <span class="t">([^<]+)</span>(?: <span class="done-mark" data-module="(\d\d)"></span>)?</td>',
+                             lambda x: marks(x[2] or "project", x[1]), ctx["body"])
     if pagename == "glossary":
         ctx["body"] = glossary(ctx["body"])
 

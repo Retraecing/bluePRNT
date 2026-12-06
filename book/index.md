@@ -13,7 +13,7 @@ html_theme.sidebar_secondary.remove: true
 <p class="lede">BluePRNT is a complete course in machine learning for beginners. Over 11 modules you write real Python, train real models, and learn to tell when a model is right and when it's fooling you. Everything runs inside this website, so there's nothing to install.</p>
 
 <p class="actions"><a class="start-button" data-continue href="modules/00/index.html">Start learning: Module 00</a> <a class="secondary-link" href="placement.html">Not sure where to begin? Take the 2-minute placement check</a></p>
-<p class="progress-count"></p>
+<div class="course-progress" hidden><p class="progress-count"></p><div class="bar" aria-hidden="true"><span></span></div></div>
 </div>
 
 <dl class="facts">
@@ -172,11 +172,4 @@ certificate
 
 glossary
 troubleshooting
-teachers
-teacher-guide
-verify
-about
-credits
-accessibility
-privacy
 ```

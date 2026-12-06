@@ -1,6 +1,10 @@
+---
+orphan: true
+---
+
 # Teacher Guide (one page)
 
-<p><button type="button" class="print-page reset-progress">Print this page</button></p>
+<p><button type="button" class="print-page quiet-button">Print this page</button></p>
 
 **BluePRNT** is a free machine-learning course for beginners: 11 modules and a final project, about 30 hours in all. Python runs inside the web page. There are no student accounts and no student data. The full details are on the [teachers page](teachers.md).
 

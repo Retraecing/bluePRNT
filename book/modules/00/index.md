@@ -168,7 +168,7 @@ Python has a shortcut for building lists, called a *list comprehension*: `[t * 2
 
 The lab ends by saving your chart as `m00_my_first_chart.png`. Click the **Download** link under that cell to keep it.
 
-### Finished?
+### Hand in this module
 
 <div class="progress-box" data-module="00">
 <label><input type="checkbox"> I finished this module</label>

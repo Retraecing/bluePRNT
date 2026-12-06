@@ -168,10 +168,10 @@ body.bp-hide-sidebar .bd-sidebar-primary { display: none !important; }
 .bd-article section:is(#learn, #do, #check, #wrap-up) > section:first-of-type > h3 { margin-top: 0.5rem; }
 
 /* doing: consoles, labs and experiments sit on the operate surface, full border, no side bars */
-.bd-article section:is(#try-it, [id^="lab-guided"], [id^="experiment-open-ended"]) { background: var(--bp-surface);
+.bd-article section:is([id="try-it"], [id^="lab-guided"], [id^="experiment-open-ended"]) { background: var(--bp-surface);
   border: 1px solid var(--bp-rule); border-radius: 4px; padding: 1.1rem 1.4rem 0.5rem; margin: 1.5rem 0; }
-.bd-article section:is(#try-it, [id^="lab-guided"], [id^="experiment-open-ended"]) > h3 { margin-top: 0.2rem; }
-.bd-article section:is(#try-it, [id^="lab-guided"], [id^="experiment-open-ended"]) div.highlight pre { background: var(--bp-sheet); }
+.bd-article section:is([id="try-it"], [id^="lab-guided"], [id^="experiment-open-ended"]) > h3 { margin-top: 0.2rem; }
+.bd-article section:is([id="try-it"], [id^="lab-guided"], [id^="experiment-open-ended"]) div.highlight pre { background: var(--bp-sheet); }
 .jupyterlite_sphinx_iframe_container { border: 1px solid var(--bp-rule) !important; border-radius: 4px; box-shadow: none !important;
   background: var(--bp-sheet); overflow: hidden; }
 .jupyterlite_sphinx_try_it_button { width: auto !important; height: auto !important; line-height: 1.4 !important;
@@ -232,7 +232,7 @@ details.howto[open] summary { margin-bottom: 0.5rem; }
 .done-mark:not(:empty) { display: inline-block; margin-left: 0.4rem; padding: 0 0.45rem; font-family: var(--bp-mono);
   font-size: 0.7rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--bp-ok);
   border-radius: 3px; color: var(--bp-ok); }
-.reset-progress { padding: 0.5rem 1rem; border: 1px solid var(--bp-rule); border-radius: 3px; background: var(--bp-surface); color: inherit; cursor: pointer; }
+.reset-progress, .quiet-button { padding: 0.5rem 1rem; border: 1px solid var(--bp-rule); border-radius: 3px; background: var(--bp-surface); color: inherit; cursor: pointer; }
 
 /* previous / next module: a clear two-way signpost */
 .prev-next-area { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bp-ink); }
@@ -286,7 +286,7 @@ table.course tbody::before { content: ""; position: absolute; left: 1.2rem; top:
 table.course tr.stage th { font-family: var(--bp-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--bp-ink-2); padding: 1.6rem 0 0.4rem; margin-left: -3.25rem; padding-left: 3.25rem; border-bottom: 1px solid var(--bp-hair); text-align: left; }
 table.course tbody tr.stage:first-child th { padding-top: 0.5rem; }
-table.course tr:not(.stage) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 9rem; column-gap: 1.5rem;
+table.course tr:not(.stage) { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 15rem; column-gap: 1.5rem;
   padding: 1rem 0 1.05rem; border-bottom: 1px solid var(--bp-hair); }
 table.course td { padding: 0; border: 0; }
 table.course td.wk { position: absolute; left: -3.25rem; top: 0.9rem; width: 2.4rem; height: 2.4rem; white-space: nowrap; letter-spacing: -0.04em; display: flex; align-items: center; justify-content: center;
@@ -329,7 +329,7 @@ ol.steps strong { display: block; font-weight: 600; }
   .bd-article:has(table.course) > section > h1 { font-size: 2.1rem; }
   .prev-next-area { grid-template-columns: 1fr; }
   .prev-next-area a.right-next { grid-column: 1; }
-  .bd-article section:is(#try-it, [id^="lab-guided"], [id^="experiment-open-ended"]), .bd-article section#you-built-this { padding: 0.9rem 1rem 0.4rem; }
+  .bd-article section:is([id="try-it"], [id^="lab-guided"], [id^="experiment-open-ended"]), .bd-article section#you-built-this { padding: 0.9rem 1rem 0.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -362,7 +362,7 @@ table.course tbody tr:nth-child(6) { --i: 3; } table.course tbody tr:nth-child(7
 table.course tbody tr:nth-child(10) { --i: 6; } table.course tbody tr:nth-child(12) { --i: 7; } table.course tbody tr:nth-child(13) { --i: 8; }
 @media (prefers-reduced-motion: no-preference) {
   table.course tbody::before { transform-origin: top; animation: bp-draw 1.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  table.course tr:not(.stage):not(.later) td.wk { animation: bp-fill 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  table.course tr.complete td.wk { animation: bp-fill 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
   .bd-article .admonition.at-a-glance { animation: bp-settle 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
   .progress-box { transition: border-color 0.35s ease-out, background-color 0.35s ease-out; }
@@ -375,7 +375,7 @@ table.course tbody tr:nth-child(10) { --i: 6; } table.course tbody tr:nth-child(
 /* ---------- course tools: required parts, hand-in checklist, schedule, certificate, portfolio ---------- */
 .bd-article p.parts { font-size: 0.92rem; color: var(--bp-ink-2); }
 fieldset.handin { border: 0; margin: 0 0 0.4rem; padding: 0; display: grid; gap: 0.55rem; }
-fieldset.handin legend { font-family: var(--bp-mono); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--bp-ink-2); margin-bottom: 0.6rem; padding: 0; }
+fieldset.handin legend { font-size: 0.92rem; color: var(--bp-ink-2); margin-bottom: 0.6rem; padding: 0; }
 .schedule-tool { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; }
 .schedule-tool label, .cert-label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 500; }
 .schedule-tool input[type=date], .cert-label input[type=text] { font: inherit; padding: 0.5rem 0.75rem; border: 1px solid var(--bp-rule); border-radius: 3px; background: var(--bp-sheet); color: inherit; }
@@ -398,7 +398,7 @@ fieldset.handin legend { font-family: var(--bp-mono); font-size: 0.74rem; letter
 .portfolio-grid figcaption { font-family: var(--bp-mono); font-size: 0.75rem; color: var(--bp-ink-2); margin-top: 0.3rem; }
 @media print {
   .bd-header, .bd-sidebar-primary, .bd-sidebar-secondary, .bd-footer, .bd-footer-article, .prev-next-area, .header-article, .kicker,
-  .print-page, .schedule-tool, .reset-progress, .headerlink { display: none !important; }
+  .print-page, .schedule-tool, .reset-progress, .quiet-button, .headerlink { display: none !important; }
   .bd-main .bd-content .bd-article-container { max-width: none; }
   /* certificate and portfolio pages print just the sheet */
   .bd-article:has(.certificate) section > :not(.cert-locked), .cert-locked > :not(.certificate),
@@ -416,6 +416,73 @@ fieldset.handin legend { font-family: var(--bp-mono); font-size: 0.74rem; letter
 .code-msg.ok { color: var(--bp-ok); }
 .progress-box input[type=checkbox][disabled] { opacity: 1; }
 .progress-box label:has(input[disabled]) { cursor: default; }
-.prereq:not(:empty) { max-width: 38rem; padding: 0.9rem 1.1rem; margin: 0.5rem 0 1rem; border-left: 3px solid var(--bp-cobalt); background: var(--bp-surface); }
+.prereq:not(:empty) { max-width: 38rem; padding: 0.9rem 1.1rem; margin: 0.5rem 0 1rem; border: 1px solid var(--bp-rule); border-radius: 4px; background: var(--bp-surface); }
 .bd-article p.reviewed { font-family: var(--bp-mono); font-size: 0.78rem; color: var(--bp-ink-2); }
 .verify-table { margin-top: 0.75rem; }
+
+/* ---------- program layout: the course map as a progress map, assignment panels, up next, footer ---------- */
+/* progress bars: one hairline track, cobalt fill. the number beside it says the same thing in words */
+.course-progress { margin-top: 1.5rem; max-width: 26rem; }
+.course-progress .progress-count { margin: 0 0 0.45rem; }
+.bar { height: 6px; border-radius: 3px; background: var(--bp-hair); overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--bp-cobalt); border-radius: inherit; }
+@media (prefers-reduced-motion: no-preference) { .bar span { transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1); } }
+
+/* course map rows: a module's circle fills when it's finished; the next one is ringed */
+table.course tr:not(.stage) td.wk { background: var(--bp-sheet); border-color: var(--bp-rule); color: var(--bp-ink-2); }
+table.course tr.complete td.wk { background: var(--bp-cobalt); border-color: var(--bp-cobalt); color: #fff; }
+table.course tr.next:not(.complete) td.wk { border: 2px solid var(--bp-cobalt); color: var(--bp-cobalt); font-weight: 500; }
+table.course tr.next:not(.complete) td:nth-child(2) a::after { content: "Up next"; margin-left: 0.6rem; padding: 0.05rem 0.45rem; border: 1px solid var(--bp-cobalt);
+  border-radius: 3px; font-family: var(--bp-mono); font-size: 0.75rem; font-weight: 500; color: var(--bp-cobalt); vertical-align: 0.12em; }
+table.course td.st { color: var(--bp-ink-2); }
+table.course td.st .t { margin-bottom: 0.4rem; }
+.marks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 0.7rem; }
+.marks li { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: var(--bp-ink-2); white-space: nowrap; }
+.marks li::before { content: ""; width: 0.8rem; height: 0.8rem; box-sizing: border-box; border: 1.5px solid var(--bp-rule); border-radius: 50%; }
+.marks li.on { color: var(--bp-ink); }
+.marks li.on::before { border: 0; background: var(--bp-cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+@media (max-width: 640px) { .marks { justify-content: flex-start; } table.course td.st { text-align: left; justify-self: start; grid-row: auto; grid-column: 1; padding-left: 2.1rem; margin-top: 0.5rem; } }
+
+/* lab and experiment: the work of the module, set out as assignments rather than a button in the text */
+.bd-article section.assignment { max-width: 44rem; margin: 1.75rem 0; padding: 1.5rem 1.75rem 1.25rem; border: 1px solid var(--bp-rule); border-radius: 4px; background: var(--bp-sheet); }
+.bd-article section.assignment.lab { border-color: var(--bp-cobalt); box-shadow: 0 1px 2px rgba(23, 34, 59, 0.06), 0 6px 18px -8px rgba(23, 34, 59, 0.18); }
+.bd-article section.assignment > h3 { margin-top: 0; }
+.bd-article p.assignment-meta { margin: -0.35rem 0 1rem; font-size: 0.88rem; color: var(--bp-ink-2); }
+.bd-article section.assignment p.lab-note { margin-bottom: 0.5rem; }
+.bd-article p.code-status { margin: 1rem 0 0; padding-top: 0.9rem; border-top: 1px solid var(--bp-hair); font-size: 0.92rem; color: var(--bp-ink-2); }
+.bd-article p.code-status.ok { color: var(--bp-ok); }
+.bd-article p.code-status code { font-size: 0.88rem; }
+
+/* up next: the step after hand-in, named, so the course reads as a sequence */
+a.up-next { display: grid; gap: 0.3rem; max-width: 38rem; margin: 1.25rem 0 1.75rem; padding: 1.1rem 3rem 1.1rem 1.4rem; position: relative;
+  border: 1px solid var(--bp-rule); border-radius: 4px; background: var(--bp-sheet); color: var(--bp-ink); text-decoration: none; }
+a.up-next::after { content: ""; position: absolute; right: 1.4rem; top: 50%; width: 0.6rem; height: 0.6rem; margin-top: -0.3rem;
+  border-top: 2px solid var(--bp-cobalt); border-right: 2px solid var(--bp-cobalt); transform: rotate(45deg); }
+a.up-next:hover { border-color: var(--bp-cobalt); text-decoration: none; }
+a.up-next:focus-visible { outline: 2px solid var(--bp-cobalt); outline-offset: 2px; }
+.up-next-title { font-size: 1.1rem; font-weight: 600; }
+.up-next-desc { color: var(--bp-ink-2); font-size: 0.95rem; }
+@media (prefers-reduced-motion: no-preference) { a.up-next::after { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+  a.up-next:hover::after { transform: translateX(3px) rotate(45deg); } }
+
+/* sidebar: progress on top */
+.side-progress { margin: 0 0 1rem; padding: 0.75rem 0.5rem 0.9rem; border-bottom: 1px solid var(--bp-rule); }
+.side-progress p { margin: 0 0 0.45rem; font-size: 0.85rem; color: var(--bp-ink); }
+
+/* site footer */
+.bd-footer-content { border-top: 1px solid var(--bp-rule); background: var(--bp-surface); }
+.bd-footer-content__inner { display: block; padding-top: 2rem; padding-bottom: 1.5rem; }
+.bp-footer { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem 2.5rem; max-width: 60rem; }
+.bp-footer p { margin: 0 0 0.4rem; font-size: 0.9rem; color: var(--bp-ink-2); max-width: 24rem; }
+.bp-footer .bp-footer-name { font-family: var(--bp-mono); font-weight: 600; font-size: 1rem; color: var(--bp-ink); letter-spacing: -0.02em; }
+.bp-footer .bp-footer-head { font-weight: 600; color: var(--bp-ink); }
+.bp-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.9rem; }
+.bp-footer a { color: var(--bp-ink); text-underline-offset: 0.18em; }
+.bp-footer a:hover { color: var(--bp-cobalt); }
+.bp-footer .bp-footer-small { grid-column: 1 / -1; max-width: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--bp-rule); font-size: 0.82rem; }
+@media (max-width: 720px) { .bp-footer { grid-template-columns: 1fr 1fr; } .bp-footer-about { grid-column: 1 / -1; } }
+/* the experiment is optional: its button steps back so the lab's is the one call to action */
+.bd-article section.assignment.experiment .lab-button { background: transparent; color: var(--bp-cobalt) !important; box-shadow: inset 0 0 0 1px var(--bp-cobalt); }
+.bd-article section.assignment.experiment .lab-button:hover { background: var(--bp-sheet); color: var(--bp-cobalt-2) !important; }
+/* the up next card already names the next module: the theme's own next link would only repeat it */
+.bd-main:has(a.up-next) .prev-next-area a.right-next { display: none; }

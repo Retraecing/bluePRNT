@@ -1,3 +1,7 @@
+---
+orphan: true
+---
+
 # Teachers
 
 BluePRNT is a free, self-paced machine-learning course for high-school students and other beginners. Python runs inside the web page, so students don't install anything or make accounts, and we don't collect any student data: no names, no emails, no logins. You can share it with a class exactly as it is.

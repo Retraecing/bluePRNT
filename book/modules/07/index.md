@@ -126,7 +126,7 @@ Backpropagation is the chain rule from calculus, used over and over. For one neu
 
 The lab saves your network's curved boundary, the shape a straight line could never draw, as `m07_network.png`.
 
-### Finished?
+### Hand in this module
 
 <div class="progress-box" data-module="07">
 <label><input type="checkbox"> I finished this module</label>

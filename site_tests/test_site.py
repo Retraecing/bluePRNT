@@ -153,3 +153,16 @@ def test_course_tools():
     assert 'class="portfolio-files"' in (SITE / "portfolio.html").read_text(encoding="utf-8")
     syl = (SITE / "syllabus.html").read_text(encoding="utf-8")
     assert 'class="start-date"' in syl and 'id="finishing-the-course"' in syl
+
+
+def test_program_layout():
+    # home course map shows each module's parts; lessons set out the lab as an assignment and name what's next; footer on every page
+    home = (SITE / "index.html").read_text(encoding="utf-8")
+    assert home.count('<td class="st" data-module=') == 12 and 'class="course-progress"' in home
+    for i in range(11):
+        html = (SITE / "modules" / f"{i:02d}" / "index.html").read_text(encoding="utf-8")
+        assert 'class="assignment lab"' in html and 'class="assignment experiment"' in html and 'class="code-status"' in html, i
+        assert 'class="up-next"' in html and "Allow about" not in html and "Hand in this module" in html and "Finished?" not in html, i
+        assert 'class="bp-footer"' in html and "accessibility.html" in html, i
+    side = (SITE / "modules" / "00" / "index.html").read_text(encoding="utf-8").split('class="bd-sidebar-primary', 1)[1].split("</nav>", 1)[0]
+    assert "credits.html" not in side and "privacy.html" not in side  # utility pages live in the footer, not the course nav

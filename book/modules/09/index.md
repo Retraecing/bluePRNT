@@ -128,7 +128,7 @@ Dataset cards are based on real proposals from machine-learning researchers: **D
 
 The lab saves your dataset card as `m09_dataset_card.md`, and a chart of each species' accuracy before and after the missing island was added, as `m09_groups.png`.
 
-### Finished?
+### Hand in this module
 
 <div class="progress-box" data-module="09">
 <label><input type="checkbox"> I finished this module</label>

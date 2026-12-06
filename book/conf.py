@@ -38,6 +38,7 @@ html_static_path = ["_static"]
 html_extra_path = ["_extra"]  # 404.html, copied as is to the site root
 html_css_files = ["blueprnt.css"]
 html_js_files = ["quiz.js", "progress.js", "sidebar.js", "tools.js"]
+templates_path = ["_templates"]
 html_context = {"default_mode": "light"}  # one static paper theme; the switch is hidden in css
 html_theme_options = {
     "pygments_light_style": "xcode",  # one code palette on the paper theme: ink text, cobalt keywords
@@ -47,6 +48,7 @@ html_theme_options = {
     "use_fullscreen_button": False,
     "home_page_in_toc": False,  # the logo already links home
     "show_navbar_depth": 1,
+    "footer_content_items": ["bp-footer.html"],  # replaces author + copyright with the site footer
 }
 html_last_updated_fmt = None
 
@@ -56,7 +58,9 @@ jupyterlite_dir = str(Path(__file__).parent)
 # doit db outliving a deleted lite/ -> build skips the pyodide addon (no pyodideUrl, labs open on "No Kernel")
 if not (Path(__file__).parent / "_build" / "html" / "lite").exists():
     (Path(__file__).parent / ".jupyterlite.doit.db").unlink(missing_ok=True)
-from course import LABS, stage_labs  # noqa: E402
+from course import LABS, REVIEWED, stage_labs  # noqa: E402
+
+html_context["reviewed"] = REVIEWED
 
 stage_labs(Path(__file__).parent / ".labs")  # git-ignored; jupyterlite-sphinx wipes _contents itself
 jupyterlite_contents = [f".labs/{LABS}"]  # copied in under its own name; lesson links are rewritten to lite/notebooks/index.html?path=<LABS>/NN_lab.ipynb

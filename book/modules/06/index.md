@@ -127,7 +127,7 @@ Forests aren't the only way to combine trees. **Gradient boosting** grows trees 
 
 The lab saves your penguin decision tree, a model anyone can read and check, as `m06_tree.png`.
 
-### Finished?
+### Hand in this module
 
 <div class="progress-box" data-module="06">
 <label><input type="checkbox"> I finished this module</label>

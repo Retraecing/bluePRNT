@@ -1,3 +1,7 @@
+---
+orphan: true
+---
+
 # Credits and Sources
 
 BluePRNT is built on other people's data, research and open-source work. Thank you to all of them.

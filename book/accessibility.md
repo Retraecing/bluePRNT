@@ -1,3 +1,7 @@
+---
+orphan: true
+---
+
 # Accessibility
 
 We want everyone to be able to learn with BluePRNT. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. The site hasn't been independently audited, so we can't yet say it does.

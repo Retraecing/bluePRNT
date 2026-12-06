@@ -125,10 +125,10 @@ The notebook saves your verdict poster as `project_poster.png`: your question, y
 
 Click **File > Download** to save the finished notebook as a `.ipynb` file, and download your poster from the link under it. Hand both in however your teacher asks, for example on your class's learning platform. Your project stays between you and your teacher: it isn't sent to us.
 
-### Finished?
+### Hand in your project
 
 <div class="progress-box" data-module="project">
-<fieldset class="handin"><legend>Hand-in checklist: both finish the project</legend>
+<fieldset class="handin"><legend>Both finish the project.</legend>
 <div class="code-item"><label>Completion code from the last cell of your project notebook <input type="text" class="code-input" data-item="lab" placeholder="BP-PR-XXXX-XX" autocomplete="off" spellcheck="false" maxlength="20"></label><span class="code-msg" aria-live="polite"></span></div>
 <label><input type="checkbox" data-item="handed"> I handed in my notebook and my poster</label>
 </fieldset>

@@ -132,7 +132,7 @@ This part uses calculus. If you haven't met it yet, skip to the last two sentenc
 
 The lab saves a chart of the line at four moments while it learns (steps 0, 10, 50 and 999) as `m03_line_fit.png`.
 
-### Finished?
+### Hand in this module
 
 <div class="progress-box" data-module="03">
 <label><input type="checkbox"> I finished this module</label>

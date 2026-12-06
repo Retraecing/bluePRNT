@@ -139,7 +139,7 @@ Look at `df.describe()`. The **standard deviation** (`std`) measures how spread 
 
 The lab saves your scatter plot as `m01_penguins.png`. Click the **Download** link under that cell to keep it.
 
-### Finished?
+### Hand in this module
 
 <div class="progress-box" data-module="01">
 <label><input type="checkbox"> I finished this module</label>

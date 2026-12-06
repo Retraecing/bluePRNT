@@ -127,7 +127,7 @@ Counting what follows each short run of letters is called an **n-gram model**, a
 
 The lab saves a list of names your model invented, new names only and not copies, as `m10_names.png`.
 
-### Finished?
+### Hand in this module
 
 <div class="progress-box" data-module="10">
 <label><input type="checkbox"> I finished this module</label>

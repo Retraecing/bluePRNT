@@ -1,3 +1,7 @@
+---
+orphan: true
+---
+
 # Privacy
 
 Lots of people learning with BluePRNT are under 18, so we keep this simple: we collect as little as we possibly can.

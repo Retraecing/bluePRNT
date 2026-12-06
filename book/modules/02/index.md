@@ -133,7 +133,7 @@ kNN measures "similar" with straight-line (Euclidean) distance: the square root 
 
 The lab saves a chart of the model's test guesses, with wrong guesses circled, as `m02_species_guesser.png`.
 
-### Finished?
+### Hand in this module
 
 <div class="progress-box" data-module="02">
 <label><input type="checkbox"> I finished this module</label>

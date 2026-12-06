@@ -124,7 +124,7 @@ One validation set can be lucky too. **Cross-validation** fixes that: split the 
 
 The lab saves your overfitting curve, with the degree the validation set chose marked, as `m05_overfitting.png`.
 
-### Finished?
+### Hand in this module
 
 <div class="progress-box" data-module="05">
 <label><input type="checkbox"> I finished this module</label>

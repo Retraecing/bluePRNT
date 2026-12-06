@@ -134,7 +134,7 @@ The networks for photos are usually **convolutional neural networks**. Instead o
 
 The lab saves a digit you drew yourself, with the network's confidence in each of the 10 digits, as `m08_digit.png`.
 
-### Finished?
+### Hand in this module
 
 <div class="progress-box" data-module="08">
 <label><input type="checkbox"> I finished this module</label>

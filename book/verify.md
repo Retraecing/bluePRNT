@@ -1,3 +1,7 @@
+---
+orphan: true
+---
+
 # Check Completion Codes
 
 For teachers. Every BluePRNT lab ends with a cell that prints a completion code, but only once every check in that lab has passed. Students paste their codes into each lesson's hand-in checklist, and the certificate lists all twelve.
