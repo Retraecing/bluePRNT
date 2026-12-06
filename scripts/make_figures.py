@@ -300,7 +300,54 @@ def m09_result():
     ax.legend(loc="upper center", ncol=2, fontsize=9); save(fig, "result_m09.png")
 
 
-DRAWN_7 =[".######.", "......#.", ".....#..", "....#...", "...#....", "...#....", "...#....", "...#...."]
+def m10_build(n):
+    # the lab's build(n) (notebooks/src/10_lab.txt step 6)
+    from collections import Counter
+    table = {}
+    for name in bp.load_names():
+        s = "." * n + name + "."
+        for i in range(n, len(s)):
+            table.setdefault(s[i - n:i], Counter())[s[i]] += 1
+    return table
+
+
+def m10_model():
+    # left: the 27 x 27 count table; right: what comes after "ja" with a memory of 2
+    one, two = m10_build(1), m10_build(2)
+    letters = list(".abcdefghijklmnopqrstuvwxyz")
+    grid = np.array([[one.get(a, {}).get(b, 0) for b in letters] for a in letters])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(13, 5.2), gridspec_kw={"width_ratios": [1, 1.2]})
+    a.imshow(grid, cmap="Blues"); a.grid(False)
+    a.set_xticks(range(27), letters, fontsize=8); a.set_yticks(range(27), letters, fontsize=8)
+    a.set(xlabel="next letter", ylabel="this letter", title='1. The model: counts of what follows each letter\n("." marks the start and end of a name)')
+    c = two["ja"]; total = sum(c.values()); top = c.most_common(8)
+    b.bar([k if k != "." else "end" for k, _ in top], [v / total for _, v in top])
+    b.set(ylabel="probability", title=f'2. With a memory of 2: what comes after "ja"?\n(from the {total} times "ja" appears in the names)')
+    fig.tight_layout(); save(fig, "m10_model.png")
+
+
+def m10_result():
+    # the lab's "you built this" cell, with invent written inline
+    import random
+    n, table, rng, names = 3, m10_build(3), random.Random(0), set(bp.load_names())
+    new = []
+    while len(new) < 12:
+        name, context = "", "." * n
+        while True:
+            counts = table[context]; letter = rng.choices(list(counts), weights=list(counts.values()))[0]
+            if letter == ".":
+                break
+            name, context = name + letter, (context + letter)[-n:]
+        if name not in names and len(name) > 2:
+            new.append(name.capitalize())
+    fig, ax = plt.subplots(figsize=(6, 4)); ax.axis("off"); ax.set_title(f"Names my model invented (memory of {n} letters)")
+    for i, name in enumerate(new):
+        ax.text(0.05 + 0.33 * (i % 3), 0.85 - 0.22 * (i // 3), name, fontsize=15, family="monospace")
+    save(fig, "result_m10.png")
+    return new
+
+
+DRAWN_7 = [".######.", "......#.", ".....#..", "....#...", "...#....", "...#....", "...#....", "...#...."]
 
 
 def m08_result():
@@ -379,5 +426,5 @@ def results():
 
 
 if __name__ == "__main__":
-    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, m05_overfit, m06_forest, m07_network, m08_pixels, m08_result, m09_gap, m09_result, results):
+    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, m05_overfit, m06_forest, m07_network, m08_pixels, m08_result, m09_gap, m09_result, m10_model, m10_result, results):
         f()

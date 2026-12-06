@@ -16,8 +16,9 @@ BluePRNT is a free, self-paced machine-learning course for high-school students 
 | [07 Build a Brain](modules/07/index.md) | about 2½ hours | A neuron and a tiny network written by hand, then a trained network that draws a curved boundary |
 | [08 Teaching Computers to See](modules/08/index.md) | about 2½ hours | Images as numbers, a digit recognizer from averages, then a network tested on a digit the student draws |
 | [09 ML in the Real World](modules/09/index.md) | about 2½ hours | Who is in a dataset, a model that fails a group its data left out, scoring by group, and a dataset card the student writes |
+| [10 How AI Writes](modules/10/index.md) | about 2½ hours | A language model built from letter counts that invents names, and why more memory leads to copying |
 
-We're writing Module 10 and the final project now. The [syllabus](syllabus.md) shows the whole plan and what's ready.
+We're writing the final project now. The [syllabus](syllabus.md) shows the whole plan and what's ready.
 
 ## Three ways to use it
 
@@ -57,12 +58,12 @@ The ready modules support these CSTA K–12 Computer Science Standards (2017 rev
 | Standard | What it asks | Where |
 |---|---|---|
 | 3A-DA-11 | Create interactive data visualizations to help others understand real-world phenomena | Modules 00, 01 and 04 (charts and the boundary sliders) |
-| 3A-DA-12 | Create computational models of the relationships in data from a phenomenon | Modules 02, 03, 04, 06, 07 and 08 (every model students train) |
+| 3A-DA-12 | Create computational models of the relationships in data from a phenomenon | Modules 02, 03, 04, 06, 07, 08 and 10 (every model students train) |
 | 3B-DA-05 | Use data analysis tools and techniques to identify patterns in data | Modules 01, 02 and 06 |
 | 3B-DA-07 | Evaluate the ability of models to test and refine hypotheses | Modules 02, 05, 06, 08 and 09 (fair tests, validation, overfitting, a model's blind spots) |
 | 3A-IC-25 | Test and refine computational artifacts to reduce bias and equity deficits | Module 09 (scoring a model group by group, and fixing its data) |
 
-The course also follows the third of the [AI4K12 "Five Big Ideas in AI"](https://ai4k12.org/), computers can learn from data, Module 08 touches the first, perception, and Module 09 the fifth, societal impact.
+The course also follows the third of the [AI4K12 "Five Big Ideas in AI"](https://ai4k12.org/), computers can learn from data, Module 08 touches the first, perception, Module 10 the fourth, natural interaction, and Module 09 the fifth, societal impact.
 
 ## Short links for a slide
 

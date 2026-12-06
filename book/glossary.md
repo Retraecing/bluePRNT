@@ -36,6 +36,9 @@ classifier
 column
   One kind of measurement in a table, such as "bill length". Every row has a value for it (or a gap).
 
+context
+  The text a language model looks at when it predicts what comes next. Ours remembers 1 to 5 letters; a chatbot remembers thousands of tokens.
+
 data
   Recorded facts, such as measurements of penguins. Machine learning learns patterns from data.
 
@@ -110,6 +113,9 @@ kernel
 
 label
   The answer the model learns to guess, such as a penguin's species. Labels are usually called `y`.
+
+language model
+  A model that learns, from training text, what tends to come next, and writes by predicting, picking and adding one piece at a time.
 
 leaf
   An end point of a decision tree, where it stops asking questions and gives its answer.
@@ -216,8 +222,14 @@ slope
 split
   One yes/no question in a decision tree, such as "is the flipper longer than 206 mm?". It divides the examples into two groups.
 
+temperature
+  A setting that changes how a language model picks. Low temperature sticks to the most likely choices; high temperature gives unlikely ones more of a chance.
+
 test set
   Examples kept aside and never shown to the model while it learns. Used to check how well it does on new data.
+
+token
+  One piece of text a language model works with: a letter in our model, or a word or part of a word in a chatbot.
 
 train/test split
   Dividing the data into a training set and a test set, usually at random.
