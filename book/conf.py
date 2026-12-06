@@ -52,6 +52,9 @@ html_last_updated_fmt = None
 # --- jupyterlite: self-hosted pyodide + local wheels (scripts/build_lite_assets.py) ---
 jupyterlite_config = "jupyter_lite_config.json"
 jupyterlite_dir = str(Path(__file__).parent)
+# doit db outliving a deleted lite/ -> build skips the pyodide addon (no pyodideUrl, labs open on "No Kernel")
+if not (Path(__file__).parent / "_build" / "html" / "lite").exists():
+    (Path(__file__).parent / ".jupyterlite.doit.db").unlink(missing_ok=True)
 from course import LABS, stage_labs  # noqa: E402
 
 stage_labs(Path(__file__).parent / ".labs")  # git-ignored; jupyterlite-sphinx wipes _contents itself

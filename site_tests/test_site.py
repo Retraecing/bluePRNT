@@ -90,6 +90,17 @@ def test_lite_self_hosted():
     assert list((SITE / "lite" / "pypi").glob("blueprnt-*.whl"))
 
 
+def test_lite_kernel_ready():
+    # no kernel ext (or a notebook asking for another kernel) -> labs open on "Select Kernel: No Kernel"
+    cfg = json.loads((SITE / "lite" / "jupyter-lite.json").read_text())["jupyter-config-data"]
+    ext = {e["name"]: e for e in cfg["federated_extensions"]}["@jupyterlite/pyodide-kernel-extension"]
+    assert (SITE / "lite" / "extensions" / ext["name"] / ext["load"]).exists(), ext
+    nbs = list((SITE / "lite" / "files").glob("*/*.ipynb"))
+    assert nbs
+    for nb in nbs:
+        assert json.loads(nb.read_text(encoding="utf-8"))["metadata"]["kernelspec"]["name"] == cfg["defaultKernelName"], nb
+
+
 def test_quiz_code_rendered():
     # quiz text must not leak raw markdown backticks
     for p in PAGES:
