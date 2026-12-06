@@ -172,6 +172,11 @@ certificate
 
 glossary
 troubleshooting
-privacy
 teachers
+teacher-guide
+verify
+about
+credits
+accessibility
+privacy
 ```

@@ -23,7 +23,8 @@ function updateScore() {
   const n = qs.filter((q) => q.dataset.result === "right").length;
   let out = box.querySelector(".quiz-score");
   if (!out) { out = document.createElement("p"); out.className = "quiz-score"; box.prepend(out); }
-  out.textContent = `Check yourself: ${n} of ${qs.length} right` + (n === qs.length ? ". Nice work." : ". Worth another look before you tick this.");
+  out.textContent = `Check yourself: ${n} of ${qs.length} right` + (n === qs.length ? ". Nice work." : ". Get every one right and the checklist ticks itself.");
+  document.dispatchEvent(new CustomEvent("bp-quiz", { detail: { allRight: n === qs.length } }));  // progress.js ticks the quiz box
 }
 
 // placement check: recommend a track once every question is answered

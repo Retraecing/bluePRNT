@@ -27,6 +27,57 @@ The project is one notebook, in five steps:
 
 The checks in the notebook only confirm that your results exist and add up: that your rule has a number, that you tried three models, that your verdict doesn't break your own rule. They can't tell whether your thinking is good. That's what the rubric below is for.
 
+### Are you ready?
+
+<div class="prereq" data-needs="02 05 09"></div>
+
+The project uses what you learned about test sets (Module 02), validation (Module 05) and scoring by group (Module 09). The mail brief also builds on Module 08, and the names brief on Module 10. You can start without them, but you'll get much more from the project with them. Try these five questions first: if you miss more than one, go back to that module before you start.
+
+```{quiz}
+:explain: The test set is kept away from training so its score shows how the model does on data it has never seen, like the data it will meet for real.
+Why do we keep a test set that the model never sees while it's being built?
+- To make training faster
+- To get an honest score on new data, like the data it will meet for real *
+- Because the model can't use more data
+- To have a backup copy of the data
+```
+
+```{quiz}
+:explain: Choosing between models is part of building one, so it uses the validation set. The test set is kept for one final, honest check.
+You train five models and want to choose the best one. Which set do you score them on?
+- The training set
+- The validation set *
+- The test set
+- Whichever gives the highest score
+```
+
+```{quiz}
+:explain: Always guessing the most common answer already gets 0.49, so a model at 0.51 has learned almost nothing.
+Always guessing the most common answer scores 0.49. Your model scores 0.51. What does that tell you?
+- The model is good: it beats the baseline
+- The model has learned almost nothing beyond guessing *
+- The baseline is broken
+- The test set is too small to say anything
+```
+
+```{quiz}
+:explain: An overall score can hide a group the model fails. Scoring each group on its own is the only way to see it.
+A model scores 0.90 overall. Which question should you ask next?
+- Can it reach 0.95?
+- Which groups is it right for, and which is it wrong for? *
+- Is 0.90 the highest score anyone has reached?
+- How long did it take to train?
+```
+
+```{quiz}
+:explain: A perfect training score with a much lower validation score is the sign of a model memorising its training data instead of learning a pattern.
+A model scores 1.00 on its training data and 0.70 on validation. What's most likely happening?
+- It's working perfectly
+- It's memorising the training data instead of learning a pattern *
+- The validation set has errors
+- It needs more neurons
+```
+
 ## Choose a brief
 
 Each brief has a client, a model that works well for some and worse for others, and real groups to check. Pick the one you'd most like to argue about. Each notebook opens in a new tab.
@@ -77,9 +128,9 @@ Click **File > Download** to save the finished notebook as a `.ipynb` file, and 
 ### Finished?
 
 <div class="progress-box" data-module="project">
-<fieldset class="handin"><legend>Hand-in checklist: tick both to finish the project</legend>
-<label><input type="checkbox" data-item="notebook"> I handed in my finished notebook</label>
-<label><input type="checkbox" data-item="poster"> I handed in my poster</label>
+<fieldset class="handin"><legend>Hand-in checklist: both finish the project</legend>
+<div class="code-item"><label>Completion code from the last cell of your project notebook <input type="text" class="code-input" data-item="lab" placeholder="BP-PR-XXXX-XX" autocomplete="off" spellcheck="false" maxlength="20"></label><span class="code-msg" aria-live="polite"></span></div>
+<label><input type="checkbox" data-item="handed"> I handed in my notebook and my poster</label>
 </fieldset>
 <p class="progress-note">This is saved in your browser only. It isn't sent anywhere.</p>
 <p><a class="start-button" href="../certificate.html">Get your certificate</a> <a class="secondary-link" href="../portfolio.html">or make your portfolio</a></p>

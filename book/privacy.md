@@ -19,7 +19,7 @@ We only use form answers to make the course better, and we only ever publish tot
 
 ## Progress saved on your device
 
-When you tick the hand-in checklist at the end of a module, your browser remembers it, along with the last module you opened. It's kept in your browser's local storage, on your device. It's never sent to us or anyone else, and it isn't a cookie. On a shared computer, you can wipe it here:
+When you complete the hand-in checklist at the end of a module, your browser remembers it, with the module's completion code and the last module you opened. Completion codes are random letters and numbers: they hold nothing about you. It's kept in your browser's local storage, on your device. It's never sent to us or anyone else, and it isn't a cookie. On a shared computer, you can wipe it here:
 
 <p><button type="button" class="reset-progress">Clear my progress on this device</button></p>
 

@@ -19,7 +19,7 @@ extensions = [
     "quiz",
     "course",
 ]
-exclude_patterns = ["_build", "_ext", "jupyter_lite_config.json", "jupyter-lite.json", "**/.ipynb_checkpoints", "_contents", ".labs", "_snippets"]
+exclude_patterns = ["_build", "_ext", "jupyter_lite_config.json", "jupyter-lite.json", "**/.ipynb_checkpoints", "_contents", ".labs", "_snippets", "_extra"]
 nb_execution_mode = "off"  # notebooks run in ci via nbmake, not at build
 
 myst_enable_extensions = ["colon_fence", "deflist", "attrs_block", "attrs_inline", "substitution", "html_image"]
@@ -35,6 +35,7 @@ FORMS = {
 # --- theme ---
 html_theme = "sphinx_book_theme"
 html_static_path = ["_static"]
+html_extra_path = ["_extra"]  # 404.html, copied as is to the site root
 html_css_files = ["blueprnt.css"]
 html_js_files = ["quiz.js", "progress.js", "sidebar.js", "tools.js"]
 html_context = {"default_mode": "light"}  # one static paper theme; the switch is hidden in css
@@ -70,6 +71,7 @@ redirects = {
     "coming-soon": "project/brief.html",  # every module is written now; old links land on the project
     "project/index": "../project/brief.html",
     "teachers/index": "../teachers.html",
+    "verify/index": "../verify.html",
     **{f"m{i:02d}/index": f"../modules/{i:02d}/index.html" for i in range(11)},
     # form links go via these pages so the real urls live only in FORMS
     **{f"forms/finished-m{i:02d}/index": f"{FORMS['finished']}?module={i:02d}" for i in range(11)},

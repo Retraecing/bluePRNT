@@ -22,6 +22,23 @@ document.addEventListener("DOMContentLoaded", () => {
     fast?.addEventListener("change", fill);
   }
 
+  // verify page (teachers): which modules a pasted set of completion codes covers. bpCodeOk is in progress.js
+  const vin = document.querySelector(".verify-input");
+  if (vin) {
+    const out = document.querySelector(".verify-result");
+    document.querySelector(".verify-run").addEventListener("click", () => {
+      const found = [...new Set(vin.value.toUpperCase().match(/BP-[0-9A-Z]{2}-[0-9A-Z]{4}-[0-9A-Z]{2}/g) || [])];
+      if (!found.length) { out.textContent = "No codes found. They look like BP-03-XXXX-XX."; return; }
+      const ok = new Set(found.filter((c) => bpCodeOk(c)).map((c) => c.split("-")[1]));
+      const bad = found.filter((c) => !bpCodeOk(c));
+      const tags = [...BP_READY, "PR"];
+      const rows = tags.map((t) => `<tr><td>${t === "PR" ? "Final project" : "Module " + t}</td><td>${ok.has(t) ? "Genuine code" : "No code"}</td></tr>`).join("");
+      out.innerHTML = `<p><strong>${tags.filter((t) => ok.has(t)).length} of 12</strong> covered by a genuine code.</p>`
+        + (bad.length ? `<p>Not genuine (a typo, or made up): ${bad.join(", ")}</p>` : "")
+        + `<table class="verify-table"><thead><tr><th scope="col">Part</th><th scope="col">Result</th></tr></thead><tbody>${rows}</tbody></table>`;
+    });
+  }
+
   // portfolio: lay out the images the labs saved, straight from the learner's own files
   const files = document.querySelector(".portfolio-files");
   if (files) {

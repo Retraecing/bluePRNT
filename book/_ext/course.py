@@ -98,13 +98,15 @@ RESULT_ALT = {
 }
 
 
+CODE = ('<div class="code-item"><label>Completion code from the last cell of the lab <input type="text" class="code-input" data-item="lab" placeholder="BP-{tag}-XXXX-XX" autocomplete="off" spellcheck="false" maxlength="20"></label><span class="code-msg" aria-live="polite"></span></div>')
+REVIEWED = "December 2026"  # shortcut: one date for every module, make it per-module once they're revised separately
 # what counts towards finishing (syllabus "Finishing the course"); the checklist ticks are kept by progress.js
 PARTS = ('<p class="parts"><strong>Required:</strong> the lesson, the guided lab and Check yourself. '
          '<strong>Optional:</strong> the experiment, the Challenge and Go deeper.</p>')
-CHECKLIST = ('<fieldset class="handin"><legend>Hand-in checklist: tick all three to finish this module</legend>'
-             '<label><input type="checkbox" data-item="lab"> I finished the guided lab and saved it (File &gt; Download)</label>'
-             '<label><input type="checkbox" data-item="built"> I saved what I built (the image at the end of the lab)</label>'
-             '<label><input type="checkbox" data-item="quiz"> I answered the Check yourself questions</label></fieldset>')
+CHECKLIST = ('<fieldset class="handin"><legend>Hand-in checklist: all three finish this module</legend>'
+             + CODE +
+             '<label><input type="checkbox" data-item="built"> I saved the lab and what I built (File &gt; Download, and the image at the end)</label>'
+             '<label><input type="checkbox" data-item="quiz" disabled> Check yourself: every answer right (this ticks itself)</label></fieldset>')
 
 
 def result_fig(mid, root):
@@ -129,6 +131,7 @@ def page(app, pagename, templatename, ctx, doctree):
         goal = f'<p class="goal"><strong>By the end, you can:</strong> {m["outcome"]}</p>'
         if m["id"] != "project":
             goal += PARTS
+        goal += f'<p class="reviewed">Last reviewed {REVIEWED}</p>'
         if m["ready"]:  # goal goes first in the at-a-glance box
             body = re.sub(r'(<div class="at-a-glance admonition">\s*<p class="admonition-title">[^<]*</p>)',
                           lambda x: x[1] + goal, body, count=1)
@@ -136,7 +139,7 @@ def page(app, pagename, templatename, ctx, doctree):
             body = body.replace("</h1>", "</h1>" + goal, 1)
         if m["ready"]:  # you built this: show what the lab's final chart looks like (scripts/make_figures.py results())
             body = re.sub(r'(<section id="you-built-this">.*?</p>)', lambda x: x[1] + result_fig(m["id"], root), body, count=1, flags=re.S)
-        ctx["body"] = body.replace('<label><input type="checkbox"> I finished this module</label>', CHECKLIST)
+        ctx["body"] = body.replace('<label><input type="checkbox"> I finished this module</label>', CHECKLIST.replace("{tag}", m["id"]))
     ctx["body"] = re.sub(r"\?path=((?:\d\d_(?:lab|experiment)|project_\w+)\.ipynb)", rf"?path={LABS}/\1", ctx["body"])
     # try-it: show the console's starter code as a plain block, readable before (or without) starting python
     ctx["body"] = re.sub(r'<div[^>]*?class="jupyterlite_sphinx_iframe_container".*?&code=([^&\']*)',

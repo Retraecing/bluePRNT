@@ -7,35 +7,59 @@ function bpLoad() {
   try { return JSON.parse(localStorage.getItem(BP_KEY)) || { done: [], last: null }; }
   catch { return { done: [], last: null }; }  // storage blocked or corrupt: behave as a first visit
 }
+// completion codes, the same scheme as blueprnt/checks.py (_code): BP-<tag>-<4 random>-<2 check chars>
+const BP_ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function bpFnv(text) {
+  let h = 0x811c9dc5;
+  for (const ch of new TextEncoder().encode(text)) h = Math.imul(h ^ ch, 0x01000193) >>> 0;
+  return h;
+}
+function bpCodeOk(code, tag) {
+  const m = String(code).trim().toUpperCase().match(/^BP-([0-9A-Z]{2})-([0-9A-Z]{4})-([0-9A-Z]{2})$/);
+  if (!m || (tag && m[1] !== tag)) return false;
+  const h = bpFnv(`blueprnt|${m[1]}|${m[2]}`);
+  return m[3] === BP_ALPHA[h % 32] + BP_ALPHA[(h >>> 5) % 32];
+}
 function bpSave(p) { try { localStorage.setItem(BP_KEY, JSON.stringify(p)); } catch {} }
 
 document.addEventListener("DOMContentLoaded", () => {
   const p = bpLoad();
   const root = document.documentElement.dataset.content_root || "./";
 
-  // lesson or project page: remember it, wire the hand-in checklist (all ticked = finished)
+  // lesson or project page: remember it, wire the hand-in checklist (code + boxes, all done = finished)
   const box = document.querySelector(".progress-box[data-module]");
   if (box) {
     const id = box.dataset.module;
+    const tag = id === "project" ? "PR" : id;
     p.last = id;
     p.items = p.items || {};
-    bpSave(p);
-    const cbs = [...box.querySelectorAll("input[type=checkbox]")];
-    const key = (cb, i) => cb.dataset.item || String(i);
-    // finished before the checklist existed: show every box ticked
-    const had = p.items[id] || (p.done.includes(id) ? cbs.map(key) : []);
-    const sync = () => box.classList.toggle("complete", cbs.every((cb) => cb.checked));
-    cbs.forEach((cb, i) => {
-      cb.checked = had.includes(key(cb, i));
-      cb.addEventListener("change", () => {
-        p.items[id] = cbs.filter((c) => c.checked).map(key);
-        const all = p.items[id].length === cbs.length;
-        p.done = all ? [...new Set([...p.done, id])] : p.done.filter((m) => m !== id);
-        bpSave(p);
-        sync();
-      });
-    });
-    sync();
+    p.codes = p.codes || {};
+    const codeIn = box.querySelector(".code-input");
+    const msg = box.querySelector(".code-msg");
+    const manual = [...box.querySelectorAll("input[type=checkbox]:not([disabled])")];
+    const auto = box.querySelector("input[type=checkbox][disabled]");
+    const had = p.items[id] || [];
+    manual.forEach((cb) => { cb.checked = had.includes(cb.dataset.item); });
+    if (auto) auto.checked = had.includes(auto.dataset.item);
+    if (codeIn && p.codes[id]) codeIn.value = p.codes[id];
+    const update = () => {
+      const typed = codeIn ? codeIn.value.trim().toUpperCase() : "";
+      const codeOk = !codeIn || bpCodeOk(typed, tag);
+      if (codeIn) {
+        msg.textContent = !typed ? "" : codeOk ? "Code accepted." : `Not a ${id === "project" ? "project" : "Module " + id} code yet. Copy it exactly, like BP-${tag}-XXXX-XX.`;
+        msg.classList.toggle("ok", codeOk && !!typed);
+        if (codeOk && typed) p.codes[id] = typed; else delete p.codes[id];
+      }
+      p.items[id] = [...manual, auto].filter((cb) => cb && cb.checked).map((cb) => cb.dataset.item);
+      const all = codeOk && (!codeIn || !!typed) && [...manual, auto].every((cb) => !cb || cb.checked);
+      p.done = all ? [...new Set([...p.done, id])] : p.done.filter((m) => m !== id);
+      bpSave(p);
+      box.classList.toggle("complete", all);
+    };
+    codeIn?.addEventListener("input", update);
+    manual.forEach((cb) => cb.addEventListener("change", update));
+    document.addEventListener("bp-quiz", (e) => { if (auto && e.detail.allRight && !auto.checked) { auto.checked = true; update(); } });
+    update();
   }
 
   // home: swap "Start learning" for "Continue" once someone has opened a lesson
@@ -52,16 +76,28 @@ document.addEventListener("DOMContentLoaded", () => {
       start.insertAdjacentHTML("afterend", ` <a class="start-over" href="${root}modules/00/index.html">or start again from Module 00</a>`);
   }
 
-  // certificate page: unlock once every module and the project are ticked off
+  // project page: point out the modules it builds on that aren't finished here (a nudge, never a lock)
+  const pre = document.querySelector(".prereq[data-needs]");
+  if (pre) {
+    const left = pre.dataset.needs.split(" ").filter((m) => !p.done.includes(m));
+    pre.innerHTML = left.length
+      ? `<strong>Before you start:</strong> on this device, you haven't finished ${left.map((m) => `<a href="${href(m)}">Module ${m}</a>`).join(", ")}.`
+      : "<strong>Ready:</strong> you've finished Modules 02, 05 and 09 on this device.";
+  }
+
+  // certificate page: unlock once every module and the project have a code and a finished checklist
   const status = document.querySelector(".cert-status");
   if (status) {
-    const missing = order.filter((m) => !p.done.includes(m));
+    const codes = p.codes || {};
+    const missing = order.filter((m) => !p.done.includes(m) || !codes[m]);
     if (missing.length) {
       const links = missing.map((m) => `<a href="${href(m)}">${m === "project" ? "the final project" : "Module " + m}</a>`);
-      status.innerHTML = `Not yet. Still to finish (${missing.length}): ${links.join(", ")}. A module counts as finished when all three boxes of its hand-in checklist are ticked.`;
+      status.innerHTML = `Not yet. Still to finish (${missing.length}): ${links.join(", ")}. A module counts as finished when its hand-in checklist is complete, including the completion code from its lab.`;
     } else {
       status.textContent = "You've finished every module and the final project. Type your name below, then print your certificate.";
       document.querySelectorAll(".cert-locked").forEach((el) => { el.hidden = false; });
+      const list = document.querySelector(".cert-codes");
+      if (list) list.textContent = order.map((m) => codes[m]).join("  ");
     }
     const name = document.querySelector(".cert-name-input");
     name?.addEventListener("input", () => { document.querySelector(".cert-name").textContent = name.value.trim() || "\u00a0"; });

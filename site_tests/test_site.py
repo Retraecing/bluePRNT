@@ -9,7 +9,7 @@ import pytest
 
 SITE = Path(__file__).resolve().parents[1] / "book" / "_build" / "html"
 HOST = "mlblueprnt.org"
-SHORT = ["start", "project", "teachers"] + [f"m{i:02d}" for i in range(11)]
+SHORT = ["start", "project", "teachers", "verify"] + [f"m{i:02d}" for i in range(11)]
 SKIP = ("_static", "lite", "_sources", "_images", "genindex", "search")
 
 
@@ -144,7 +144,11 @@ def test_course_tools():
     for i in range(11):
         html = (SITE / "modules" / f"{i:02d}" / "index.html").read_text(encoding="utf-8")
         assert 'class="parts"' in html and html.count("data-item=") == 3 and "I finished this module" not in html, i
-    assert (SITE / "project" / "brief.html").read_text(encoding="utf-8").count("data-item=") == 2
+        assert f'placeholder="BP-{i:02d}-XXXX-XX"' in html and 'class="reviewed"' in html, i
+    proj = (SITE / "project" / "brief.html").read_text(encoding="utf-8")
+    assert proj.count("data-item=") == 2 and 'placeholder="BP-PR-XXXX-XX"' in proj and 'class="prereq"' in proj
+    assert 'class="verify-input"' in (SITE / "verify.html").read_text(encoding="utf-8")
+    assert (SITE / "404.html").exists()
     assert 'class="cert-status"' in (SITE / "certificate.html").read_text(encoding="utf-8")
     assert 'class="portfolio-files"' in (SITE / "portfolio.html").read_text(encoding="utf-8")
     syl = (SITE / "syllabus.html").read_text(encoding="utf-8")

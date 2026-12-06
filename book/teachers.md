@@ -45,7 +45,8 @@ Each module is about 2½ hours of work, which fits three 50-minute periods. Stud
 - **Inside the labs:** every task is checked as soon as it runs, with a ✅ or a specific hint. Under each check, a folded worked answer shows one way to do it.
 - **Answer keys:** a complete solved copy of every lab is in the [`solutions` folder](https://github.com/Retraecing/BluePRNT/tree/main/solutions) of the course's public repository. Students can find it too, so grade the experiment write-up rather than the lab. The final project has no answer key: every student's choices are different.
 - **Handing in:** in the lab, **File > Download** saves the notebook as a `.ipynb` file that students can upload to your learning platform. Each lab also saves one finished chart as an image, which works well for a quick check.
-- **Finishing and certificates:** a module counts as finished when a student ticks its three-box hand-in checklist (lab saved, built image saved, Check yourself answered). When every module and the final project are ticked, the [certificate page](certificate.md) prints a certificate with a line for your signature. There are no accounts, so it's self-reported: sign it once you've seen the work. The [portfolio page](portfolio.md) prints every image a student's labs saved on one sheet, which makes a quick end-of-course check. The syllabus defines [finishing the course](syllabus.md#finishing-the-course).
+- **Completion codes:** the last cell of every lab prints a code, but only once every check in that lab has passed. Students paste it into the lesson's hand-in checklist. Paste any codes into the [code checker](verify.md) to see which modules they cover and whether they're genuine. A code shows the checks passed, not who did the work, so look at the notebook too.
+- **Finishing and certificates:** a module counts as finished when its hand-in checklist is complete: the lab's completion code, the lab and image saved, and every Check yourself answer right (that box ticks itself). When every module and the final project are ticked, the [certificate page](certificate.md) prints a certificate with a line for your signature. There are no accounts, so it's self-reported: sign it once you've seen the work. The [portfolio page](portfolio.md) prints every image a student's labs saved on one sheet, which makes a quick end-of-course check. The syllabus defines [finishing the course](syllabus.md#finishing-the-course).
 - **A dated schedule:** on the [syllabus](syllabus.md), pick your class's start date and every week gets its date, ready to print.
 - **Grading:** one rubric fits every experiment and the final project. Experiments ask students to predict, run and explain, so they use every row except "Who it fails". The project uses all four.
 
@@ -87,6 +88,9 @@ The course also follows the third of the [AI4K12 "Five Big Ideas in AI"](https:/
 - **mlblueprnt.org/m00** to **mlblueprnt.org/m10**: straight to one module
 - **mlblueprnt.org/project**: the final project
 - **mlblueprnt.org/teachers**: this page
+- **mlblueprnt.org/verify**: check students' completion codes
+
+Prefer paper? The [one-page teacher guide](teacher-guide.md) prints on a single sheet.
 
 ## What students need
 
