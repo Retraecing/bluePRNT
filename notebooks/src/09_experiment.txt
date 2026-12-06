@@ -1,0 +1,86 @@
+=== md
+# Module 09 experiment: how many is enough?
+**Time:** about 35 minutes.
+=== md
+## 1. Question
+**In the lab, a model trained with no Gentoo called almost every Gentoo male. How many Gentoo does the training data need before the model works for them?**
+=== md
+## 2. Prediction
+You'll add Gentoo penguins to the team's two-island training data a few at a time: 0, 2, 5, 10, 20, 40, then all of them. Double-click this cell and write: how many Gentoo do you think it takes before the model reads them about as well as the other species, around 0.8?
+
+*My prediction:* ...
+=== md
+## 3. Run
+The penguins, the size measurements and the team's two islands from the lab.
+=== code
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+df = bp.load_penguins(dropna=True)
+size = ["body_mass_g", "flipper_length_mm"]
+train, test = train_test_split(df, test_size=0.3, random_state=0, stratify=df["species"])
+team = train[train["island"] != "Biscoe"]
+extra = train[train["species"] == "Gentoo"]
+print(len(team), "penguins from two islands, and", len(extra), "Gentoo we could add")
+=== md
+`gentoo_score` trains on the team's data plus `n` Gentoo picked at random, and gives back the accuracy on the test Gentoo only. `seed` picks *which* Gentoo get added.
+=== code
+test_gentoo = test[test["species"] == "Gentoo"]
+
+def gentoo_score(n, seed):
+    data = pd.concat([team, extra.sample(n, random_state=seed)])
+    model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)).fit(data[size], data["sex"])
+    return model.score(test_gentoo[size], test_gentoo["sex"])
+
+print(f"no Gentoo: {gentoo_score(0, 0):.2f}")
+=== md
+Now each amount, 5 times over with different Gentoo each time, because which few you happen to add can matter.
+=== code
+amounts = [0, 2, 5, 10, 20, 40, len(extra)]
+results = {}
+for n in amounts:
+    results[n] = [gentoo_score(n, seed) for seed in range(5)]
+    print(f"{n:>2} Gentoo: from {min(results[n]):.2f} to {max(results[n]):.2f}")
+=== md
+Plot every run as a dot.
+=== code
+fig, ax = plt.subplots()
+for i, n in enumerate(amounts):
+    ax.scatter([i] * 5, results[n], color=bp.PALETTE[0])
+ax.set_xticks(range(len(amounts)), amounts)
+ax.set_ylim(0, 1)
+ax.axhline(0.5, color="grey", linestyle=":", label="coin flip")
+ax.set_xlabel("Gentoo in the training data")
+ax.set_ylabel("accuracy on the test Gentoo")
+ax.set_title("Adding the missing group back")
+ax.legend()
+plt.show()
+=== md
+With only a few Gentoo, the model still calls them all male: kNN looks at the 5 nearest penguins, and a handful of Gentoo get outvoted by the big Adelie and Chinstrap males. Once there are enough Gentoo to fill their own neighbourhood, the model starts reading them.
+=== try
+The team has 69 Adelie and 48 Chinstrap. How many Gentoo did it take to reach about 0.8? Was that more or less than you predicted? Why does it take more than one or two?
+
+*Your answer:* ...
+=== try
+kNN with 5 neighbours needs a few Gentoo before any of them get a vote. Predict whether `n_neighbors=1` needs fewer Gentoo. Change `n_neighbors=5` to `n_neighbors=1` in the `gentoo_score` cell, rerun that cell and the two after it, and compare.
+
+*Your answer:* ...
+=== md
+## Try more
+Which measurements you choose matters too. Bill depth differs between males and females *within* each species, not just between big and small species. Predict: with no Gentoo at all, does a model using body mass and bill depth do better on Gentoo than one using size?
+
+*Your answer:* ...
+=== code
+for features in [["body_mass_g", "flipper_length_mm"], ["body_mass_g", "bill_depth_mm"]]:
+    model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)).fit(team[features], team["sex"])
+    print(f"{features}: test Gentoo {model.score(test_gentoo[features], test_gentoo['sex']):.2f}")
+=== md
+## 4. Explain
+Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why did a few Gentoo barely help? Did better measurements fix the problem, or only make it smaller? If you were the research team, what would you write in your dataset card about the Gentoo?
+
+*What happened:* ...

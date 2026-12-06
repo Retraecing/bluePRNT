@@ -1,0 +1,236 @@
+=== md
+# Module 09 lab: who does the model work for?
+A model learns only from the data it's given, so it can only be as fair as that data. In this lab you look closely at who is in the penguin data, build a model from data that leaves a group out, catch it failing that group even though its own test looked fine, and then write a dataset card: the label that tells people what a dataset can and can't be trusted for.
+**Time:** about 80 minutes. **You'll practice:** counting who is in a dataset, scoring a model group by group, and writing down a dataset's limits.
+=== md
+## 1. Who is in the data?
+Before you trust a dataset, count who is in it. Here are the penguins again, all 344 of them, including the rows with gaps.
+=== code
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+raw = bp.load_penguins()
+counts = raw["species"].value_counts().to_dict()
+print(counts)
+=== md
+Counts are hard to compare. Shares are easier: the fraction of the data each group makes up.
+## 2. Your turn: shares
+Write `shares(counts)`: give back a dictionary with each name's count divided by the total of all the counts.
+=== task
+# your code here
+def shares(counts):
+    total = sum(counts.values())
+    result = {}
+    for name, n in counts.items():
+        result[name] = None  # this name's count divided by the total
+    return result
+=== solution
+def shares(counts):
+    total = sum(counts.values())
+    result = {}
+    for name, n in counts.items():
+        result[name] = n / total
+    return result
+=== code
+bp.check_shares(shares)
+=== md
+Now look at *where* each species was measured. `pd.crosstab` counts every combination of two columns.
+=== code
+pd.crosstab(raw["species"], raw["island"])
+=== md
+This matters. Every Gentoo in the data lives on Biscoe island, and every Chinstrap on Dream. So if you only collected data on some islands, you'd be missing whole species without noticing.
+=== try
+Some rows have gaps: a measurement or the sex wasn't recorded. Predict which species lose the most rows when we drop them, then run the cell.
+
+*Your answer:* ...
+--- code
+gaps = raw[raw.isna().any(axis=1)]
+print(len(gaps), "rows with gaps:", gaps["species"].value_counts().to_dict())
+=== md
+## 3. A model built on part of the world
+Imagine a research team that wants to tell male and female penguins apart from two quick measurements: body mass and flipper length. It's a real need, because many birds look the same either way. But the team only had time to visit two islands, Dream and Torgersen.
+We split all the penguins into training and test sets as usual, then keep only the training penguins the team could have measured.
+=== code
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+df = bp.load_penguins(dropna=True)
+size = ["body_mass_g", "flipper_length_mm"]
+train, test = train_test_split(df, test_size=0.3, random_state=0, stratify=df["species"])
+team = train[train["island"] != "Biscoe"]
+print(len(team), "of", len(train), "training penguins:", team["species"].value_counts().to_dict())
+=== md
+The team trains kNN from Module 02, with scaling, and tests it on penguins from the same two islands. Then we test it on penguins from all three.
+=== code
+model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)).fit(team[size], team["sex"])
+own = test[test["island"] != "Biscoe"]
+print(f"the team's own test (two islands): {model.score(own[size], own['sex']):.2f}")
+print(f"every island:                      {model.score(test[size], test['sex']):.2f}")
+=== md
+The team's test looked good, because it came from the same two islands as the training data. A test set can only find problems that are in it. On all three islands, the score drops. To see *who* it fails, score each group separately.
+## 4. Your turn: accuracy by group
+Write `group_accuracy(y_true, y_pred, groups)`. For each group, count its examples and how many the model got right, then divide.
+`zip` walks through the three lists side by side, one example at a time.
+=== task
+# your code here
+def group_accuracy(y_true, y_pred, groups):
+    result = {}
+    for g in set(groups):
+        right, total = 0, 0
+        for t, p, grp in zip(y_true, y_pred, groups):
+            if grp == g:
+                total = total + 1
+                right = right + 0  # 1. add 1 when the guess p equals the true answer t
+        result[g] = None  # 2. the share of this group's examples it got right
+    return result
+=== solution
+def group_accuracy(y_true, y_pred, groups):
+    result = {}
+    for g in set(groups):
+        right, total = 0, 0
+        for t, p, grp in zip(y_true, y_pred, groups):
+            if grp == g:
+                total = total + 1
+                right = right + (1 if p == t else 0)
+        result[g] = right / total
+    return result
+=== code
+bp.check_group_accuracy(group_accuracy)
+=== md
+Whatever you got above, the next cell defines the standard `group_accuracy`, so everyone carries on with a working one. Then it scores the team's model species by species.
+=== code
+def group_accuracy(y_true, y_pred, groups):
+    result = {}
+    for g in set(groups):
+        idx = [i for i, grp in enumerate(groups) if grp == g]
+        result[g] = sum(y_true[i] == y_pred[i] for i in idx) / len(idx)
+    return result
+
+preds = list(model.predict(test[size]))
+acc = group_accuracy(list(test["sex"]), preds, list(test["species"]))
+for species in sorted(acc):
+    print(f"{species:<10} {acc[species]:.2f}")
+=== md
+About 8 in 10 right for the two species the team measured, and about half for the Gentoo, no better than a coin flip. Count what it said about them.
+=== code
+gentoo = test["species"] == "Gentoo"
+said_male = sum(p == "male" for p, g in zip(preds, gentoo) if g)
+print(f"it called {said_male} of {gentoo.sum()} Gentoo penguins male")
+=== md
+## 5. Why it fails them
+Gentoo are much bigger than the other two species. Plot the test penguins' sizes: circles are female, triangles male.
+=== code
+fig, ax = plt.subplots()
+for (species, sex), d in test.groupby(["species", "sex"]):
+    marker = "o" if sex == "female" else "^"
+    color = bp.PALETTE[sorted(acc).index(species)]
+    ax.scatter(d["flipper_length_mm"], d["body_mass_g"], marker=marker, color=color, label=f"{species} {sex}")
+ax.set_xlabel("flipper length (mm)")
+ax.set_ylabel("body mass (g)")
+ax.legend(fontsize=8)
+plt.show()
+=== md
+A female Gentoo is heavier than most male Adelies and Chinstraps. The model learned "big means male" from the two smaller species, and every Gentoo is big. The model isn't broken: it learned exactly what its data showed. The data was missing a whole group, and the team's test was missing it too.
+=== try
+Which island's penguins do you think it gets most wrong? Predict, then run the cell.
+
+*Your answer:* ...
+--- code
+acc_island = group_accuracy(list(test["sex"]), preds, list(test["island"]))
+print(acc_island)
+=== md
+## 6. Your turn: the worst group
+When you check a model, always ask which group it serves worst. Write `worst_group(acc)`: give back the *name* of the group with the lowest accuracy.
+`min(acc, key=acc.get)` finds the key whose value is smallest.
+=== task
+# your code here
+def worst_group(acc):
+    return None
+=== solution
+def worst_group(acc):
+    return min(acc, key=acc.get)
+=== code
+bp.check_worst_group(worst_group)
+=== md
+Now fix the data, not the model: train the same kind of model on penguins from all three islands, and score each species again.
+=== code
+fair = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)).fit(train[size], train["sex"])
+fair_acc = group_accuracy(list(test["sex"]), list(fair.predict(test[size])), list(test["species"]))
+for species in sorted(fair_acc):
+    print(f"{species:<10} two islands {acc[species]:.2f}   all islands {fair_acc[species]:.2f}")
+print("worst group now:", min(fair_acc, key=fair_acc.get))
+=== md
+With Gentoo in the training data, the model reads them as well as the others. (The worst group is now Chinstrap, but 0.80 is just one more wrong out of 20 test Chinstraps.) Nothing about the model changed. Only who was in the data.
+## 7. Where this does real harm
+Penguins are low stakes. The same pattern has caused real harm when the people left out of the data were people:
+- **Faces.** The 2018 *Gender Shades* study tested commercial face-analysis systems that guessed a person's gender. They were wrong for under 1% of lighter-skinned men, but for up to about a third of darker-skinned women.
+- **Medicine.** Pulse oximeters, the clip-on devices that measure oxygen in the blood, were found in a 2020 study to miss low oxygen levels about three times as often in Black patients as in white patients.
+In both cases the overall accuracy looked fine. The failures only showed up when someone scored each group separately.
+=== try
+Think of a model that could be used in your school or town, such as one that sorts job applications, recommends classes, or spots cheating. Who might be missing from its training data? How would you check, before anyone relied on it?
+
+*Your answer:* ...
+=== md
+## 8. Your turn: a dataset card
+A **dataset card** is a short label that travels with a dataset: where it came from, what's in it, who's missing, and what it should and shouldn't be used for. Here is what's known about the penguin data:
+- It was collected by Dr. Kristen Gorman with the Palmer Station Long Term Ecological Research program in Antarctica, from 2007 to 2009, on three islands: Biscoe, Dream and Torgersen.
+- It was shared publicly in 2020 by Allison Horst, Alison Hill and Kristen Gorman, free for anyone to use.
+- Each row is one penguin: its species, island, three body measurements, body mass, sex and year.
+Fill in every `...` below in your own words, using what you found in this lab.
+=== task
+# your code here
+card = {
+    "name": "Palmer penguins",
+    "made_by": "...",
+    "when_and_where": "...",
+    "each_row": "...",
+    "who_is_missing": "...",
+    "good_for": "...",
+    "not_for": "...",
+}
+=== solution
+card = {
+    "name": "Palmer penguins",
+    "made_by": "Dr. Kristen Gorman and the Palmer Station LTER program; shared by Horst, Hill and Gorman",
+    "when_and_where": "2007 to 2009, on Biscoe, Dream and Torgersen islands near Palmer Station, Antarctica",
+    "each_row": "one penguin: species, island, bill length and depth, flipper length, body mass, sex, year",
+    "who_is_missing": "only 3 species and 3 islands; Gentoo only from Biscoe, Chinstrap only from Dream; 11 rows have gaps",
+    "good_for": "learning to explore data and train models on three penguin species",
+    "not_for": "conclusions about other penguin species, other places, or years after 2009",
+}
+=== code
+bp.check_card(card)
+=== md
+## You built this
+Your dataset card, ready for anyone who uses this data, and a chart of who the model works for. Click the **Download** links to save both.
+=== code
+text = "# Dataset card: " + card["name"] + "\n\n"
+for field, answer in card.items():
+    if field != "name":
+        text = text + "**" + field.replace("_", " ").capitalize() + ":** " + answer + "\n\n"
+print(text)
+bp.save_text(text, "m09_dataset_card.md")
+=== md
+And the chart: each species' accuracy, for the team's model and for the one trained on all three islands.
+=== code
+names = sorted(acc)
+fig, ax = plt.subplots()
+ax.bar(np.arange(3) - 0.2, [acc[s] for s in names], width=0.4, label="trained on two islands")
+ax.bar(np.arange(3) + 0.2, [fair_acc[s] for s in names], width=0.4, label="trained on all three", hatch="//")
+ax.set_xticks(range(3), names)
+ax.set_ylim(0, 1)
+ax.set_ylabel("test accuracy for this species")
+ax.set_title("Who does the model work for?")
+ax.legend(loc="lower right")
+plt.show()
+bp.save_figure(fig, "m09_groups.png")
+=== md
+## Recap
+- Before trusting data, count who is in it, and **where** and **how** it was collected. A group can be missing without anyone noticing.
+- A model can only learn the groups in its training data, and a test set drawn the same way can't find what's missing.
+- Score a model **group by group**. An overall score can hide a group it fails.
+- Often the fix is better data, not a better model.
+- A **dataset card** writes all of this down, so the next person knows what the data can and can't be trusted for.
