@@ -283,3 +283,8 @@ bp.save_figure(fig, "m03_line_fit.png")
 - A **learning curve** shows whether training worked; **standardising** keeps real data from blowing up.
 - **Gradient descent** repeats small steps downhill. The **learning rate** sets the step size.
 - The same idea trains almost every modern model, including the network you build in Module 07.
+=== md
+## Your completion code
+Run the next cell to get your completion code for Module 03. It only appears once every check in this notebook has passed, so it shows you really did the work. Copy it into the hand-in checklist at the end of the Module 03 lesson page.
+=== code
+bp.completion_code("03")

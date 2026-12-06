@@ -229,3 +229,8 @@ bp.save_figure(fig, "m02_species_guesser.png")
 - A **confusion matrix** shows which groups a model mixes up.
 - kNN is just distances, sorting and a vote, and distances need **standardised** measurements.
 - Compare against a **baseline** before you call a model good.
+=== md
+## Your completion code
+Run the next cell to get your completion code for Module 02. It only appears once every check in this notebook has passed, so it shows you really did the work. Copy it into the hand-in checklist at the end of the Module 02 lesson page.
+=== code
+bp.completion_code("02")

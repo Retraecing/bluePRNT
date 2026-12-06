@@ -234,3 +234,8 @@ bp.save_figure(fig, "m09_groups.png")
 - Score a model **group by group**. An overall score can hide a group it fails.
 - Often the fix is better data, not a better model.
 - A **dataset card** writes all of this down, so the next person knows what the data can and can't be trusted for.
+=== md
+## Your completion code
+Run the next cell to get your completion code for Module 09. It only appears once every check in this notebook has passed, so it shows you really did the work. Copy it into the hand-in checklist at the end of the Module 09 lesson page.
+=== code
+bp.completion_code("09")

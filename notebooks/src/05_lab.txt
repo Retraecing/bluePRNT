@@ -239,3 +239,8 @@ bp.save_figure(fig, "m05_overfitting.png")
 - **Underfitting:** a model too simple to follow the real pattern.
 - Use a **validation set** to choose between models, and keep a **test set** for one final, honest score.
 - When one group is rare, accuracy can lie. **Precision** asks how often a "yes" is right; **recall** asks how many real yeses were found.
+=== md
+## Your completion code
+Run the next cell to get your completion code for Module 05. It only appears once every check in this notebook has passed, so it shows you really did the work. Copy it into the hand-in checklist at the end of the Module 05 lesson page.
+=== code
+bp.completion_code("05")

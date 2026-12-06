@@ -346,3 +346,8 @@ bp.save_figure(fig, "m00_my_first_chart.png")
 - `if`, `elif` and `else` make decisions; the edges (like exactly 15) are where bugs hide.
 - Predict before you run, and read code line by line when it misbehaves.
 - Error messages are clues, not failures. The experiment notebook is all about them.
+=== md
+## Your completion code
+Run the next cell to get your completion code for Module 00. It only appears once every check in this notebook has passed, so it shows you really did the work. Copy it into the hand-in checklist at the end of the Module 00 lesson page.
+=== code
+bp.completion_code("00")

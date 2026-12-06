@@ -214,3 +214,8 @@ bp.save_figure(fig, "m07_network.png")
 - One neuron makes one bend. A **hidden layer** of neurons adds many bends together, so a network can draw curved boundaries that no straight line can.
 - Networks learn by gradient descent, the same downhill walk as Module 03. Working out the nudge for every weight is called **backpropagation**.
 - More neurons can draw more complicated shapes, but they also mean more numbers to learn.
+=== md
+## Your completion code
+Run the next cell to get your completion code for Module 07. It only appears once every check in this notebook has passed, so it shows you really did the work. Copy it into the hand-in checklist at the end of the Module 07 lesson page.
+=== code
+bp.completion_code("07")

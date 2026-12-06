@@ -248,3 +248,8 @@ bp.save_figure(fig, "m10_names.png")
 - More memory (**context**) makes the text more believable, but with little training text the model starts **copying** it instead of inventing.
 - **Temperature** trades safe for surprising.
 - Chatbots do the same thing with tokens, much longer context, and a neural network instead of a table.
+=== md
+## Your completion code
+Run the next cell to get your completion code for Module 10. It only appears once every check in this notebook has passed, so it shows you really did the work. Copy it into the hand-in checklist at the end of the Module 10 lesson page.
+=== code
+bp.completion_code("10")

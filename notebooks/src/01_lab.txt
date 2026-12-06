@@ -229,3 +229,8 @@ bp.save_figure(fig2, "m01_penguins.png")
 - The **median** resists outliers; the **mean** doesn't.
 - You can make new **features** from old ones, like the bill ratio.
 - In the scatter plot, the species already form separate clusters. Module 02 uses that to build a model.
+=== md
+## Your completion code
+Run the next cell to get your completion code for Module 01. It only appears once every check in this notebook has passed, so it shows you really did the work. Copy it into the hand-in checklist at the end of the Module 01 lesson page.
+=== code
+bp.completion_code("01")

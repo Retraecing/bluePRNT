@@ -194,3 +194,8 @@ Double-click this cell and write 2 or 3 sentences. Was your prediction from step
 *Looking back:* ...
 
 Then click **File > Download** to save the finished notebook, and hand it in with your poster.
+=== md
+## Your completion code
+Run the next cell to get your completion code for the final project. It only appears once every check in this notebook has passed, so it shows you really did the work. Copy it into the hand-in checklist at the project page.
+=== code
+bp.completion_code("project")

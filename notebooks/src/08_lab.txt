@@ -222,3 +222,8 @@ bp.save_figure(fig, "m08_digit.png")
 - A recognizer with no training, the **closest average**, already reads about 9 digits in 10.
 - A neural network with one hidden layer reads about 97 in 100, because its neurons can each learn a different part of a digit.
 - Look at the mistakes, not just the score. And a model can only pick among the answers it was trained on, even when it's very sure.
+=== md
+## Your completion code
+Run the next cell to get your completion code for Module 08. It only appears once every check in this notebook has passed, so it shows you really did the work. Copy it into the hand-in checklist at the end of the Module 08 lesson page.
+=== code
+bp.completion_code("08")

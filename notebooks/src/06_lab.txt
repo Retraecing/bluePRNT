@@ -253,3 +253,8 @@ bp.save_figure(fig, "m06_tree.png")
 - To choose a split, the tree tries every measurement and cut, and keeps the one with the lowest weighted **Gini impurity**.
 - Deep trees memorise. Limit the depth, and choose it with a validation set.
 - A **random forest** grows many trees on random samples of the data and lets them vote. It's usually steadier and more accurate than one tree, but much harder to read.
+=== md
+## Your completion code
+Run the next cell to get your completion code for Module 06. It only appears once every check in this notebook has passed, so it shows you really did the work. Copy it into the hand-in checklist at the end of the Module 06 lesson page.
+=== code
+bp.completion_code("06")

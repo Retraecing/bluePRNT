@@ -250,3 +250,8 @@ bp.save_figure(fig, "m04_boundary.png")
 - Examples near the boundary are the ones the model is least sure about.
 - The model's learned numbers (`coef_`, `intercept_`) give the score; you can work it out by hand.
 - **Log loss** punishes confident wrong guesses hardest; the **cut-off** trades one mistake for another.
+=== md
+## Your completion code
+Run the next cell to get your completion code for Module 04. It only appears once every check in this notebook has passed, so it shows you really did the work. Copy it into the hand-in checklist at the end of the Module 04 lesson page.
+=== code
+bp.completion_code("04")
