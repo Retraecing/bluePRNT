@@ -52,7 +52,7 @@ Then we measure {term}`accuracy` on the test set: the fraction of guesses that a
 import blueprnt as bp
 from sklearn.neighbors import KNeighborsClassifier
 df = bp.load_penguins(dropna=True)
-model = KNeighborsClassifier(n_neighbors=5).fit(df[bp.PENGUIN_FEATURES], df["species"])
+model = KNeighborsClassifier(n_neighbors=5).fit(df[bp.PENGUIN_FEATURES].values, df["species"])
 model.predict([[45.0, 15.0, 215.0]])
 ```
 
