@@ -7,5 +7,5 @@ from . import hints as _hints
 
 _hints.install()  # friendly note under "x is not defined" errors
 
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 __all__ = ["load_penguins", "load_names", "make_line_data", "PENGUIN_FEATURES", "PALETTE", "MARKERS", "style", "save_figure", "save_text", "save_poster", "plot_boundary", *_checks]

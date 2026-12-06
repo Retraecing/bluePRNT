@@ -17,10 +17,16 @@ __all__ = [
     "check_shares", "check_group_accuracy", "check_worst_group", "check_card",
     "check_pairs", "check_next_probs", "check_make_name",
     "check_plan", "check_tried", "check_test", "check_verdict",
+    "completion_code",
 ]
 
 
+_passed, _current = set(), [None]  # names of checks whose last run passed, in this python session
+
+
 def _ok(msg="nice, that's right!"):
+    if _current[0]:
+        _passed.add(_current[0])
     print("✅ " + msg)
 
 
@@ -935,3 +941,79 @@ def check_verdict(card, group_scores, plan):
     if verdict == "use it only for some groups" and not passed:
         return _hint(f"no group reaches your rule of {m}, so there's no group to use it for.")
     return _ok("your verdict follows from your own rule and your test. that's a decision backed by evidence.")
+
+
+# --- completion codes: proof a lab was really done. same scheme as book/_static/progress.js (bpCodeOk) ---
+# shortcut: the scheme is public, so a determined learner can forge a code; it stops casual box-ticking only
+
+MODULE_CHECKS = {
+    "00": ["check_average", "check_double", "check_count_vowels", "check_fahrenheit", "check_describe", "check_biggest", "check_mean_of"],
+    "01": ["check_clean", "check_mean_mass", "check_filter", "check_ratio", "check_longest_flipper"],
+    "02": ["check_split", "check_accuracy", "check_wrong", "check_knn", "check_scaled"],
+    "03": ["check_mse", "check_trained", "check_numeric_grad", "check_prediction"],
+    "04": ["check_sigmoid", "check_decide", "check_score", "check_log_loss"],
+    "05": ["check_poly_error", "check_best_degree", "check_precision_recall"],
+    "06": ["check_my_rule", "check_gini", "check_split_score", "check_vote"],
+    "07": ["check_relu", "check_neuron", "check_band_net", "check_n_params"],
+    "08": ["check_flatten", "check_closest", "check_drawing"],
+    "09": ["check_shares", "check_group_accuracy", "check_worst_group", "check_card"],
+    "10": ["check_pairs", "check_next_probs", "check_make_name"],
+    "project": ["check_plan", "check_tried", "check_test", "check_verdict"],
+}
+_ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # no I or O: easy to copy by hand
+
+
+def _fnv(text):
+    h = 0x811C9DC5
+    for b in text.encode():
+        h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF
+    return h
+
+
+def _code(tag, rand):
+    h = _fnv(f"blueprnt|{tag}|{rand}")
+    return f"BP-{tag}-{rand}-{_ALPHA[h % 32]}{_ALPHA[(h >> 5) % 32]}"
+
+
+def _valid_code(code):
+    parts = str(code).strip().upper().split("-")
+    return len(parts) == 4 and parts[0] == "BP" and len(parts[2]) == 4 and _code(parts[1], parts[2]) == "-".join(parts)
+
+
+def completion_code(module):
+    import secrets
+    mid = str(module).lower()
+    mid = mid.zfill(2) if mid.isdigit() else mid
+    if mid not in MODULE_CHECKS:
+        return _hint(f"there's no module {module!r}. use the number, like completion_code(\"03\"), or completion_code(\"project\").")
+    missing = [n for n in MODULE_CHECKS[mid] if n not in _passed]
+    if missing:
+        names = ", ".join(n.replace("check_", "") for n in missing)
+        return _hint(f"{len(missing)} of {len(MODULE_CHECKS[mid])} checks haven't passed yet: {names}. finish those tasks and run their checks. "
+                     "reopened the notebook? python forgot your results: choose run > run all cells, then run this cell again.")
+    tag = "PR" if mid == "project" else mid
+    code = _code(tag, "".join(secrets.choice(_ALPHA) for _ in range(4)))
+    what = "the final project" if mid == "project" else f"module {mid}"
+    print(f"🎓 every check passed. your completion code for {what}: {code}")
+    print("copy it into the hand-in checklist on the lesson page. it holds no personal information.")
+
+
+def _track(fn):
+    # remember which check is running, so _ok can record that it passed
+    import functools
+
+    @functools.wraps(fn)
+    def run(*args, **kwargs):
+        _passed.discard(fn.__name__)
+        _current[0] = fn.__name__
+        try:
+            return fn(*args, **kwargs)
+        finally:
+            _current[0] = None
+    return run
+
+
+for _name in __all__:
+    if _name.startswith("check_"):
+        globals()[_name] = _track(globals()[_name])
+assert {n for v in MODULE_CHECKS.values() for n in v} <= set(__all__), "MODULE_CHECKS names a check that doesn't exist"

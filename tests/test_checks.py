@@ -460,3 +460,36 @@ def test_poster(tmp_path, monkeypatch, capsys):
     bp.save_poster(PLAN, CARD, 0.87, 1, {"Adelie": 0.7, "Gentoo": 0.95})
     bp.save_poster({"client": "..."}, {}, 0.5, 2, {"x": 0.5})  # unfinished cells still draw
     assert (tmp_path / "project_poster.png").exists()
+
+
+def test_completion_code(capsys):
+    from blueprnt import checks
+    checks._passed.clear()
+    assert "3 of 3" in hint(capsys, bp.completion_code, "08")
+    bp.check_flatten(lambda img: [v for row in img for v in row])
+    capsys.readouterr()
+    assert "2 of 3" in hint(capsys, bp.completion_code, 8)
+    bp.check_flatten(lambda img: None)  # a later failing run takes the pass back
+    capsys.readouterr()
+    assert "3 of 3" in hint(capsys, bp.completion_code, "08")
+    checks._passed.update(checks.MODULE_CHECKS["project"])
+    bp.completion_code("project")
+    code = capsys.readouterr().out.split(": ")[1].split()[0]
+    assert code.startswith("BP-PR-") and checks._valid_code(code) and not checks._valid_code(code[:-1] + ("X" if code[-1] != "X" else "Y"))
+    assert "no module" in hint(capsys, bp.completion_code, "zz")
+    checks._passed.clear()
+
+
+def test_code_scheme_matches_js():
+    # the lesson pages check codes in js (progress.js bpCodeOk): both sides must agree
+    import shutil, subprocess
+    from pathlib import Path
+    from blueprnt import checks
+    if not shutil.which("node"):
+        pytest.skip("node not installed")
+    js = (Path(__file__).resolve().parents[1] / "book" / "_static" / "progress.js").read_text(encoding="utf-8")
+    lib = js[js.index("const BP_ALPHA"):js.index("function bpSave")]
+    codes = [checks._code(t, r) for t, r in (("03", "A7KQ"), ("PR", "ZZ22"), ("10", "MNPQ"))]
+    script = lib + f"console.log(JSON.stringify({codes}.map((c) => [bpCodeOk(c), bpCodeOk(c.slice(0, -1) + (c.endsWith('X') ? 'Y' : 'X'))])))"
+    out = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == "[[true,false],[true,false],[true,false]]"
