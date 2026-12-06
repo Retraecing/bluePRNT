@@ -258,7 +258,49 @@ def m08_pixels():
     save(fig, "m08_pixels.png")
 
 
-DRAWN_7 = [".######.", "......#.", ".....#..", "....#...", "...#....", "...#....", "...#....", "...#...."]
+def m09_models():
+    # the lab's team (two islands) and fair (all islands) models (notebooks/src/09_lab.txt steps 3-6)
+    from sklearn.model_selection import train_test_split
+    from sklearn.neighbors import KNeighborsClassifier
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    df = bp.load_penguins(dropna=True); size = ["body_mass_g", "flipper_length_mm"]
+    train, test = train_test_split(df, test_size=0.3, random_state=0, stratify=df["species"])
+    fit = lambda d: make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)).fit(d[size], d["sex"])
+    team, fair = fit(train[train["island"] != "Biscoe"]), fit(train)
+    by_species = lambda m: {s: m.score(d[size], d["sex"]) for s, d in test.groupby("species")}
+    return df, test, size, team, by_species(team), by_species(fair)
+
+
+def m09_gap():
+    # left: sizes by species and sex; right: the team's own test vs every island vs gentoo only
+    df, test, size, team, acc, _ = m09_models()
+    fig, (a, b) = plt.subplots(1, 2, figsize=(12, 4.2), gridspec_kw={"width_ratios": [1.3, 1]})
+    for i, s in enumerate(sorted(df.species.unique())):
+        for sex, mk in (("female", "o"), ("male", "^")):
+            d = df[(df.species == s) & (df.sex == sex)]
+            a.scatter(d.flipper_length_mm, d.body_mass_g, color=bp.PALETTE[i], marker=mk, s=18, alpha=0.8, label=f"{s} {sex}")
+    a.set(xlabel="flipper length (mm)", ylabel="body mass (g)", title="1. Gentoo females are bigger than most other males"); a.legend(fontsize=8)
+    own = test[test.island != "Biscoe"]; g = test[test.species == "Gentoo"]
+    vals = [team.score(own[size], own.sex), team.score(test[size], test.sex), team.score(g[size], g.sex)]
+    b.bar(range(3), vals, color=[bp.PALETTE[0], bp.PALETTE[0], bp.PALETTE[5]])
+    for i, v in enumerate(vals):
+        b.text(i, v + 0.02, f"{v:.2f}", ha="center")
+    b.set_xticks(range(3), ["the team's test\n(two islands)", "every island", "Gentoo only"])
+    b.set(ylim=(0, 1), ylabel="accuracy guessing sex", title="2. A model trained on two islands")
+    fig.tight_layout(); save(fig, "m09_gap.png")
+
+
+def m09_result():
+    *_, acc, fair = m09_models(); names = sorted(acc)
+    fig, ax = plt.subplots()
+    ax.bar(np.arange(3) - 0.2, [acc[s] for s in names], width=0.4, label="trained on two islands")
+    ax.bar(np.arange(3) + 0.2, [fair[s] for s in names], width=0.4, label="trained on all three", hatch="//")
+    ax.set_xticks(range(3), names); ax.set(ylim=(0, 1.2), yticks=np.arange(0, 1.01, 0.2), ylabel="test accuracy for this species", title="Who does the model work for?")
+    ax.legend(loc="upper center", ncol=2, fontsize=9); save(fig, "result_m09.png")
+
+
+DRAWN_7 =[".######.", "......#.", ".....#..", "....#...", "...#....", "...#....", "...#....", "...#...."]
 
 
 def m08_result():
@@ -337,5 +379,5 @@ def results():
 
 
 if __name__ == "__main__":
-    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, m05_overfit, m06_forest, m07_network, m08_pixels, m08_result, results):
+    for f in (line_fit, boundary, digit, text, m00_cell, m01_table, m02_knn, m03_downhill, m04_boundary, m05_overfit, m06_forest, m07_network, m08_pixels, m08_result, m09_gap, m09_result, results):
         f()

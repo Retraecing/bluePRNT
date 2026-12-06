@@ -45,6 +45,9 @@ data augmentation
 DataFrame
   A table of data in pandas, with named columns and one row per example.
 
+dataset card
+  A short description that travels with a dataset: who made it, when and where, what each row is, who is missing, and what it should and shouldn't be used for.
+
 decision boundary
   The line (or curve) where a classifier's guess switches from one group to another.
 
@@ -83,6 +86,9 @@ gradient
 
 gradient descent
   Training by repeated small steps downhill: work out the gradient, step the other way, repeat.
+
+group accuracy
+  A model's accuracy measured separately for one group, such as one species or one group of people. It can reveal a group that the overall accuracy hides.
 
 hidden layer
   A layer of neurons between a network's inputs and its output. Each neuron in it makes its own cut, and the next layer combines them.
@@ -191,6 +197,9 @@ return
 
 row
   One example in a table, such as one penguin.
+
+sampling bias
+  When the data doesn't represent the people or things a model will be used on, for example because a group was left out when the data was collected.
 
 scatter plot
   A chart with one dot per example, placed by two measurements, so you can see how they relate.

@@ -1,6 +1,6 @@
 // progress kept only in this browser (localStorage). nothing is sent anywhere.
 // shortcut: ready list is hardcoded, add a module id here when its lesson ships
-const BP_READY = ["00", "01", "02", "03", "04", "05", "06", "07", "08"];
+const BP_READY = ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09"];
 const BP_KEY = "bp-progress";
 
 function bpLoad() {

@@ -91,6 +91,7 @@ RESULT_ALT = {
     "06": "A decision tree drawn as boxes and arrows: the first question is flipper length at most 206.5 mm, then bill length on the left and bill depth on the right, ending in four leaves labelled Adelie, Chinstrap, Gentoo and Chinstrap, with test accuracy 0.98 in the title.",
     "07": "Two rings of points, an inner ring and an outer ring, with a closed, many-sided boundary drawn around the inner ring by a network with 8 hidden neurons, and validation accuracy 1.00 in the title.",
     "08": "A handwritten 7 drawn as an 8 by 8 grid of black squares, next to a bar chart of the network's confidence for each digit from 0 to 9. The bar for 7 is tallest at about 0.83, with small bars for 2, 3 and 5, and the title says the network says 7, 83% sure.",
+    "09": "A bar chart titled Who does the model work for, with two bars for each species. Trained on two islands, the model scores about 0.82 for Adelie, 0.85 for Chinstrap and 0.47 for Gentoo. Trained on all three islands, it scores about 0.82, 0.80 and 0.86.",
     "04": "Adelie and Chinstrap penguins plotted by bill length and depth, with the area on each side of a slanted boundary line shaded in that species' colour.",
 }
 
