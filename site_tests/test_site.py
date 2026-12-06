@@ -126,3 +126,15 @@ def test_lab_links_resolve():
             assert (SITE / "lite" / "files" / p).exists(), p
     paths = re.findall(r'lite/notebooks/index\.html\?path=([^"&]+)', (SITE / "project" / "brief.html").read_text(encoding="utf-8"))
     assert len(paths) == 3 and all((SITE / "lite" / "files" / p).exists() for p in paths), paths
+
+
+def test_course_tools():
+    # every module says what's required and ends in a 3-box hand-in checklist; the project has its own
+    for i in range(11):
+        html = (SITE / "modules" / f"{i:02d}" / "index.html").read_text(encoding="utf-8")
+        assert 'class="parts"' in html and html.count("data-item=") == 3 and "I finished this module" not in html, i
+    assert (SITE / "project" / "brief.html").read_text(encoding="utf-8").count("data-item=") == 2
+    assert 'class="cert-status"' in (SITE / "certificate.html").read_text(encoding="utf-8")
+    assert 'class="portfolio-files"' in (SITE / "portfolio.html").read_text(encoding="utf-8")
+    syl = (SITE / "syllabus.html").read_text(encoding="utf-8")
+    assert 'class="start-date"' in syl and 'id="finishing-the-course"' in syl

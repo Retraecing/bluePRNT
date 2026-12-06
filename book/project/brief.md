@@ -76,6 +76,15 @@ Click **File > Download** to save the finished notebook as a `.ipynb` file, and 
 
 ### Finished?
 
+<div class="progress-box" data-module="project">
+<fieldset class="handin"><legend>Hand-in checklist: tick both to finish the project</legend>
+<label><input type="checkbox" data-item="notebook"> I handed in my finished notebook</label>
+<label><input type="checkbox" data-item="poster"> I handed in my poster</label>
+</fieldset>
+<p class="progress-note">This is saved in your browser only. It isn't sent anywhere.</p>
+<p><a class="start-button" href="../certificate.html">Get your certificate</a> <a class="secondary-link" href="../portfolio.html">or make your portfolio</a></p>
+</div>
+
 That's the whole course. You've gone from your first line of Python to building models, testing them honestly and deciding whether to trust them. Some ways to keep going:
 
 - **Try another brief.** A different client means different groups and a different verdict.

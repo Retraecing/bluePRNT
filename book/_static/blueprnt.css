@@ -370,4 +370,38 @@ table.course tbody tr:nth-child(10) { --i: 6; } table.course tbody tr:nth-child(
 @keyframes bp-draw { from { transform: scaleY(0); } }
 @keyframes bp-fill { from { background: var(--bp-sheet); border-color: var(--bp-rule); color: var(--bp-ink-2); } }
 @keyframes bp-settle { from { transform: translateY(4px); } }
-.progress-box:has(input:checked) { border-color: var(--bp-ok); background: #eef4ee; }
+.progress-box.complete { border-color: var(--bp-ok); background: #eef4ee; }
+
+/* ---------- course tools: required parts, hand-in checklist, schedule, certificate, portfolio ---------- */
+.bd-article p.parts { font-size: 0.92rem; color: var(--bp-ink-2); }
+fieldset.handin { border: 0; margin: 0 0 0.4rem; padding: 0; display: grid; gap: 0.55rem; }
+fieldset.handin legend { font-family: var(--bp-mono); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--bp-ink-2); margin-bottom: 0.6rem; padding: 0; }
+.schedule-tool { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; }
+.schedule-tool label, .cert-label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+.schedule-tool input[type=date], .cert-label input[type=text] { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--bp-rule); border-radius: 3px; background: var(--bp-sheet); color: inherit; }
+.wk-date { display: block; font-family: var(--bp-mono); font-size: 0.75rem; color: var(--bp-cobalt); }
+.wk-date:empty { display: none; }
+.certificate, .portfolio-sheet { max-width: 46rem; margin: 1.5rem 0; padding: 2.5rem 2.75rem; border: 1px solid var(--bp-ink); outline: 1px solid var(--bp-rule); outline-offset: 5px; background: var(--bp-sheet); }
+.bd-article .certificate p { max-width: none; }
+.cert-kicker { font-family: var(--bp-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bp-cobalt); margin: 0 0 1.5rem; }
+.cert-title { font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 1.75rem; }
+.cert-line { color: var(--bp-ink-2); margin: 0 0 0.5rem; }
+.cert-name { font-size: 1.7rem; font-weight: 600; border-bottom: 1px solid var(--bp-ink); padding-bottom: 0.2rem; margin: 0.25rem 0 1.25rem; min-height: 2.6rem; }
+.cert-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem; }
+.cert-sign { display: inline-block; width: 100%; border-bottom: 1px solid var(--bp-ink); }
+.cert-small { font-family: var(--bp-mono); font-size: 0.72rem; color: var(--bp-ink-2); }
+.cert-honest { margin-top: 2rem; }
+.portfolio-name { color: var(--bp-ink); text-transform: none; letter-spacing: 0; margin-left: 0.5rem; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.25rem; }
+.portfolio-grid figure { margin: 0; break-inside: avoid; }
+.portfolio-grid img { width: 100%; border: 1px solid var(--bp-hair); background: #fff; }
+.portfolio-grid figcaption { font-family: var(--bp-mono); font-size: 0.75rem; color: var(--bp-ink-2); margin-top: 0.3rem; }
+@media print {
+  .bd-header, .bd-sidebar-primary, .bd-sidebar-secondary, .bd-footer, .bd-footer-article, .prev-next-area, .header-article, .kicker,
+  .print-page, .schedule-tool, .reset-progress, .headerlink { display: none !important; }
+  .bd-main .bd-content .bd-article-container { max-width: none; }
+  /* certificate and portfolio pages print just the sheet */
+  .bd-article:has(.certificate) section > :not(.cert-locked), .cert-locked > :not(.certificate),
+  .bd-article:has(.portfolio-sheet) section > :not(.portfolio-sheet) { display: none !important; }
+  .certificate, .portfolio-sheet { margin: 0; break-inside: avoid; }
+}

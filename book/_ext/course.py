@@ -98,6 +98,15 @@ RESULT_ALT = {
 }
 
 
+# what counts towards finishing (syllabus "Finishing the course"); the checklist ticks are kept by progress.js
+PARTS = ('<p class="parts"><strong>Required:</strong> the lesson, the guided lab and Check yourself. '
+         '<strong>Optional:</strong> the experiment, the Challenge and Go deeper.</p>')
+CHECKLIST = ('<fieldset class="handin"><legend>Hand-in checklist: tick all three to finish this module</legend>'
+             '<label><input type="checkbox" data-item="lab"> I finished the guided lab and saved it (File &gt; Download)</label>'
+             '<label><input type="checkbox" data-item="built"> I saved what I built (the image at the end of the lab)</label>'
+             '<label><input type="checkbox" data-item="quiz"> I answered the Check yourself questions</label></fieldset>')
+
+
 def result_fig(mid, root):
     return (f'<figure class="result"><img src="{root}_static/fig/result_m{mid}.png" alt="{RESULT_ALT[mid]}">'
             '<figcaption>What yours should look like. Your numbers may differ a little if you changed the code.</figcaption></figure>')
@@ -118,6 +127,8 @@ def page(app, pagename, templatename, ctx, doctree):
         body = ctx["body"].replace("<h1", crumb(m, root) + "<h1", 1)
         body = re.sub(r"<h1>(\d\d) ", r'<h1><span class="mod-num">\1</span> ', body, count=1)  # chapter number, set apart
         goal = f'<p class="goal"><strong>By the end, you can:</strong> {m["outcome"]}</p>'
+        if m["id"] != "project":
+            goal += PARTS
         if m["ready"]:  # goal goes first in the at-a-glance box
             body = re.sub(r'(<div class="at-a-glance admonition">\s*<p class="admonition-title">[^<]*</p>)',
                           lambda x: x[1] + goal, body, count=1)
@@ -125,7 +136,7 @@ def page(app, pagename, templatename, ctx, doctree):
             body = body.replace("</h1>", "</h1>" + goal, 1)
         if m["ready"]:  # you built this: show what the lab's final chart looks like (scripts/make_figures.py results())
             body = re.sub(r'(<section id="you-built-this">.*?</p>)', lambda x: x[1] + result_fig(m["id"], root), body, count=1, flags=re.S)
-        ctx["body"] = body
+        ctx["body"] = body.replace('<label><input type="checkbox"> I finished this module</label>', CHECKLIST)
     ctx["body"] = re.sub(r"\?path=((?:\d\d_(?:lab|experiment)|project_\w+)\.ipynb)", rf"?path={LABS}/\1", ctx["body"])
     # try-it: show the console's starter code as a plain block, readable before (or without) starting python
     ctx["body"] = re.sub(r'<div[^>]*?class="jupyterlite_sphinx_iframe_container".*?&code=([^&\']*)',

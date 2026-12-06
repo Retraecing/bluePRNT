@@ -21,6 +21,7 @@ html_theme.sidebar_secondary.remove: true
 <div><dt>Time</dt><dd>About 2½ hours a module, at your own pace</dd></div>
 <div><dt>Needs</dt><dd>A laptop or Chromebook with a web browser</dd></div>
 <div><dt>Cost</dt><dd>Free, with no account and no personal data</dd></div>
+<div><dt>Finish</dt><dd>A printable certificate and portfolio of what you built</dd></div>
 </dl>
 </div>
 
@@ -96,7 +97,7 @@ Not sure which you are? The [placement check](placement.md) is six questions, ta
 
 - **Python runs inside the page.** The first lab downloads it once (about 50 MB), then it's quicker. Nothing is installed on your computer.
 - **Lessons work on a phone.** For the labs, use a laptop or Chromebook.
-- **Your progress stays with you.** Tick "I finished this module" at the end of a lesson and this browser remembers where you got to. It's never sent anywhere, and you can clear it on the [privacy page](privacy.md).
+- **Your progress stays with you.** Tick the hand-in checklist at the end of a lesson and this browser remembers where you got to. It's never sent anywhere, and you can clear it on the [privacy page](privacy.md).
 - **Stuck?** The [troubleshooting page](troubleshooting.md) covers the common problems, and the [glossary](glossary.md) explains the new words.
 
 ## Why BluePRNT exists
@@ -161,6 +162,8 @@ modules/10/index
 :caption: Your own model
 
 project/brief
+portfolio
+certificate
 ```
 
 ```{toctree}

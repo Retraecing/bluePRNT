@@ -5,6 +5,10 @@ There's no fixed schedule. Pick a pace that suits you, or ignore the weeks and g
 - **Standard:** 12 weeks at about 2½ hours a week. One module a week, with the final project in week 12.
 - **Fast track:** about 6 weeks at 4 to 5 hours a week. Two modules a week.
 
+Teaching a class? Pick the date your class starts, and each week below shows the date it begins. Nothing is saved, so print the page to keep it.
+
+<p class="schedule-tool"><label>Class starts on <input type="date" class="start-date"></label> <label><input type="checkbox" class="fast-track"> Fast track</label> <button type="button" class="print-page reset-progress">Print</button></p>
+
 | Week (fast track) | Module | What you'll build | Status |
 |---|---|---|---|
 | 1 (1) | [00 Your First Code](modules/00/index.md) | A tiny program in the in-page console | Ready <span class="done-mark" data-module="00"></span> |
@@ -21,5 +25,14 @@ There's no fixed schedule. Pick a pace that suits you, or ignore the weeks and g
 | 12 (6) | [Final project](project/brief.md) | A model for a real client, honestly tested, with a verdict poster | Ready |
 
 Every module and the final project are ready to go.
+
+## Finishing the course
+
+You've finished BluePRNT when you have:
+
+1. **Finished every module from 00 to 10.** For each one: read the lesson, do the guided lab until its checks pass, and answer the Check yourself questions. Then tick all three boxes of the module's hand-in checklist.
+2. **Handed in the final project:** your notebook and your poster.
+
+The experiments, Challenges and Go deeper sections are optional, though your teacher may set them. Finished? Print your [certificate](certificate.md), and put everything you built on one page with [your portfolio](portfolio.md).
 
 <p class="progress-count"></p>
