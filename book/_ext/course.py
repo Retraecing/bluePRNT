@@ -101,12 +101,84 @@ RESULT_ALT = {
 CODE = ('<div class="code-item"><label>Completion code from the last cell of the lab <input type="text" class="code-input" data-item="lab" placeholder="BP-{tag}-XXXX-XX" autocomplete="off" spellcheck="false" maxlength="20"></label><span class="code-msg" aria-live="polite"></span></div>')
 REVIEWED = "December 2026"  # shortcut: one date for every module, make it per-module once they're revised separately
 # what counts towards finishing (syllabus "Finishing the course"); the checklist ticks are kept by progress.js
-PARTS = ('<p class="parts"><strong>Required:</strong> the lesson, the guided lab and Check yourself. '
-         '<strong>Optional:</strong> the experiment, the Challenge and Go deeper.</p>')
 CHECKLIST = ('<fieldset class="handin"><legend>All three finish this module.</legend>'
              + CODE +
              '<label><input type="checkbox" data-item="built"> I saved the lab and what I built (File &gt; Download, and the image at the end)</label>'
              '<label><input type="checkbox" data-item="quiz" disabled> Check yourself: every answer right (this ticks itself)</label></fieldset>')
+
+
+# what each module teaches, three steps each (the header's "you'll learn to" list)
+OBJECTIVES = {
+    "00": ["Run Python in a notebook and read what its error messages tell you",
+           "Store values in variables and lists, and repeat work with loops",
+           "Write your own function and draw your first chart"],
+    "01": ["Load a real dataset into a table and find the values that are missing",
+           "Answer questions with histograms, scatter plots and bar charts",
+           "Make charts that are labelled and readable without colour"],
+    "02": ["Train a model that learns a pattern from examples",
+           "Split the data and score the model only on examples it has never seen",
+           "Write k-nearest neighbours yourself, and check it beats a baseline"],
+    "03": ["Measure how wrong a model is with a loss",
+           "Use the gradient to step downhill, one small step at a time",
+           "Choose a learning rate that's neither too slow nor too big"],
+    "04": ["Sort examples into groups with logistic regression",
+           "Turn a score into a probability with the sigmoid",
+           "Read a decision boundary, and know where the model is least sure"],
+    "05": ["Spot overfitting and underfitting from training and validation scores",
+           "Choose between models with a validation set, and keep the test set for the end",
+           "Measure precision and recall when one group is rare"],
+    "06": ["Build a decision tree and read how it decides",
+           "Choose the best split with Gini impurity",
+           "Grow a random forest, and see why its vote beats one deep tree"],
+    "07": ["Write a neuron and a tiny network by hand",
+           "Explain how a hidden layer lets a network draw curved boundaries",
+           "Train a network and read its learning curve"],
+    "08": ["Turn an image into numbers a model can use",
+           "Build a digit reader from averages, then from a neural network",
+           "Test it on a digit you draw, and find what fools it"],
+    "09": ["Count who is in a dataset, and who is missing",
+           "Score a model group by group to find who it fails",
+           "Write a dataset card that says what the data can be trusted for"],
+    "10": ["Turn text into counts, and counts into next-letter probabilities",
+           "Write the loop that writes text one letter at a time",
+           "Explain how memory and temperature change what a language model writes"],
+    "project": ["Write down what good enough means before you test anything",
+                "Choose a model fairly and test it once, honestly",
+                "Find who your model fails, and decide whether to trust it"],
+}
+
+
+def rail(m, body):
+    # the module's steps, in order, linked to their sections. progress.js marks done steps and the one in view
+    if m["id"] == "project":
+        steps = [("the-idea", "The idea", "", ""), ("are-you-ready", "Ready?", "", ""), ("choose-a-brief", "Choose a brief", "", ""),
+                 ("how-it-s-graded", "Grading", "", ""), ("hand-in-your-project", "Hand in", "", "handin")]
+    else:
+        lab = re.search(r'<section class="assignment lab" id="([^"]+)">.*?<p class="assignment-meta">Required · about (\d+) minutes', body, re.S)
+        exp = re.search(r'<section class="assignment experiment" id="([^"]+)">.*?<p class="assignment-meta">Optional · about (\d+) minutes', body, re.S)
+        steps = [("learn", "Learn", "", ""), ("try-it", "Try it", "", ""),
+                 (lab[1], "Lab", f"{lab[2]} min", "lab") if lab else None,
+                 (exp[1], "Experiment", f"Optional · {exp[2]} min", "") if exp else None,
+                 ("check-yourself", "Check", "", "quiz"), ("hand-in-this-module", "Hand in", "", "handin")]
+    items = "".join(f'<li{f" data-step={chr(34)}{k}{chr(34)}" if k else ""}><a href="#{sid}"><span class="step-name">{name}</span>'
+                    f'{f"<span class={chr(34)}step-sub{chr(34)}>{sub}</span>" if sub else ""}</a></li>'
+                    for sid, name, sub, k in filter(None, steps) if f'id="{sid}"' in body)
+    return f'<nav class="step-rail" aria-label="Steps in this module"><ol>{items}</ol></nav>'
+
+
+def header(m, body):
+    # the at-a-glance box becomes the module's header: what you'll be able to do, what you'll learn, what you'll build, then the steps
+    box = re.search(r'<div class="at-a-glance admonition">\s*<p class="admonition-title">[^<]*</p>(.*?)</div>', body, re.S)
+    if not box:
+        return body
+    paras = re.findall(r"<p>.*?</p>", box[1], re.S)
+    meta = next((x for x in paras if "Time:" in x), "").replace("<p>", '<p class="module-meta">', 1)
+    build = next((x for x in paras if "build:" in x), "").replace("<p>", '<p class="module-build">', 1)
+    goal = m["outcome"][0].lower() + m["outcome"][1:]
+    objectives = "".join(f"<li>{o}</li>" for o in OBJECTIVES.get(m["id"], []))
+    intro = (f'<div class="module-intro"><p class="goal">By the end, you can {goal}</p>'
+             f'<p class="objectives-label">You\'ll learn to:</p><ul class="objectives">{objectives}</ul>{build}{meta}</div>')
+    return body.replace(box[0], intro + rail(m, body), 1)
 
 
 def marks(mid, time):
@@ -157,15 +229,8 @@ def page(app, pagename, templatename, ctx, doctree):
     if m:
         body = ctx["body"].replace("<h1", crumb(m, root) + "<h1", 1)
         body = re.sub(r"<h1>(\d\d) ", r'<h1><span class="mod-num">\1</span> ', body, count=1)  # chapter number, set apart
-        goal = f'<p class="goal"><strong>By the end, you can:</strong> {m["outcome"]}</p>'
-        if m["id"] != "project":
-            goal += PARTS
-        goal += f'<p class="reviewed">Last reviewed {REVIEWED}</p>'
-        if m["ready"]:  # goal goes first in the at-a-glance box
-            body = re.sub(r'(<div class="at-a-glance admonition">\s*<p class="admonition-title">[^<]*</p>)',
-                          lambda x: x[1] + goal, body, count=1)
-        else:
-            body = body.replace("</h1>", "</h1>" + goal, 1)
+        if not m["ready"]:
+            body = body.replace("</h1>", f'</h1><p class="goal"><strong>By the end, you can:</strong> {m["outcome"]}</p>', 1)
         if m["ready"]:  # you built this: show what the lab's final chart looks like (scripts/make_figures.py results())
             body = re.sub(r'(<section id="you-built-this">.*?</p>)', lambda x: x[1] + result_fig(m["id"], root), body, count=1, flags=re.S)
         body = body.replace('<label><input type="checkbox"> I finished this module</label>', CHECKLIST.replace("{tag}", m["id"]))
@@ -173,6 +238,8 @@ def page(app, pagename, templatename, ctx, doctree):
                       lambda x: assignment((None, x[2], x[1], x[3])), body, flags=re.S)
         # the next step leaves the hand-in box and becomes its own card
         body = re.sub(r'\s*<p><a class="start-button" href="[^"]+">Next: [^<]+</a></p>\s*</div>', lambda x: "</div>" + up_next(m, root), body, count=1)
+        if m["ready"]:
+            body = header(m, body)  # after the panels: the rail reads their times
         ctx["body"] = body
     ctx["body"] = re.sub(r"\?path=((?:\d\d_(?:lab|experiment)|project_\w+)\.ipynb)", rf"?path={LABS}/\1", ctx["body"])
     # try-it: show the console's starter code as a plain block, readable before (or without) starting python

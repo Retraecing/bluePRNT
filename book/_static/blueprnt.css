@@ -143,16 +143,35 @@ body.bp-hide-sidebar .bd-sidebar-primary { display: none !important; }
 .kicker > span::before { content: "/"; margin-right: 0.55rem; color: var(--bp-rule); }
 .mod-num { font-family: var(--bp-mono); font-weight: 500; color: var(--bp-cobalt); margin-right: 0.15em; letter-spacing: -0.03em; }
 
-/* the module spec sheet (replaces the theme's tip box) */
-.bd-article .admonition.at-a-glance { border: 1px solid var(--bp-rule); border-radius: 4px; background: var(--bp-paper);
-  box-shadow: none; padding: 0; margin: 0 0 3rem; max-width: 42rem; overflow: hidden; }
-.bd-article .admonition.at-a-glance > .admonition-title { background: var(--bp-surface); color: var(--bp-ink-2);
-  font-family: var(--bp-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
-  margin: 0; padding: 0.5rem 1.25rem; border-bottom: 1px solid var(--bp-rule); max-width: none; }
-.bd-article .admonition.at-a-glance > .admonition-title::after { display: none; }
-.bd-article .admonition.at-a-glance > :not(.admonition-title) { margin: 0.85rem 1.25rem; }
-.bd-article .admonition.at-a-glance > p + p { border-top: 1px solid var(--bp-hair); padding-top: 0.85rem; }
+/* module header: what you'll be able to do, three things you'll learn, what you'll build, then the facts */
+.module-intro { max-width: 42rem; margin: 0.25rem 0 1.5rem; }
+.bd-article .module-intro p.goal { font-size: 1.22rem; line-height: 1.5; color: var(--bp-ink); margin: 0 0 1.25rem; }
 .bd-article p.goal { font-size: 1.05rem; }
+.bd-article .module-intro p.objectives-label { font-weight: 600; margin: 0 0 0.35rem; }
+.bd-article ul.objectives { margin: 0 0 1.25rem; padding-left: 1.2rem; }
+.bd-article ul.objectives li { margin: 0.2rem 0; }
+.bd-article ul.objectives li::marker { color: var(--bp-cobalt); }
+.bd-article .module-intro p.module-build { margin: 0 0 1rem; }
+.bd-article .module-intro p.module-meta { margin: 0; padding-top: 0.9rem; border-top: 1px solid var(--bp-hair); font-size: 0.9rem; color: var(--bp-ink-2); }
+
+/* step rail: the module's steps in order, sticky under the top bar, ticked as the checklist proves them */
+.step-rail { position: sticky; top: 48px; z-index: 5;  /* just under the theme's sticky top bar (49px) */ margin: 0 0 2.5rem; background: var(--bp-paper);
+  border-top: 1px solid var(--bp-rule); border-bottom: 1px solid var(--bp-rule); }
+.step-rail ol { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
+.step-rail ol::-webkit-scrollbar { display: none; }
+.step-rail li { flex: 1 0 auto; }
+.step-rail a { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.45rem; height: 100%; box-sizing: border-box;
+  padding: 0.6rem 0.9rem 0.55rem; color: var(--bp-ink); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+.step-rail li + li a { border-left: 1px solid var(--bp-hair); }
+.step-rail a::before { content: ""; grid-row: 1 / span 2; width: 0.85rem; height: 0.85rem; box-sizing: border-box; border: 1.5px solid var(--bp-rule); border-radius: 50%; }
+.step-rail li.done a::before { border: 0; background: var(--bp-cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.step-rail .step-name { font-size: 0.92rem; font-weight: 500; }
+.step-rail .step-sub { grid-column: 2; font-size: 0.78rem; color: var(--bp-ink-2); }
+.step-rail a:hover { background: var(--bp-sheet); text-decoration: none; }
+.step-rail a.current { border-bottom-color: var(--bp-cobalt); background: var(--bp-sheet); }
+.step-rail a.current .step-name { color: var(--bp-cobalt); }
+.step-rail a:focus-visible { outline: 2px solid var(--bp-cobalt); outline-offset: -2px; }
+html { scroll-padding-top: 7rem; }  /* jumping to a step lands below the top bar and the rail */
 
 /* parts and sections carry numbers, so "see 02.3" means something */
 .bd-article > section { counter-reset: part eq; }
@@ -364,7 +383,6 @@ table.course tbody tr:nth-child(10) { --i: 6; } table.course tbody tr:nth-child(
   table.course tbody::before { transform-origin: top; animation: bp-draw 1.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
   table.course tr.complete td.wk { animation: bp-fill 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
-  .bd-article .admonition.at-a-glance { animation: bp-settle 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
   .progress-box { transition: border-color 0.35s ease-out, background-color 0.35s ease-out; }
 }
 @keyframes bp-draw { from { transform: scaleY(0); } }
@@ -373,7 +391,6 @@ table.course tbody tr:nth-child(10) { --i: 6; } table.course tbody tr:nth-child(
 .progress-box.complete { border-color: var(--bp-ok); background: #eef4ee; }
 
 /* ---------- course tools: required parts, hand-in checklist, schedule, certificate, portfolio ---------- */
-.bd-article p.parts { font-size: 0.92rem; color: var(--bp-ink-2); }
 fieldset.handin { border: 0; margin: 0 0 0.4rem; padding: 0; display: grid; gap: 0.55rem; }
 fieldset.handin legend { font-size: 0.92rem; color: var(--bp-ink-2); margin-bottom: 0.6rem; padding: 0; }
 .schedule-tool { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; }
@@ -417,7 +434,6 @@ fieldset.handin legend { font-size: 0.92rem; color: var(--bp-ink-2); margin-bott
 .progress-box input[type=checkbox][disabled] { opacity: 1; }
 .progress-box label:has(input[disabled]) { cursor: default; }
 .prereq:not(:empty) { max-width: 38rem; padding: 0.9rem 1.1rem; margin: 0.5rem 0 1rem; border: 1px solid var(--bp-rule); border-radius: 4px; background: var(--bp-surface); }
-.bd-article p.reviewed { font-family: var(--bp-mono); font-size: 0.78rem; color: var(--bp-ink-2); }
 .verify-table { margin-top: 0.75rem; }
 
 /* ---------- program layout: the course map as a progress map, assignment panels, up next, footer ---------- */

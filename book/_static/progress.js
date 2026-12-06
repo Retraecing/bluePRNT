@@ -55,6 +55,15 @@ document.addEventListener("DOMContentLoaded", () => {
       p.done = all ? [...new Set([...p.done, id])] : p.done.filter((m) => m !== id);
       bpSave(p);
       box.classList.toggle("complete", all);
+      // the step rail under the module title: tick the steps the checklist proves
+      document.querySelectorAll(".step-rail li[data-step]").forEach((li) => {
+        const step = li.dataset.step;
+        const on = step === "lab" ? !!p.codes[id] : step === "quiz" ? p.items[id].includes("quiz") : all;
+        li.classList.toggle("done", on);
+        let note = li.querySelector(".visually-hidden");
+        if (!note) { li.querySelector("a").insertAdjacentHTML("beforeend", '<span class="visually-hidden"></span>'); note = li.querySelector(".visually-hidden"); }
+        note.textContent = on ? " (done)" : "";
+      });
     };
     codeIn?.addEventListener("input", update);
     manual.forEach((cb) => cb.addEventListener("change", update));

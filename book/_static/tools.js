@@ -2,6 +2,35 @@
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".print-page").forEach((b) => b.addEventListener("click", () => window.print()));
 
+  // module step rail: mark the step whose section is in view
+  const rail = document.querySelector(".step-rail");
+  if (rail) {
+    const links = [...rail.querySelectorAll("a")];
+    const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    const list = rail.querySelector("ol");
+    let shown = -1;
+    const spy = () => {
+      const line = window.innerHeight * 0.35;
+      let cur = -1;
+      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < line) cur = i; });
+      const last = targets.length - 1;  // the last step can't scroll up to the line: count it once it's on screen at the page's end
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8 && targets[last]?.getBoundingClientRect().top < window.innerHeight) cur = last;
+      if (cur !== shown && cur >= 0) list.scrollTo({ left: links[cur].parentElement.offsetLeft - 16 });  // phones: keep it on screen
+      shown = cur;
+      links.forEach((a, i) => {
+        a.classList.toggle("current", i === cur);
+        if (i === cur) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+      });
+    };
+    addEventListener("scroll", spy, { passive: true });
+    spy();
+    // stick just under the theme's top bar, whose height changes with the screen size
+    const bar = document.querySelector(".bd-header-article");
+    const stick = () => { if (bar) rail.style.top = `${Math.max(0, bar.getBoundingClientRect().height - 1)}px`; };
+    addEventListener("resize", stick);
+    stick();
+  }
+
   // syllabus: a start date fills in the week each module starts ("1 (1)" = standard week (fast-track week))
   const start = document.querySelector(".start-date");
   if (start) {
