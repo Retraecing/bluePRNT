@@ -8,7 +8,7 @@ Every lab ends by saving something you built: a chart, a model's picture, a data
 
 <p><label class="cert-label">Your name (optional) <input type="text" class="portfolio-name-input" maxlength="60" autocomplete="off"></label></p>
 <p><label class="cert-label">Add images <input type="file" class="portfolio-files" accept="image/png,image/jpeg" multiple></label></p>
-<p><button type="button" class="print-page start-button">Print or save as PDF</button> <button type="button" class="portfolio-clear reset-progress">Start over</button></p>
+<p><button type="button" class="print-page start-button">Print or save as PDF</button> <button type="button" class="portfolio-clear quiet-button">Start over</button></p>
 <p class="progress-note">Your images stay on your computer: this page shows them without uploading them anywhere. Nothing is saved, so if you close or reload the page, add them again.</p>
 
 <div class="portfolio-sheet">

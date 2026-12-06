@@ -7,7 +7,7 @@ There's no fixed schedule. Pick a pace that suits you, or ignore the weeks and g
 
 Teaching a class? Pick the date your class starts, and each week below shows the date it begins. Nothing is saved, so print the page to keep it.
 
-<p class="schedule-tool"><label>Class starts on <input type="date" class="start-date"></label> <label><input type="checkbox" class="fast-track"> Fast track</label> <button type="button" class="print-page reset-progress">Print</button></p>
+<p class="schedule-tool"><label>Class starts on <input type="date" class="start-date"></label> <label><input type="checkbox" class="fast-track"> Fast track</label> <button type="button" class="print-page quiet-button">Print</button></p>
 
 | Week (fast track) | Module | What you'll build | Status |
 |---|---|---|---|
