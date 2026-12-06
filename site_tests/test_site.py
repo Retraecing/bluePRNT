@@ -171,3 +171,14 @@ def test_program_layout():
         assert 'class="bp-footer"' in html and "accessibility.html" in html, i
     side = (SITE / "modules" / "00" / "index.html").read_text(encoding="utf-8").split('class="bd-sidebar-primary', 1)[1].split("</nav>", 1)[0]
     assert "credits.html" not in side and "privacy.html" not in side  # utility pages live in the footer, not the course nav
+
+
+def test_calmer_lessons():
+    # one vocabulary with the step rail, up next is the lesson's last word, course-map nodes carry the module number
+    for i in range(11):
+        html = (SITE / "modules" / f"{i:02d}" / "index.html").read_text(encoding="utf-8")
+        assert "<h3>Lab: " in html and "<h3>Experiment: " in html, i
+        handin = html.split('<section id="hand-in-this-module">', 1)[1].split("</section>", 1)[0]
+        assert handin.rstrip().endswith("</a>") and 'class="up-next"' in handin, i
+    home = (SITE / "index.html").read_text(encoding="utf-8")
+    assert '<td class="wk" aria-hidden="true">00</td>' in home and "Week 1 · 2½ h" in home and '<td class="wk final"' in home

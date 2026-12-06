@@ -197,6 +197,7 @@ def assignment(x):
     meta = (f"Required · {t} · checks your work as you go and ends with your completion code" if kind == "lab"
             else f"Optional · {t} · predict, run, then explain what happened")
     status = '<p class="code-status"></p>' if kind == "lab" else ""
+    head = head.replace("Lab (guided) – ", "Lab: ", 1).replace("Experiment (open-ended) – ", "Experiment: ", 1)
     return f'<section class="assignment {kind}" {head}<p class="assignment-meta">{meta}</p>{body}{status}</section>'
 
 
@@ -237,7 +238,8 @@ def page(app, pagename, templatename, ctx, doctree):
         body = re.sub(r'<section (id="(lab|experiment)-[^"]*">\s*<span[^>]*></span><h3>.*?</h3>)(.*?)</section>',
                       lambda x: assignment((None, x[2], x[1], x[3])), body, flags=re.S)
         # the next step leaves the hand-in box and becomes its own card
-        body = re.sub(r'\s*<p><a class="start-button" href="[^"]+">Next: [^<]+</a></p>\s*</div>', lambda x: "</div>" + up_next(m, root), body, count=1)
+        body = re.sub(r'\s*<p><a class="start-button" href="[^"]+">Next: [^<]+</a></p>\s*</div>', "</div>", body, count=1)
+        body = re.sub(r'(<section id="hand-in-this-module">.*?)(</section>)', lambda x: x[1] + up_next(m, root) + x[2], body, count=1, flags=re.S)
         if m["ready"]:
             body = header(m, body)  # after the panels: the rail reads their times
         ctx["body"] = body
@@ -246,8 +248,12 @@ def page(app, pagename, templatename, ctx, doctree):
     ctx["body"] = re.sub(r'<div[^>]*?class="jupyterlite_sphinx_iframe_container".*?&code=([^&\']*)',
                          lambda x: static_code(unquote(x[1])) + x[0], ctx["body"], flags=re.S)
     if pagename == "index":
-        ctx["body"] = re.sub(r'<td class="st">Ready <span class="t">([^<]+)</span>(?: <span class="done-mark" data-module="(\d\d)"></span>)?</td>',
-                             lambda x: marks(x[2] or "project", x[1]), ctx["body"])
+        def row(x):
+            mid = x[4] or "project"
+            node = f'<td class="wk" aria-hidden="true">{mid}</td>' if mid != "project" else '<td class="wk final" aria-hidden="true">Final</td>'
+            return f"<tr>{node}{x[2]}{marks(mid, f'Week {x[1]} · {x[3]}')}</tr>"
+        ctx["body"] = re.sub(r'<tr><td class="wk">(\d+)</td>(.*?)<td class="st">Ready <span class="t">([^<]+)</span>(?: <span class="done-mark" data-module="(\d\d)"></span>)?</td></tr>',
+                             row, ctx["body"])
     if pagename == "glossary":
         ctx["body"] = glossary(ctx["body"])
 
