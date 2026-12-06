@@ -1,0 +1,93 @@
+=== md
+# Module 10 experiment: more memory, more copying?
+**Time:** about 35 minutes.
+=== md
+## 1. Question
+**In the lab, more memory made the invented names more believable. Does it also make the model copy its training names? And does more training text change that?**
+=== md
+## 2. Prediction
+You'll give the model a memory of 1, 2, 3, 4 and 5 letters, invent 200 names with each, and count how many are exact copies of names in the training list. Double-click this cell and write: roughly what share of copies do you expect with a memory of 1? And of 5?
+
+*My prediction:* ...
+=== md
+## 3. Run
+The names, and `build` and `invent` from the lab.
+=== code
+import random
+from collections import Counter
+import matplotlib.pyplot as plt
+
+names = bp.load_names()
+
+def build(n, training):
+    table = {}
+    for name in training:
+        s = "." * n + name + "."
+        for i in range(n, len(s)):
+            table.setdefault(s[i - n:i], Counter())[s[i]] += 1
+    return table
+=== md
+`invent` is the same as in the lab, without temperature.
+=== code
+def invent(table, n, rng):
+    name, context = "", "." * n
+    while True:
+        counts = table[context]
+        letter = rng.choices(list(counts), weights=list(counts.values()))[0]
+        if letter == ".":
+            return name
+        name, context = name + letter, (context + letter)[-n:]
+=== md
+`copy_share` builds a model from a list of training names, invents 200 names, and gives back the share that are exact copies of a training name.
+=== code
+def copy_share(n, training, seed=0):
+    table, rng = build(n, training), random.Random(seed)
+    made = [invent(table, n, rng) for _ in range(200)]
+    known = set(training)
+    return sum(name in known for name in made) / len(made)
+
+memories = [1, 2, 3, 4, 5]
+shares = [copy_share(n, names) for n in memories]
+for n, s in zip(memories, shares):
+    print(f"memory {n}: {s:.2f} of the names are copies")
+=== md
+Plot it.
+=== code
+fig, ax = plt.subplots()
+ax.plot(memories, shares, marker="o")
+ax.set_xticks(memories)
+ax.set_ylim(0, 1)
+ax.set_xlabel("memory (letters)")
+ax.set_ylabel("share of names that are copies")
+ax.set_title("More memory, more copying")
+plt.show()
+=== md
+With a long memory and only 828 names, most contexts have been seen in just one name, so there's only one way to continue: the model spells out a name it has already seen. That's memorising, the same problem as the wiggly curve in Module 05, in a new form.
+=== try
+At memory 5, look at a few of the names the model makes. Do any look new at all? Add a cell that builds a memory-5 model with `build(5, names)`, then prints 10 names from `invent` with `random.Random(0)`.
+
+*Your answer:* ...
+=== md
+## Part 2: does more training text help?
+Keep the memory at 3, and train on 200, 400 and then all 828 names. `random.Random(1).sample(names, k)` picks `k` names at random.
+=== code
+sizes = [200, 400, len(names)]
+for k in sizes:
+    training = random.Random(1).sample(names, k)
+    print(f"{k:>3} training names: {copy_share(3, training):.2f} copies")
+=== md
+(All 828 names score a little differently here than in the first chart, because `sample` shuffles them, so the random picks fall differently.) More training text gives the model more ways to continue from each context, so it copies less. Chatbots are trained on vast amounts of text partly for this reason, and even so, they can sometimes repeat passages from their training text word for word.
+=== try
+Does the effect hold for other seeds? Change `seed=0` to `seed=1` in the `copy_share` cell, rerun that cell and the Part 2 cell, and compare.
+
+*Your answer:* ...
+=== md
+## Try more
+Is a copy always bad? If you wanted a model that suggests real names for a baby-name app, copying might be what you want. If you wanted new character names for a game, it isn't. Which memory length would you pick for each, and why?
+
+*Your answer:* ...
+=== md
+## 4. Explain
+Double-click this cell and write 2 or 3 sentences. There's no wrong answer here. Why does a longer memory make the model copy more? Why does more training text make it copy less? What does this suggest about a chatbot that has read a lot of text from the internet?
+
+*What happened:* ...

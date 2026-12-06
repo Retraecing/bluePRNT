@@ -1,0 +1,250 @@
+=== md
+# Module 10 lab: a tiny language model
+A chatbot writes by doing one small thing over and over: given the text so far, guess what comes next, pick something, add it on, and repeat. In this lab you build the smallest version of that: a model that learns from 828 first names which letter tends to follow which, then invents new names one letter at a time.
+**Time:** about 80 minutes. **You'll practice:** turning text into counts, turning counts into probabilities, writing a generation loop, and seeing what more memory does.
+=== md
+## 1. The training text
+`bp.load_names()` gives a list of 828 common first names, all lowercase. This is all the text our model will ever learn from.
+=== code
+import random
+from collections import Counter
+import numpy as np
+import matplotlib.pyplot as plt
+
+names = bp.load_names()
+print(len(names), "names, for example:", names[:8])
+=== md
+## 2. Your turn: letter pairs
+The model will learn one thing: for each letter, which letters come next, and how often. So we need every pair of neighbouring letters in every name.
+We also need to know where a name starts and stops, so we put a `.` before and after it. "emma" becomes ".emma.", and its pairs are (".", "e"), ("e", "m"), ("m", "m"), ("m", "a") and ("a", "."). The first pair says "e can start a name", and the last says "a name can end after a".
+=== task
+# your code here
+def pairs(name):
+    s = "." + name + "."
+    result = []
+    for i in range(len(s) - 1):
+        result.append(None)  # the pair: (s[i], s[i + 1])
+    return result
+=== solution
+def pairs(name):
+    s = "." + name + "."
+    result = []
+    for i in range(len(s) - 1):
+        result.append((s[i], s[i + 1]))
+    return result
+=== code
+bp.check_pairs(pairs)
+=== md
+Whatever you got above, the next cell defines the standard `pairs`, so everyone carries on with a working one. Then it counts what follows each letter across all 828 names. `after["a"]` is a `Counter` (from Module 06) of every letter that came after an "a".
+=== code
+def pairs(name):
+    s = "." + name + "."
+    return [(s[i], s[i + 1]) for i in range(len(s) - 1)]
+
+after = {}
+for name in names:
+    for a, b in pairs(name):
+        after.setdefault(a, Counter())[b] += 1
+
+print("after q:", after["q"])
+print("after a, most common:", after["a"].most_common(5))
+=== md
+After a "q" comes a "u", every time. The model has learned its first spelling rule, just from counting.
+=== try
+Predict which letter most often *starts* a name, and which letter a name most often *ends* with. Then run the cell. (Remember: `.` before a letter means "start", and a letter before `.` means "end".)
+
+*Your answer:* ...
+--- code
+print("starts:", after["."].most_common(5))
+ends = Counter({a: c["."] for a, c in after.items() if "." in c})
+print("ends:", ends.most_common(5))
+=== md
+## 3. The whole table
+Here are all the counts at once: each row is a letter, each column the letter after it, and darker squares mean more often.
+=== code
+letters = list(".abcdefghijklmnopqrstuvwxyz")
+grid = np.array([[after.get(a, Counter())[b] for b in letters] for a in letters])
+
+fig, ax = plt.subplots(figsize=(7, 7))
+ax.imshow(grid, cmap="Blues")
+ax.set_xticks(range(27), letters)
+ax.set_yticks(range(27), letters)
+ax.set_xlabel("next letter")
+ax.set_ylabel("this letter")
+ax.grid(False)
+plt.show()
+=== md
+That 27 × 27 table *is* the model. There is nothing else inside it.
+## 4. Your turn: counts into probabilities
+To pick a next letter we need probabilities, not counts. Write `next_probs(counts)`: divide each letter's count by the total of all the counts.
+=== task
+# your code here
+def next_probs(counts):
+    total = sum(counts.values())
+    result = {}
+    for letter, n in counts.items():
+        result[letter] = None  # this letter's count divided by the total
+    return result
+=== solution
+def next_probs(counts):
+    total = sum(counts.values())
+    result = {}
+    for letter, n in counts.items():
+        result[letter] = n / total
+    return result
+=== code
+bp.check_next_probs(next_probs)
+=== md
+The next cell defines the standard `next_probs`, then draws the probabilities for the first letter of a name.
+=== code
+def next_probs(counts):
+    total = sum(counts.values())
+    return {letter: n / total for letter, n in counts.items()}
+
+first = next_probs(after["."])
+fig, ax = plt.subplots(figsize=(9, 3))
+ax.bar(list(first), list(first.values()))
+ax.set_title("How likely each letter is to start a name")
+ax.set_ylabel("probability")
+plt.show()
+=== md
+## 5. Your turn: write a name, one letter at a time
+Here's how the model picks: `pick_next(letter)` looks up the probabilities for what follows `letter` and picks one at random, so likely letters get picked more often. `random.Random(0)` makes the "random" picks the same every time you run it, so your results match everyone else's.
+=== code
+rng = random.Random(0)
+
+def pick_next(letter):
+    probs = next_probs(after[letter])
+    return rng.choices(list(probs), weights=list(probs.values()))[0]
+
+print([pick_next(".") for _ in range(10)])
+=== md
+Now write the loop that makes a whole name. Start from `.` (the start), keep picking the next letter, and stop when the model picks `.` (the end).
+=== task
+# your code here
+def make_name(pick_next):
+    name = ""
+    letter = "."
+    while True:
+        letter = pick_next(letter)
+        if letter == ".":
+            return name
+        name = None  # add letter to the end of name
+=== solution
+def make_name(pick_next):
+    name = ""
+    letter = "."
+    while True:
+        letter = pick_next(letter)
+        if letter == ".":
+            return name
+        name = name + letter
+=== code
+bp.check_make_name(make_name)
+=== md
+The next cell defines the standard `make_name`, then invents 12 names.
+=== code
+def make_name(pick_next):
+    name, letter = "", "."
+    while True:
+        letter = pick_next(letter)
+        if letter == ".":
+            return name
+        name = name + letter
+
+rng = random.Random(0)
+print([make_name(pick_next) for _ in range(12)])
+=== md
+Some look almost like names, many don't. The model only remembers *one* letter, so it has no idea how far into a name it is or what it wrote two letters ago.
+=== try
+How many of the 12 would you believe were real names? Change `Random(0)` to `Random(1)` in the cell above and run it again for a new batch. Is it any better?
+
+*Your answer:* ...
+=== md
+## 6. More memory
+Let the model remember the last **2** letters instead of 1. The idea is the same: count what follows each pair of letters, then pick from those counts. `build(n)` makes the table for any memory length `n`, and `invent(table, n, rng)` writes one name with it. (We start each name with `n` dots, so there's always enough to remember.)
+=== code
+def build(n):
+    table = {}
+    for name in names:
+        s = "." * n + name + "."
+        for i in range(n, len(s)):
+            table.setdefault(s[i - n:i], Counter())[s[i]] += 1
+    return table
+=== md
+`invent` is `make_name` with more memory: `context` holds the last `n` letters, and it picks the next letter from the counts for that context.
+=== code
+def invent(table, n, rng, temperature=1.0):
+    name, context = "", "." * n
+    while True:
+        counts = table[context]
+        weights = [c ** (1 / temperature) for c in counts.values()]
+        letter = rng.choices(list(counts), weights=weights)[0]
+        if letter == ".":
+            return name
+        name, context = name + letter, (context + letter)[-n:]
+=== md
+Ignore `temperature` for now: at 1.0 it changes nothing. Now invent names with 1, 2 and 3 letters of memory.
+=== code
+for n in [1, 2, 3]:
+    table, rng = build(n), random.Random(0)
+    print(f"memory {n}: {[invent(table, n, rng) for _ in range(8)]}")
+=== md
+With more memory, the names get much more believable. But look closely at memory 3: are those invented, or are some of them just names from the training list?
+=== try
+Check: `name in names` is `True` if a name is in the training list. Predict how many of 100 names with memory 3 are copies, then run it. Then try memory 5.
+
+*Your answer:* ...
+--- code
+n = 3
+table, rng = build(n), random.Random(0)
+made = [invent(table, n, rng) for _ in range(100)]
+print(sum(name in names for name in made), "of 100 are copies of training names")
+=== md
+## 7. Temperature
+Chatbots have a setting called **temperature**. Below 1, likely letters get even likelier, so the model plays safe. Above 1, unlikely letters get more chances, so it gets more surprising, and eventually nonsense.
+=== code
+table = build(2)
+for temperature in [0.3, 1.0, 2.0]:
+    rng = random.Random(0)
+    print(f"temperature {temperature}: {[invent(table, 2, rng, temperature) for _ in range(8)]}")
+=== try
+Which temperature gives the most believable names, and which the most original? Try `0.6` and `1.5`. Which would you choose for a game that needs new character names?
+
+*Your answer:* ...
+=== md
+## 8. From letters to chatbots
+A chatbot works the same way: it predicts probabilities for what comes next, picks one, adds it on, and repeats. Three things are different:
+- It works on **tokens**, which are words or pieces of words, instead of single letters.
+- It remembers far more: thousands of tokens of context instead of 1 to 5 letters.
+- It can't use a counting table, because there are far too many possible contexts to count. Instead, a **neural network** (Module 07) is trained on huge amounts of text to *predict* the probabilities.
+That's also why a chatbot can sound fluent and still be wrong: it learned what text usually comes next, not what's true.
+=== try
+With 27 symbols and a memory of 5 letters, there are 27 × 27 × 27 × 27 × 27 possible contexts. Work it out with Python. How many of them did our names actually use? (`len(build(5))` tells you.)
+
+*Your answer:* ...
+=== md
+## You built this
+A list of names your model invented: new names only, not copies. Change `n` to the memory you like best, run it, and click the **Download** link to save it.
+=== code
+n = 3
+table, rng = build(n), random.Random(0)
+new = []
+while len(new) < 12:
+    name = invent(table, n, rng)
+    if name not in names and len(name) > 2:
+        new.append(name.capitalize())
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.axis("off")
+ax.set_title(f"Names my model invented (memory of {n} letters)")
+for i, name in enumerate(new):
+    ax.text(0.05 + 0.33 * (i % 3), 0.85 - 0.22 * (i // 3), name, fontsize=15, family="monospace")
+plt.show()
+bp.save_figure(fig, "m10_names.png")
+=== md
+## Recap
+- A **language model** learns what tends to come next from its training text, then writes by repeating: predict, pick, add, repeat.
+- Our model is a table of counts. Each count becomes a probability, and each pick is random, weighted by those probabilities.
+- More memory (**context**) makes the text more believable, but with little training text the model starts **copying** it instead of inventing.
+- **Temperature** trades safe for surprising.
+- Chatbots do the same thing with tokens, much longer context, and a neural network instead of a table.
