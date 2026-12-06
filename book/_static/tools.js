@@ -24,6 +24,10 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     addEventListener("scroll", spy, { passive: true });
     spy();
+    const edge = () => rail.classList.toggle("more", list.scrollLeft + list.clientWidth < list.scrollWidth - 4);
+    list.addEventListener("scroll", edge, { passive: true });
+    addEventListener("resize", edge);
+    edge();
     // stick just under the theme's top bar, whose height changes with the screen size
     const bar = document.querySelector(".bd-header-article");
     const stick = () => { if (bar) rail.style.top = `${Math.max(0, bar.getBoundingClientRect().height - 1)}px`; };

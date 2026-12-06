@@ -75,14 +75,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const order = [...BP_READY, "project"];
   const href = (id) => id === "project" ? `${root}project/brief.html` : `${root}modules/${id}/index.html`;
   const start = document.querySelector(".start-button[data-continue]");
+  const first = order.find((m) => !p.done.includes(m));  // the one rule for "next": the course map and sidebar use it too
   if (start && p.last && order.includes(p.last)) {
-    // finished the last one opened? point at the next unfinished step instead
-    const next = p.done.includes(p.last) ? order.find((m, i) => i > order.indexOf(p.last) && !p.done.includes(m)) : null;
-    const go = next || p.last;
-    start.href = href(go);
-    start.textContent = go === "project" ? "Continue: the final project" : `Continue: Module ${go}`;
-    if (!start.parentElement.querySelector(".secondary-link"))  // home already links back to start here
-      start.insertAdjacentHTML("afterend", ` <a class="start-over" href="${root}modules/00/index.html">or start again from Module 00</a>`);
+    if (!first) {
+      start.href = `${root}certificate.html`;
+      start.textContent = "You've finished: get your certificate";
+    } else {
+      start.href = href(first);
+      start.textContent = first === "project" ? "Continue: the final project" : `Continue: Module ${first}`;
+      // reading ahead (or behind)? a quiet way back to the page they were on
+      if (p.last !== first && !p.done.includes(p.last)) {
+        const back = p.last === "project" ? "the final project" : `Module ${p.last}`;
+        start.insertAdjacentHTML("afterend", ` <a class="start-over" href="${href(p.last)}">or go back to ${back}</a>`);
+      }
+    }
   }
 
   // project page: point out the modules it builds on that aren't finished here (a nudge, never a lock)
@@ -133,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const id = td.dataset.module;
     const items = (p.items || {})[id] || [];
     td.querySelectorAll("li[data-part]").forEach((li) => {
-      const on = li.dataset.part === "lab" ? !!(p.codes || {})[id] : items.includes(li.dataset.part);
+      const on = p.done.includes(id) || (li.dataset.part === "lab" ? !!(p.codes || {})[id] : items.includes(li.dataset.part));
       li.classList.toggle("on", on);
       li.querySelector(".visually-hidden").textContent = on ? ": done" : ": not done";
     });
@@ -161,8 +167,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".bd-sidebar-primary .toctree-l1 > a").forEach((a) => {
     const id = a.href.match(/\/modules\/(\d\d)\/index\.html/)?.[1] || (/\/project\/brief\.html/.test(a.href) ? "project" : null);  // resolved url: the current page's link is "#"
     if (!id) return;
-    if (p.done.includes(id)) a.insertAdjacentHTML("beforeend", ' <span class="nav-mark done">done</span>');
-    else if (id === nextId) a.insertAdjacentHTML("beforeend", ' <span class="nav-mark">next</span>');
+    if (p.done.includes(id)) a.insertAdjacentHTML("beforeend", '<span class="nav-mark done"><span class="visually-hidden">done</span></span>');
+    else if (id === nextId && p.last) a.insertAdjacentHTML("beforeend", '<span class="nav-mark">Next</span>');
+    else a.insertAdjacentHTML("beforeend", `<span class="nav-time">${id === "project" ? "4 periods" : "2½ h"}</span>`);
   });
 
   // privacy page: clear everything (shared chromebooks)
