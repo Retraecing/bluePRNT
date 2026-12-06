@@ -287,7 +287,7 @@ def m09_gap():
     for i, v in enumerate(vals):
         b.text(i, v + 0.02, f"{v:.2f}", ha="center")
     b.set_xticks(range(3), ["the team's test\n(two islands)", "every island", "Gentoo only"])
-    b.set(ylim=(0, 1), ylabel="accuracy guessing sex", title="2. A model trained on two islands")
+    b.set(ylim=(0, 1), ylabel="accuracy: male or female", title="2. A model trained on two islands")
     fig.tight_layout(); save(fig, "m09_gap.png")
 
 
@@ -437,7 +437,7 @@ def project_result():
     preds = KNeighborsClassifier(5).fit(train[f], train["sex"]).predict(test[f])
     right = preds == test["sex"]
     groups = {s: round(float(right[test["species"] == s].mean()), 2) for s in sorted(test["species"].unique())}
-    plan = {"client": "A penguin field team", "question": "Can body mass and flipper length tell a penguin's sex, so the team can skip the blood test?",
+    plan = {"client": "A penguin field team", "question": "Can body mass and flipper length tell male and female penguins apart, so the team can skip the blood test?",
             "rule": "I'd let the team use it only if it's right at least 0.8 of the time for every species.", "min_score": 0.8}
     card = {"name": "Example: the starter model", "trained_on": f"{len(train)} penguins from three islands, measured 2007 to 2009",
             "works_worst_for": f"Adelie, at {groups['Adelie']:.2f}", "verdict": "use it only for some groups",

@@ -108,7 +108,7 @@ Which of these belongs in a dataset card?
 
 ### Challenge (optional)
 
-At the end of the lab, score the team's model by sex instead of species: `group_accuracy(list(test["sex"]), preds, list(test["sex"]))`. Does it fail females or males more often? Using the scatter plot from step 5, explain why.
+At the end of the lab, score the team's model for males and females instead of by species: `group_accuracy(list(test["sex"]), preds, list(test["sex"]))`. Does it fail females or males more often? Using the scatter plot from step 5, explain why.
 
 ## Wrap up
 

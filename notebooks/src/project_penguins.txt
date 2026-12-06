@@ -4,7 +4,7 @@ You're the reviewer. Someone wants to use a model, and it's your job to build th
 **Time:** about 4 class periods. **You hand in:** this notebook (File > Download) and the poster it makes at the end.
 === md
 ## The brief: the penguin field team
-A research team counts male and female penguins every season to track how the colony is doing. Telling them apart needs a blood test, which means catching each penguin. The team asks: could a model tell a penguin's sex from measurements we can take in a minute with callipers and a scale, and then let the penguin go? They'd use it on all three species.
+A research team counts male and female penguins every season to track how the colony is doing. Telling them apart needs a blood test, which means catching each penguin. The team asks: could a model tell whether a penguin is male or female from measurements we can take in a minute with callipers and a scale, and then let the penguin go? They'd use it on all three species.
 The data is the Palmer penguins from Module 01. The next cell splits it three ways, as in Module 05: training, validation and a test set.
 === code
 import pandas as pd
@@ -52,7 +52,7 @@ plan = {
 bp.check_plan(plan)
 === md
 ## Step 2: the baseline
-The simplest guess: always say whichever sex is most common in the training set. A model that can't beat this isn't worth using (Module 02).
+The simplest guess: always say whichever is more common in the training set, male or female. A model that can't beat this isn't worth using (Module 02).
 === code
 most_common = train["sex"].mode()[0]
 baseline = (val["sex"] == most_common).mean()

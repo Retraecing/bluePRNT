@@ -410,16 +410,16 @@ def test_make_name_never_stops(capsys):
     assert "never stopped" in hint(capsys, bp.check_make_name, forever)
 
 
-PLAN = {"client": "a penguin field team", "question": "can size tell sex apart", "prediction": "about 0.85 overall",
+PLAN = {"client": "a penguin field team", "question": "can size tell males from females", "prediction": "about 0.85 overall",
         "rule": "at least 0.8 for every species", "min_score": 0.8}
-CARD = {"name": "Sexer", "trained_on": "186 penguins, three islands", "works_worst_for": "Adelie, at 0.70",
+CARD = {"name": "Field guide", "trained_on": "186 penguins, three islands", "works_worst_for": "Adelie, at 0.70",
         "verdict": "use it only for some groups", "why": "Adelie is below my rule of 0.8"}
 
 
 def test_plan(capsys):
     assert ok(capsys, bp.check_plan, PLAN)
     assert "filled" in hint(capsys, bp.check_plan, {**PLAN, "rule": "..."})
-    assert "short" in hint(capsys, bp.check_plan, {**PLAN, "question": "sex?"})
+    assert "short" in hint(capsys, bp.check_plan, {**PLAN, "question": "male?"})
     assert "between 0 and 1" in hint(capsys, bp.check_plan, {**PLAN, "min_score": 85})
     assert "lost" in hint(capsys, bp.check_plan, {"client": "x y z"})
 
