@@ -1,0 +1,196 @@
+=== md
+# Final project: would you trust this model? Mail digits
+You're the reviewer. Someone wants to use a model, and it's your job to build the best one you can, test it honestly, find who it fails, and tell them whether to trust it. You'll write your rule for "good enough" *before* you see a single score, so the numbers can't talk you into anything.
+**Time:** about 4 class periods. **You hand in:** this notebook (File > Download) and the poster it makes at the end.
+=== md
+## The brief: the mail sorter
+A small post office wants a machine to read the handwritten digits on parcels and sort them by area code. A camera photographs each digit and shrinks it to 8 × 8 pixels, like the digits in Module 08. But the camera isn't perfect: about half the digits arrive centred, and the rest are moved 1 or 2 pixels up, down, left or right. You saw in the Module 08 experiment what moving a digit does to a network.
+The next cell loads the digits and splits them three ways, as in Module 05: training, validation and a test set.
+=== code
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+
+digits = load_digits()
+X_rest, X_test, y_rest, y_test = train_test_split(digits.data, digits.target, test_size=0.25, random_state=0)
+X_train, X_val, y_train, y_val = train_test_split(X_rest, y_rest, test_size=0.25, random_state=0)
+print(len(X_train), "training,", len(X_val), "validation,", len(X_test), "test digits")
+=== md
+`move(X, dx, dy)` moves every image `dx` pixels right and `dy` pixels down (negative numbers go left and up), filling the gap with blank pixels.
+=== code
+def move(X, dx, dy):
+    imgs = np.pad(X.reshape(-1, 8, 8), ((0, 0), (2, 2), (2, 2)))
+    imgs = np.roll(imgs, (dy, dx), axis=(1, 2))
+    return imgs[:, 2:10, 2:10].reshape(-1, 64)
+=== md
+`like_the_mail` makes a set of digits look like the post office's: half stay centred, and the rest are moved 1 or 2 pixels. It also gives back how far each one was moved. The validation and test digits are made to look like the mail, because that's what the model will really see. The training digits are left as they are.
+=== code
+def like_the_mail(X, seed):
+    rng = np.random.default_rng(seed)
+    far = rng.choice([0, 1, 2], size=len(X), p=[0.5, 0.3, 0.2])
+    out = X.copy()
+    for i, f in enumerate(far):
+        if f:
+            dx, dy = rng.choice([-f, 0, f]), rng.choice([-f, f])
+            out[i] = move(X[i:i + 1], *((dx, dy) if rng.random() < 0.5 else (dy, dx)))[0]
+    return out, far
+
+X_val, val_far = like_the_mail(X_val, 2)
+X_test, test_far = like_the_mail(X_test, 1)
+=== md
+**The test set is locked until step 4.** Don't print it, plot it or score anything on it before then: once you've looked, it can't give you an honest answer any more.
+You *can* look at the validation digits. Here are the first eight, with how far each was moved.
+=== code
+fig, axes = plt.subplots(1, 8, figsize=(10, 2))
+for ax, img, label, f in zip(axes, X_val, y_val, val_far):
+    ax.imshow(img.reshape(8, 8), cmap="gray_r")
+    ax.set_title(f"{label}, moved {f}")
+    ax.axis("off")
+plt.show()
+=== md
+## Step 1: your plan, before any model
+Fill in the plan. Think about the post office: what happens to a parcel when the model reads a 3 as an 8? Then decide how good is good enough.
+- `client`: who will use the model. The post office, or someone else you think would use it.
+- `question`: what the model should answer for them.
+- `prediction`: your guess. How well will it work overall, and on which digits worst: centred ones, or moved ones?
+- `rule`: "I'd let them use it only if ...". Make it about **every group** of digits (centred, moved 1 pixel, moved 2 pixels), not just the average: Module 09 showed why.
+- `min_score`: the number in your rule, from 0 to 1.
+=== task
+# your code here
+plan = {
+    "client": "...",
+    "question": "...",
+    "prediction": "...",
+    "rule": "...",
+    "min_score": 0.0,
+}
+=== code
+bp.check_plan(plan)
+=== md
+## Step 2: the baseline
+The simplest guess: always say whichever digit is most common in the training set. A model that can't beat this isn't worth using (Module 02).
+=== code
+most_common = np.bincount(y_train).argmax()
+baseline = (y_val == most_common).mean()
+print(f"always guessing {most_common}: {baseline:.2f} on validation")
+=== md
+**Checkpoint: download your notebook now.** Click **File > Download**. Browsers on shared computers can lose work, and a saved copy means you can carry on next lesson.
+## Step 3: choose a model with the validation set
+You have two kinds of choice: which model, and whether to train it on **moved copies** of the training digits (the fix from the Module 08 experiment). `moved_copies(X, y, up_to)` gives back every training digit moved by every amount up to `up_to` pixels, in every direction. `up_to=2` makes 25 copies of each digit, so training takes longer.
+=== code
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.neural_network import MLPClassifier
+import warnings
+from sklearn.exceptions import ConvergenceWarning
+warnings.filterwarnings("ignore", category=ConvergenceWarning)
+
+def moved_copies(X, y, up_to):
+    shifts = [(dx, dy) for dx in range(-up_to, up_to + 1) for dy in range(-up_to, up_to + 1)]
+    return np.concatenate([move(X, dx, dy) for dx, dy in shifts]), np.concatenate([y] * len(shifts))
+=== md
+`score_on_validation` trains a model on the training digits, plus moved copies if you ask for them, and scores it on the validation digits.
+=== code
+def score_on_validation(model, up_to=0):
+    X_more, y_more = moved_copies(X_train, y_train, up_to)
+    model.fit(X_more, y_more)
+    return round(model.score(X_val, y_val), 2)
+=== md
+Here's one to start: the network from Module 08, with no moved copies. `tried` keeps a short description of every model you try, with its validation score.
+=== code
+tried = {}
+net = MLPClassifier(hidden_layer_sizes=(32,), learning_rate_init=0.01, max_iter=300, random_state=0)
+tried["network, 32 neurons, no moved copies"] = score_on_validation(net, up_to=0)
+tried
+=== md
+Now try at least two more. Change one thing at a time, so you know what made the difference. Some ideas:
+- **Moved copies:** `up_to=1` or `up_to=2`.
+- **Models:** `MLPClassifier(hidden_layer_sizes=(64,), learning_rate_init=0.01, max_iter=300, random_state=0)` (Module 07), `KNeighborsClassifier(3)` (Module 02), `RandomForestClassifier(random_state=0)` (Module 06).
+Copy the starter line once for each model you try, and change its description, its model or `up_to`. With `up_to=2`, a cell can take a minute: wait for the `[*]` to turn into a number.
+=== task
+# your code here
+# tried["a short description"] = score_on_validation(model, up_to=0)
+
+tried
+=== md
+Choose one. It doesn't have to be the top score: a smaller, faster model that's nearly as good can be a fine choice for a post office, as long as you say why. Set `chosen` to its description, copied exactly, and `final_model` and `final_up_to` to the same model and setting.
+=== task
+# your code here
+chosen = "network, 32 neurons, no moved copies"
+final_model = MLPClassifier(hidden_layer_sizes=(32,), learning_rate_init=0.01, max_iter=300, random_state=0)
+final_up_to = 0
+=== code
+bp.check_tried(tried, chosen)
+=== md
+## Step 4: one honest test
+Now, and only now, the test set. The next cell sets a counter to 0. The cell after it trains your chosen model, scores it on the test digits, and adds 1 to the counter every time it runs. Run the counter cell once, then the test cell **once**.
+=== code
+test_looks = 0
+=== md
+The test.
+=== code
+X_more, y_more = moved_copies(X_train, y_train, final_up_to)
+final_model.fit(X_more, y_more)
+test_preds = final_model.predict(X_test)
+test_score = (test_preds == y_test).mean()
+test_looks = test_looks + 1  # counts every run of this cell
+print(f"test: {test_score:.2f}   validation: {tried.get(chosen)}   baseline: {baseline:.2f}")
+=== md
+Check it.
+=== code
+bp.check_test(test_looks)
+=== try
+Is the test score close to the validation score? If it's a lot lower, what could that mean?
+
+*Your answer:* ...
+=== md
+## Step 5: who does it fail?
+An overall score can hide a group the model fails (Module 09). Score the digits by how far the camera moved them.
+=== code
+def group_accuracy(y_true, y_pred, groups):
+    result = {}
+    for g in sorted(set(groups)):
+        pairs = [(t, p) for t, p, grp in zip(y_true, y_pred, groups) if grp == g]
+        result[g] = round(float(sum(t == p for t, p in pairs)) / len(pairs), 2)
+    return result
+
+test_groups = [["centred", "moved 1 pixel", "moved 2 pixels"][f] for f in test_far]
+group_scores = group_accuracy(list(y_test), list(test_preds), test_groups)
+print(group_scores)
+print("test digits in each group:", {g: test_groups.count(g) for g in group_scores})
+=== try
+Which *digit* does it read worst? Change `test_groups` to `list(y_test)` in the `group_accuracy(...)` line and run it. Write down the worst digit and its score, then change it back before you go on.
+
+*Your answer:* ...
+=== md
+## Your verdict and model card
+Now decide. Your rule from step 1 is the line: "use it" needs every group to reach your `min_score`. Fill in the card:
+- `name`: give your model a name.
+- `trained_on`: what data, how many, and whether you added moved copies.
+- `works_worst_for`: which group, and its score. Add the worst digit too.
+- `verdict`: exactly one of `"use it"`, `"don't use it"` or `"use it only for some groups"`.
+- `why`: your reasons, using your numbers. If you looked at the test set more than once, say so here.
+=== task
+# your code here
+card = {
+    "name": "...",
+    "trained_on": "...",
+    "works_worst_for": "...",
+    "verdict": "...",
+    "why": "...",
+}
+=== code
+bp.check_verdict(card, group_scores, plan)
+=== md
+## You built this: your poster
+One page: your question, your rule, your scores and your verdict. Your class may put them up side by side, so make it something a classmate can read in a minute. Click the **Download** link under it to save it.
+=== code
+bp.save_poster(plan, card, test_score, test_looks, group_scores)
+=== md
+## Looking back
+Double-click this cell and write 2 or 3 sentences. Was your prediction from step 1 right? What surprised you? What would you need before you'd trust this model more?
+
+*Looking back:* ...
+
+Then click **File > Download** to save the finished notebook, and hand it in with your poster.

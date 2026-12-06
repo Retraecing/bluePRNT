@@ -1,0 +1,176 @@
+=== md
+# Final project: would you trust this model? Names for a game
+You're the reviewer. Someone wants to use a model, and it's your job to build the best one you can, test it honestly, find who it fails, and tell them whether to trust it. You'll write your rule for "good enough" *before* you see a single score, so the numbers can't talk you into anything.
+**Time:** about 4 class periods. **You hand in:** this notebook (File > Download) and the poster it makes at the end.
+=== md
+## The brief: the game studio
+A small studio is making a game with hundreds of characters, places or creatures, and nobody wants to invent every name by hand. They ask: could the tiny language model from Module 10 invent names for our world? The names must sound right for the game, and they must be **new**: a copy of a name from the training list isn't an invented name, and it might belong to a real person.
+You choose the world. The model learns from a list of words: the 828 first names from Module 10, or a list of your own.
+=== code
+import random
+from collections import Counter
+
+words = bp.load_names()
+# words = "type at least 40 of your own words here, separated by spaces".split()
+words = [w.lower() for w in words if w.isalpha()]
+known = set(words)
+print(len(words), "training words, for example:", words[:8])
+=== md
+**Want your own world?** Take the `#` off the second `words =` line, and replace the text in quotes with at least 40 words in the style you want: spells, planets, monsters, towns, robot names. Letters only, no spaces inside a word. The more words, the less the model copies them (the Module 10 experiment).
+Here are `build` and `invent` from Module 10: `build(n, words)` counts what follows every `n` letters, and `invent` writes one name with it.
+=== code
+def build(n, words):
+    table = {}
+    for word in words:
+        s = "." * n + word + "."
+        for i in range(n, len(s)):
+            table.setdefault(s[i - n:i], Counter())[s[i]] += 1
+    return table
+=== md
+`invent` is the same as in the Module 10 lab, temperature and all.
+=== code
+def invent(table, n, rng, temperature=1.0):
+    name, context = "", "." * n
+    while True:
+        counts = table[context]
+        weights = [c ** (1 / temperature) for c in counts.values()]
+        letter = rng.choices(list(counts), weights=weights)[0]
+        if letter == ".":
+            return name
+        name, context = name + letter, (context + letter)[-n:]
+=== md
+**How do you test a model that writes?** There's no right answer to compare with. Here's the plan: you choose settings by looking at names made with `random.Random(0)`. Those are your validation names. Then, at the end, you judge one fresh batch made with `random.Random(1)`, which you haven't seen: your test. And you judge it in two ways: a number (how many names are new) and a person (does a classmate believe them?).
+## Step 1: your plan, before any model
+Fill in the plan. Think about the studio: what goes wrong for them if a name is a copy, or if it sounds like nonsense? Then decide how good is good enough.
+- `client`: who will use the model. The studio, or someone else you think would use it.
+- `question`: what the model should do for them.
+- `prediction`: your guess. Which memory length will work best, and will short or long names be copied more?
+- `rule`: "I'd let them use it only if ...". Say what share of names must be new in **every** length group (short, medium and long), and how many of 10 a classmate must believe.
+- `min_score`: the share of new names in your rule, from 0 to 1.
+=== task
+# your code here
+plan = {
+    "client": "...",
+    "question": "...",
+    "prediction": "...",
+    "rule": "...",
+    "min_score": 0.0,
+}
+=== code
+bp.check_plan(plan)
+=== md
+## Step 2: the baseline
+`score_on_validation` invents 200 validation names with a given memory and temperature, prints the first 10, and gives back the share that are new. The simplest model remembers just 1 letter.
+=== code
+def score_on_validation(n, temperature=1.0):
+    table, rng = build(n, words), random.Random(0)
+    made = [invent(table, n, rng, temperature) for _ in range(200)]
+    print("for example:", [name.capitalize() for name in made[:10]])
+    return round(sum(name not in known for name in made) / len(made), 2)
+
+baseline = score_on_validation(1)
+print("new:", baseline)
+=== try
+Nearly every name is new, so the score is excellent. Would you give these names to the studio? What does that tell you about using the share of new names on its own?
+
+*Your answer:* ...
+=== md
+**Checkpoint: download your notebook now.** Click **File > Download**. Browsers on shared computers can lose work, and a saved copy means you can carry on next lesson.
+## Step 3: choose settings with the validation names
+Two choices: the memory `n` (how many letters the model remembers) and the `temperature` (Module 10: below 1 plays safe, above 1 gets surprising). `tried` keeps a short description of every setting you try, with its share of new names. **Read the example names too**: a new name nobody would believe isn't useful.
+=== code
+tried = {}
+tried["memory 2, temperature 1"] = score_on_validation(2, 1.0)
+tried
+=== md
+Now try at least two more. Change one thing at a time, so you know what made the difference. Try memory 3 and 4, and temperatures like 0.6 and 1.5. Copy the starter line once for each setting you try, and change its description and numbers.
+=== task
+# your code here
+# tried["a short description"] = score_on_validation(n, temperature)
+
+tried
+=== md
+Choose one. The highest share of new names isn't automatically the best: you saw why in step 2. Set `chosen` to its description, copied exactly, and `final_memory` and `final_temperature` to the same settings.
+=== task
+# your code here
+chosen = "memory 2, temperature 1"
+final_memory = 2
+final_temperature = 1.0
+=== code
+bp.check_tried(tried, chosen)
+=== md
+## Step 4: one honest test
+Now, and only now, the test names. The next cell sets a counter to 0. The cell after it invents 200 fresh names with `random.Random(1)`, scores them, shows you 10, and adds 1 to the counter every time it runs. Run the counter cell once, then the test cell **once**.
+=== code
+test_looks = 0
+=== md
+The test.
+=== code
+table, rng = build(final_memory, words), random.Random(1)
+test_made = [invent(table, final_memory, rng, final_temperature) for _ in range(200)]
+test_score = sum(name not in known for name in test_made) / len(test_made)
+test_looks = test_looks + 1  # counts every run of this cell
+print(f"test: {test_score:.2f} new   validation: {tried.get(chosen)}")
+print("ten test names:", ", ".join(name.capitalize() for name in test_made[:10]))
+=== md
+Check it.
+=== code
+bp.check_test(test_looks)
+=== md
+**The person test.** Show the ten test names to a classmate without telling them which brief you have. Ask: "which of these could be names in my game's world?" Count how many they pick. If you're working alone, count them yourself, and say so in your card.
+=== task
+# your code here
+believable = 0  # out of 10
+=== md
+## Step 5: who does it fail?
+An overall score can hide a group the model fails (Module 09). Here, the groups are names of different lengths: is the model inventing all of them, or copying some?
+=== code
+def length_group(name):
+    return "short (1-4)" if len(name) <= 4 else "medium (5-7)" if len(name) <= 7 else "long (8+)"
+
+def group_new(names, groups):
+    result = {}
+    for g in [g for g in ["short (1-4)", "medium (5-7)", "long (8+)"] if g in groups]:
+        in_g = [name for name, grp in zip(names, groups) if grp == g]
+        result[g] = round(sum(name not in known for name in in_g) / len(in_g), 2)
+    return result
+
+test_groups = [length_group(name) for name in test_made]
+group_scores = group_new(test_made, test_groups)
+print(group_scores)
+print("test names in each group:", {g: test_groups.count(g) for g in group_scores})
+=== try
+Which group gets copied most? Using what you learned about contexts in Module 10, explain why.
+
+*Your answer:* ...
+=== md
+## Your verdict and model card
+Now decide. Your rule from step 1 is the line: "use it" needs every group to reach your `min_score`, and your classmate's count to reach your number. Fill in the card:
+- `name`: give your model a name.
+- `trained_on`: which words, how many, and where they came from.
+- `works_worst_for`: which group, and its share of new names.
+- `verdict`: exactly one of `"use it"`, `"don't use it"` or `"use it only for some groups"`.
+- `why`: your reasons, using your numbers, including how many of 10 your classmate believed. If you looked at the test names more than once, say so here.
+=== task
+# your code here
+card = {
+    "name": "...",
+    "trained_on": "...",
+    "works_worst_for": "...",
+    "verdict": "...",
+    "why": "...",
+}
+=== code
+bp.check_verdict(card, group_scores, plan)
+=== md
+## You built this: your poster
+One page: your question, your rule, your scores and your verdict. Your class may put them up side by side, so make it something a classmate can read in a minute. Click the **Download** link under it to save it.
+=== code
+bp.save_poster(plan, card, test_score, test_looks, group_scores)
+=== md
+## Looking back
+Double-click this cell and write 2 or 3 sentences. Was your prediction from step 1 right? What surprised you? What would you need before you'd trust this model more?
+
+*Looking back:* ...
+
+Then click **File > Download** to save the finished notebook, and hand it in with your poster.
