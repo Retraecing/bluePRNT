@@ -243,9 +243,14 @@ def result_fig(mid, root):
 
 # home masthead: the wordmark's letters, then a call whose argument types and changes (tools.js runs it).
 # phrases stay at 16 characters or fewer: the call reserves room for the longest, so nothing moves while it types
-PHRASES = ["Machine Learning", "Zero-to-ML", "Your first model", "In your browser", "No account"]
+# title case, like the module titles they come from
+PHRASES = ["Machine Learning", "Zero-to-ML", "Your First Model", "Gradient Descent", "Decision Trees",
+           "Neural Networks", "Computer Vision", "How AI Writes"]
 REST = "Zero-to-ML"  # what shows without javascript or with reduced motion
-FS, ADV, TX = 54, 54 * 0.6, 30  # argument font size, plex mono's advance (600/1000 em), where the text starts
+# the argument's capitals stand as tall as the name's (plex mono caps are 0.698 em; the logo's run 10..80), so the
+# logo's parentheses fit it the way they fit the name. they reach a little lower here, to hold g and y
+FS, ADV, TX = 100, 100 * 0.6, 30  # argument font size, plex mono's advance (600/1000 em), where the text starts
+CALL_H, PAREN_END = 104, 99       # the call's viewbox height and where its parentheses end
 
 
 def hero():
@@ -259,15 +264,16 @@ def hero():
     letters = (f'<svg class="wm" viewBox="-1 0 {end:g} 90" data-stops="{stops}" aria-hidden="true" focusable="false">'
                f'<clipPath id="wm-type"><rect x="-1" y="0" width="{end + 1:g}" height="90"/></clipPath>'
                f'<g clip-path="url(#wm-type)">{inner}</g><rect class="caret" x="0" y="20" width="4" height="66"/></svg>')
-    # the call: same parentheses as the logo (scripts/make_logo.py paren(): y 3..87, depth 11, weight 9)
-    r = (42 * 42 + 11 * 11) / 22
+    # the call: the logo's parentheses (scripts/make_logo.py paren(): from y 3, depth 11, weight 9), longer to hold descenders
+    hh = (PAREN_END - 3) / 2
+    r = (hh * hh + 11 * 11) / 22
     n = len(REST) + 2
     width = TX + 18 * ADV + 34
-    call = (f'<svg class="call" viewBox="0 0 {width:g} 90" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">'
-            f'<g class="parens" fill="none" stroke-width="9"><path d="M17,3 A{r:.2f},{r:.2f} 0 0 0 17,87"/>'
-            f'<path class="rp" d="M0,3 A{r:.2f},{r:.2f} 0 0 1 0,87" transform="translate({TX + n * ADV + 12:.1f})"/></g>'
+    call = (f'<svg class="call" viewBox="0 0 {width:g} {CALL_H}" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">'
+            f'<g class="parens" fill="none" stroke-width="9"><path d="M17,3 A{r:.2f},{r:.2f} 0 0 0 17,{PAREN_END}"/>'
+            f'<path class="rp" d="M0,3 A{r:.2f},{r:.2f} 0 0 1 0,{PAREN_END}" transform="translate({TX + n * ADV + 12:.1f})"/></g>'
             f'<text x="{TX}" y="80" font-size="{FS}">"{REST}"</text>'
-            f'<rect class="caret" x="0" y="36" width="4" height="50"/></svg>')
+            f'<rect class="caret" x="0" y="8" width="5" height="90"/></svg>')
     pause = ('<button class="type-pause" type="button" aria-pressed="false" hidden>'
              '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/>'
              '<path class="i-play" d="M5 3l8 5-8 5z"/></svg><span class="visually-hidden">Pause the title animation</span></button>')

@@ -282,7 +282,8 @@ nav.az { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin: 1rem 0 2re
 .bd-article h1.wordmark { display: flex; flex-wrap: wrap; row-gap: 0.4rem; margin: 0; line-height: 0; }
 h1.wordmark svg { display: block; height: 3.25rem; width: auto; overflow: visible; }
 h1.wordmark .call .parens { stroke: var(--bp-cobalt); }
-h1.wordmark .call text { font-family: var(--bp-mono); font-weight: 500; letter-spacing: 0; fill: var(--bp-cobalt); white-space: pre; }  /* positions assume plex mono's 0.6em advance */
+h1.wordmark svg.call { height: calc(3.25rem * 104 / 90); max-width: 100%; }  /* same scale as the name: its viewbox is 104 tall, not 90 */
+h1.wordmark .call text { font-family: var(--bp-mono); font-weight: 400; letter-spacing: 0; fill: var(--bp-cobalt); white-space: pre; }  /* positions assume plex mono's 0.6em advance */
 h1.wordmark .caret { fill: var(--bp-cobalt); opacity: 0; }
 h1.wordmark.typing .caret { opacity: 1; }
 h1.wordmark .caret.blink { animation: bp-blink 1.05s steps(1) infinite; }
@@ -295,7 +296,7 @@ h1.wordmark.paused .caret { animation: none; }
 .type-pause svg { width: 0.85rem; height: 0.85rem; fill: currentColor; }
 .type-pause .i-play, .type-pause[aria-pressed="true"] .i-pause { display: none; }
 .type-pause[aria-pressed="true"] .i-play { display: inline; }
-@media (max-width: 40rem) { h1.wordmark svg { height: 2.5rem; } }
+@media (max-width: 40rem) { h1.wordmark svg { height: 2.5rem; } h1.wordmark svg.call { height: calc(2.5rem * 104 / 90); } }
 
 /* small motions that say something changed: progress fills in, a step's tick lands when it's done */
 @media (prefers-reduced-motion: no-preference) {
