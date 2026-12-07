@@ -36,80 +36,109 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // home title: the wordmark types itself, then bluePRNT("...") cycles its phrases. without js or with reduced motion
-  // the page shows the static title the build wrote. the loop stops off screen, in a hidden tab, or on the pause button
+  // the page shows the static title the build wrote. the loop stops off screen, in a hidden tab, or on the pause button.
+  // click the phrase (or tab to it) to write your own words; nothing is kept
   const hero = document.querySelector("h1.wordmark[data-phrases]");
-  // the build places ")" from plex mono's nominal width; browsers round glyph widths at small sizes, so measure and re-place
-  const TX = 30;  // where the argument starts, as in book/_ext/course.py hero()
-  const closeParen = () => {
-    const t = hero.querySelector(".call text");
-    hero.querySelector(".call .rp").setAttribute("transform", `translate(${TX + (t.textContent ? t.getComputedTextLength() : 0) + 12})`);
-  };
-  if (hero) document.fonts.ready.then(closeParen);
-  if (hero && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (hero) {
+    const TX = 30;  // where the argument starts, as in book/_ext/course.py lockup()
     const wm = hero.querySelector("svg.wm"), call = hero.querySelector("svg.call");
-    const clip = wm.querySelector("#wm-type rect"), wcaret = wm.querySelector(".caret");
-    const stops = wm.dataset.stops.split(" ").map(Number);
     const text = call.querySelector("text"), caret = call.querySelector(".caret");
-    const phrases = JSON.parse(hero.dataset.phrases);
-    const button = hero.parentElement.querySelector(".type-pause");
-    let paused = false, onScreen = true;
-    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(hero);
-    // a wait that only counts time while the title is running (paused, off screen and hidden tabs don't use it up)
-    const wait = (ms) => new Promise((done) => {
-      let left = ms, last = performance.now();
-      const step = () => {
-        const now = performance.now();
-        if (!paused && onScreen && !document.hidden) left -= Math.min(now - last, 250);  // cap: a long gap means the tab was away
-        last = now;
-        if (left <= 0) done(); else setTimeout(step, Math.min(left, 40));
-      };
-      setTimeout(step, Math.min(left, 40));
-    });
-    const jitter = (a, b) => a + Math.random() * (b - a);  // people don't type at a metronome's pace
+    const rest = text.textContent;  // the static title, for when someone clears their own words
+    const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let own = false;  // someone is writing their own words: the cycle waits for them
     // the argument: quotes open as a pair, like an editor, with the caret between them
     const render = (typed, quoted) => {
-      const s = quoted ? `"${typed}"` : "";
-      text.textContent = s;
+      text.textContent = quoted ? `"${typed}"` : "";
       caret.setAttribute("x", TX + (quoted ? text.getSubStringLength(0, 1 + typed.length) : 0) - 2);
-      closeParen();
+      bpPlaceCall(call);  // measured: browsers round glyph widths, so the build's ")" is only close
     };
     const blink = (on) => caret.classList.toggle("blink", on);
-    button.hidden = false;
-    button.addEventListener("click", () => {
-      paused = !paused;
-      button.setAttribute("aria-pressed", String(paused));
-      button.querySelector(".visually-hidden").textContent = paused ? "Play the title animation" : "Pause the title animation";
-      hero.classList.toggle("paused", paused);
+    document.fonts.ready.then(() => bpPlaceCall(call));
+
+    const input = hero.parentElement.querySelector(".own-arg");
+    const room = call.viewBox.baseVal.width - TX - 34;  // the call's space, kept for the longest phrase
+    call.insertAdjacentHTML("afterbegin", "<title>Click to write your own</title>");
+    call.addEventListener("click", () => input.focus());
+    input.addEventListener("focus", () => {
+      own = true;
+      hero.classList.add("typing", "own");
+      caret.classList.remove("off");
+      call.style.visibility = "";
+      render(input.value, true);
+      blink(true);
     });
-    (async () => {
-      hero.classList.add("typing");
-      call.style.visibility = "hidden";
-      clip.setAttribute("width", 0);
-      wcaret.setAttribute("x", 2);
-      await wait(450);
-      for (const x of stops) {  // the name, one letter at a time
-        clip.setAttribute("width", x + 1);
-        wcaret.setAttribute("x", x + 4);
-        await wait(jitter(70, 140));
+    input.addEventListener("input", () => {
+      render(input.value, true);
+      while (input.value && text.getComputedTextLength() > room) {  // keep it inside the title
+        input.value = input.value.slice(0, -1);
+        render(input.value, true);
       }
-      await wait(260);
-      wcaret.remove();
-      render("", false);
-      call.style.visibility = "";  // "(" typed, ")" closes itself
-      await wait(420);
-      for (let k = 0; ; k = (k + 1) % phrases.length) {
-        const p = phrases[k];
-        render("", true);
-        await wait(180);
-        for (let j = 1; j <= p.length; j++) { render(p.slice(0, j), true); await wait(jitter(45, 105)); }
-        blink(true);
-        await wait(2300);
-        blink(false);
-        for (let j = p.length - 1; j >= 0; j--) { render(p.slice(0, j), true); await wait(28); }
+    });
+    input.addEventListener("blur", () => {
+      blink(false);
+      hero.classList.remove("own");
+      if (input.value.trim()) { caret.classList.add("off"); return; }  // their words stay until they clear them
+      input.value = "";
+      own = false;
+      if (!motion) { hero.classList.remove("typing"); text.textContent = rest; bpPlaceCall(call); }
+    });
+
+    if (motion) {
+      const clip = wm.querySelector("#wm-type rect"), wcaret = wm.querySelector(".caret");
+      const stops = wm.dataset.stops.split(" ").map(Number);
+      const phrases = JSON.parse(hero.dataset.phrases);
+      const button = hero.parentElement.querySelector(".type-pause");
+      let paused = false, onScreen = true;
+      new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(hero);
+      // a wait that only counts time while the title is running (paused, off screen, hidden tabs and own words don't use it up)
+      const wait = (ms) => new Promise((done) => {
+        let left = ms, last = performance.now();
+        const step = () => {
+          const now = performance.now();
+          if (!paused && !own && onScreen && !document.hidden) left -= Math.min(now - last, 250);  // cap: a long gap means the tab was away
+          last = now;
+          if (left <= 0) done(); else setTimeout(step, Math.min(left, 40));
+        };
+        setTimeout(step, Math.min(left, 40));
+      });
+      const jitter = (a, b) => a + Math.random() * (b - a);  // people don't type at a metronome's pace
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        paused = !paused;
+        button.setAttribute("aria-pressed", String(paused));
+        button.querySelector(".visually-hidden").textContent = paused ? "Play the title animation" : "Pause the title animation";
+        hero.classList.toggle("paused", paused);
+      });
+      (async () => {
+        hero.classList.add("typing");
+        call.style.visibility = "hidden";
+        clip.setAttribute("width", 0);
+        wcaret.setAttribute("x", 2);
+        await wait(450);
+        for (const x of stops) {  // the name, one letter at a time
+          clip.setAttribute("width", x + 1);
+          wcaret.setAttribute("x", x + 4);
+          await wait(jitter(70, 140));
+        }
+        await wait(260);
+        wcaret.remove();
         render("", false);
-        await wait(380);
-      }
-    })();
+        call.style.visibility = "";  // "(" typed, ")" closes itself
+        await wait(420);
+        for (let k = 0; ; k = (k + 1) % phrases.length) {
+          const p = phrases[k];
+          render("", true);
+          await wait(180);
+          for (let j = 1; j <= p.length; j++) { render(p.slice(0, j), true); await wait(jitter(45, 105)); }
+          blink(true);
+          await wait(2300);
+          blink(false);
+          for (let j = p.length - 1; j >= 0; j--) { render(p.slice(0, j), true); await wait(28); }
+          render("", false);
+          await wait(380);
+        }
+      })();
+    }
   }
 
   // syllabus: a start date fills in the week each module starts ("1 (1)" = standard week (fast-track week))

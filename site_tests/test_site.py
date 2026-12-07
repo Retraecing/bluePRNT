@@ -208,3 +208,15 @@ def test_launch_basics():
     assert "Sitemap: https://mlblueprnt.org/sitemap.xml" in (SITE / "robots.txt").read_text(encoding="utf-8")
     sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
     assert "<loc>https://mlblueprnt.org/</loc>" in sitemap and "modules/03/index.html" in sitemap and "project/brief.html" in sitemap
+
+
+def test_fun_and_moving():
+    # stickers on every stage of the course map, bluePRNT("name") and all six on the certificate, the move page, write-your-own
+    home = (SITE / "index.html").read_text(encoding="utf-8")
+    assert home.count('class="sticker-slot" data-mods=') == 6 and 'data-mods="project"' in home
+    assert 'class="own-arg visually-hidden"' in home
+    cert = (SITE / "certificate.html").read_text(encoding="utf-8")
+    assert 'class="cert-mark"' in cert and cert.count("<figure><svg class=\"sticker\"") == 6
+    move = (SITE / "move.html").read_text(encoding="utf-8")
+    assert 'class="move-code"' in move and 'class="move-in"' in move and 'class="move-load start-button"' in move
+    assert "move.md" in (SITE.parent.parent / "privacy.md").read_text(encoding="utf-8")

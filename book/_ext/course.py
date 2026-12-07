@@ -255,31 +255,79 @@ LONGEST, REST_W = 880, 546
 CALL_H, PAREN_END = 104, 99       # the call's viewbox height and where its parentheses end
 
 
-def hero():
-    import html, json
-    assert all(len(p) <= 16 for p in PHRASES) and REST in PHRASES  # 16 characters is about LONGEST wide in jost
+def lockup(arg, arg_w, width, typing=False):
+    # bluePRNT("arg"): the wordmark's letters, then a call in the logo's parentheses (scripts/make_logo.py paren():
+    # from y 3, depth 11, weight 9, here longer to hold descenders). typing adds the clip and carets the home title animates
     logo = (Path(__file__).parents[1] / "_static" / "logo.svg").read_text(encoding="utf-8")
     stops = re.search(r'data-stops="([^"]+)"', logo)[1]
     end = float(stops.split()[-1]) + 8
-    # the letters alone, under a clip the script widens one letter at a time, with a caret that follows
     inner = re.sub(r'<g class="parens".*?</g>', "", logo.split("</title>", 1)[1].rsplit("</svg>", 1)[0], flags=re.S)
-    letters = (f'<svg class="wm" viewBox="-1 0 {end:g} 90" data-stops="{stops}" aria-hidden="true" focusable="false">'
-               f'<clipPath id="wm-type"><rect x="-1" y="0" width="{end + 1:g}" height="90"/></clipPath>'
-               f'<g clip-path="url(#wm-type)">{inner}</g><rect class="caret" x="0" y="20" width="4" height="66"/></svg>')
-    # the call: the logo's parentheses (scripts/make_logo.py paren(): from y 3, depth 11, weight 9), longer to hold descenders
+    if typing:  # a clip the script widens one letter at a time, with a caret that follows
+        inner = (f'<clipPath id="wm-type"><rect x="-1" y="0" width="{end + 1:g}" height="90"/></clipPath>'
+                 f'<g clip-path="url(#wm-type)">{inner}</g><rect class="caret" x="0" y="20" width="4" height="66"/>')
+    letters = (f'<svg class="wm" viewBox="-1 0 {end:g} 90" data-stops="{stops}" aria-hidden="true" focusable="false">{inner}</svg>')
     hh = (PAREN_END - 3) / 2
     r = (hh * hh + 11 * 11) / 22
-    width = TX + LONGEST + 34  # room for the longest phrase, so nothing moves while it types
+    text = f'"{arg}"' if arg else ""
     call = (f'<svg class="call" viewBox="0 0 {width:g} {CALL_H}" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">'
             f'<g class="parens" fill="none" stroke-width="9"><path d="M17,3 A{r:.2f},{r:.2f} 0 0 0 17,{PAREN_END}"/>'
-            f'<path class="rp" d="M0,3 A{r:.2f},{r:.2f} 0 0 1 0,{PAREN_END}" transform="translate({TX + REST_W + 12})"/></g>'
-            f'<text x="{TX}" y="80" font-size="{FS}">"{REST}"</text>'
-            f'<rect class="caret" x="0" y="8" width="5" height="90"/></svg>')
+            f'<path class="rp" d="M0,3 A{r:.2f},{r:.2f} 0 0 1 0,{PAREN_END}" transform="translate({TX + arg_w + 12})"/></g>'
+            f'<text x="{TX}" y="80" font-size="{FS}">{text}</text>'
+            + ('<rect class="caret" x="0" y="8" width="5" height="90"/>' if typing else "") + "</svg>")
+    return letters + call
+
+
+def hero():
+    import html, json
+    assert all(len(p) <= 16 for p in PHRASES) and REST in PHRASES  # 16 characters is about LONGEST wide in jost
     pause = ('<button class="type-pause" type="button" aria-pressed="false" hidden>'
              '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/>'
              '<path class="i-play" d="M5 3l8 5-8 5z"/></svg><span class="visually-hidden">Pause the title animation</span></button>')
+    # click the phrase (or tab to it) and write your own; nothing is kept
+    own = ('<input class="own-arg visually-hidden" type="text" maxlength="24" autocomplete="off" spellcheck="false" '
+           'aria-label="Write your own words in the title (just for fun, nothing is saved)">')
     return (f'<div class="wordmark-row"><h1 class="wordmark" data-phrases="{html.escape(json.dumps(PHRASES))}">'
-            f'<span class="visually-hidden">bluePRNT</span>{letters}{call}</h1>{pause}</div>')
+            f'<span class="visually-hidden">bluePRNT</span>{lockup(REST, REST_W, TX + LONGEST + 34, typing=True)}</h1>{own}{pause}</div>')
+
+
+# stage stickers: the brand's parentheses around a small mark for each stage of the course, earned when every
+# module in the stage is finished (progress.js). drawn on a 64 box in one stroke, like the logo
+STICKER_MARKS = {
+    "Foundations": '<path d="M22,21 L30,28 L22,35 M32,41 H42"/>',                               # >_ a first line of code
+    "How models learn": '<path d="M21,21 Q32,49 43,21"/><circle cx="32" cy="29.6" r="3.3" class="dot"/>',  # a ball resting at the bottom of the loss valley
+    "Models you can trust": '<path d="M21,33 L28,40 L43,23"/>',                                   # a check that passed
+    "Neural networks": '<path d="M24,24 L40,32 L24,40"/><circle cx="24" cy="24" r="3.2"/><circle cx="24" cy="40" r="3.2"/><circle cx="40" cy="32" r="3.2"/>',
+    "ML in the world": '<circle cx="32" cy="32" r="10.5"/><ellipse cx="32" cy="32" rx="4.5" ry="10.5"/><path d="M21.5,32 H42.5"/>',
+    "Your own model": '<path d="M25,45 V19 M25,20 H41 L37,26.5 L41,33 H25"/>',                    # a flag: you planted your own
+}
+
+
+assert set(STICKER_MARKS) == {m["stage"] for m in MODS}, "a stage in the home table has no sticker"
+
+
+def sticker(stage):
+    return (f'<svg class="sticker" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="disc" cx="32" cy="32" r="30"/>'
+            f'<g class="mark" fill="none" stroke-width="4.2"><path d="M15,15 A26,26 0 0 0 15,49"/><path d="M49,15 A26,26 0 0 1 49,49"/>'
+            f'{STICKER_MARKS[stage]}</g></svg>')
+
+
+def stage_rows(body):
+    # course map: each stage heading carries its sticker and the modules that earn it
+    def row(x):
+        mods = " ".join(m["id"] for m in MODS if m["stage"] == x[1])
+        return (f'<tr class="stage"><th colspan="4" scope="rowgroup"><span class="sticker-slot" data-mods="{mods}">{sticker(x[1])}</span>'
+                f'{x[1]}<span class="visually-hidden stage-state"></span></th></tr>')
+    return re.sub(r'<tr class="stage"><th colspan="4" scope="rowgroup">([^<]+)</th></tr>', row, body)
+
+
+def certificate(body):
+    # the certificate's mark is bluePRNT("their name") (tools.js fills it in), and it shows the six stickers
+    mark = (f'<div class="cert-mark">{lockup("", 0, TX + 34)}</div>')
+    stickers = '<div class="cert-stickers">' + "".join(
+        f'<figure>{sticker(s)}<figcaption>{s}</figcaption></figure>' for s in STICKER_MARKS) + "</div>"
+    body = body.replace('<p class="cert-kicker">bluePRNT · A free machine-learning course</p>',
+                        mark + '<p class="cert-kicker">A free machine-learning course</p>', 1)
+    return body.replace('<div class="cert-foot">', stickers + '<div class="cert-foot">', 1)
 
 
 def crumb(m, root):
@@ -363,6 +411,7 @@ def page(app, pagename, templatename, ctx, doctree):
                          lambda x: static_code(unquote(x[1])) + x[0], ctx["body"], flags=re.S)
     if pagename == "index":
         ctx["body"] = re.sub(r"<h1>bluePRNT<a [^>]*>#</a></h1>", lambda x: hero(), ctx["body"], count=1)
+        ctx["body"] = stage_rows(ctx["body"])
         def row(x):
             mid = x[4] or "project"
             node = f'<td class="wk" aria-hidden="true">{mid}</td>' if mid != "project" else '<td class="wk final" aria-hidden="true">Final</td>'
@@ -371,11 +420,13 @@ def page(app, pagename, templatename, ctx, doctree):
                              row, ctx["body"])
     if pagename == "glossary":
         ctx["body"] = glossary(ctx["body"])
+    if pagename == "certificate":
+        ctx["body"] = certificate(ctx["body"])
 
 
 def setup(app):
     app.connect("html-page-context", page)
     app.connect("build-finished", sitemap)
     # these pages are built from other files (home table, lesson sources), so never trust the incremental cache
-    app.connect("env-get-outdated", lambda *a: ["glossary", *(m["href"][:-5] for m in MODS)])
+    app.connect("env-get-outdated", lambda *a: ["glossary", "index", "certificate", *(m["href"][:-5] for m in MODS)])
     return {"parallel_read_safe": True}
