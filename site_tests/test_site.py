@@ -220,3 +220,11 @@ def test_fun_and_moving():
     move = (SITE / "move.html").read_text(encoding="utf-8")
     assert 'class="move-code"' in move and 'class="move-in"' in move and 'class="move-load start-button"' in move
     assert "move.md" in (SITE.parent.parent / "privacy.md").read_text(encoding="utf-8")
+
+
+def test_console_opens_full_size():
+    # the try-it console collapses only before it's started: jupyterlite_sphinx keeps the button's "unclicked" class after
+    # a click, so a rule keyed on it squeezed the running console to 70px. and rail labels must not widen the page on phones
+    css = (SITE / "_static" / "blueprnt.css").read_text(encoding="utf-8")
+    assert ".jupyterlite_sphinx_iframe_container:not(:has(iframe))" in css and ":has(.jupyterlite_sphinx_try_it_button_unclicked)" not in css
+    assert re.search(r"\.step-rail li \{[^}]*position: relative", css)

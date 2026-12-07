@@ -164,7 +164,7 @@ body.bp-hide-sidebar .bd-sidebar-primary { display: none !important; }
   border-top: 1px solid var(--bp-rule); border-bottom: 1px solid var(--bp-rule); }
 .step-rail ol { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scrollbar-width: none; counter-reset: step; }
 .step-rail ol::-webkit-scrollbar { display: none; }
-.step-rail li { flex: 1 0 auto; counter-increment: step; }
+.step-rail li { flex: 1 0 auto; counter-increment: step; position: relative; }  /* holds its visually-hidden "(done)": unheld, it escaped the scrolling list and widened the page on phones */
 .step-rail a { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.45rem; height: 100%; box-sizing: border-box;
   padding: 0.6rem 0.6rem 0.55rem; color: var(--bp-ink); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
 .step-rail li + li a { border-left: 1px solid var(--bp-hair); }
@@ -204,7 +204,8 @@ html { scroll-padding-top: 8.5rem; }  /* jumping to a step lands below the top b
   padding: 0.6rem 1.2rem; border-radius: 3px !important; box-shadow: none !important; background: var(--bp-cobalt) !important;
   color: #fff !important; font-family: var(--pst-font-family-base) !important; font-size: 0.95rem !important; font-weight: 500; }
 .jupyterlite_sphinx_iframe_container:hover .jupyterlite_sphinx_try_it_button { background: var(--bp-cobalt-2) !important; }
-@media (max-width: 640px) { .jupyterlite_sphinx_iframe_container { height: 300px !important; } }
+/* phones: the console takes the panel's full width and a little more height, so starter code doesn't wrap */
+@media (max-width: 640px) { .jupyterlite_sphinx_iframe_container { height: 360px !important; width: calc(100% + 2rem) !important; margin-left: -1rem; } }
 .try-code { margin: 0 0 0.4rem; }
 details.howto { margin: 0 0 1rem; font-size: 0.95rem; }
 details.howto summary { cursor: pointer; color: var(--bp-cobalt); }
@@ -584,7 +585,8 @@ body:has(.step-rail) .bd-sidebar-secondary, body:has(.step-rail) .secondary-togg
 .bd-article section:is([id="try-it"], [id^="lab-"], [id^="experiment-"], #you-built-this) { max-width: 38rem; box-sizing: border-box; }
 .bd-article section#hand-in-this-module > p { font-size: 0.92rem; color: var(--bp-ink-2); }
 /* the console waits as a button, not a 440px blank box, until it's started */
-.jupyterlite_sphinx_iframe_container:has(.jupyterlite_sphinx_try_it_button_unclicked) { height: 4.5rem !important; }
+/* (keyed on the iframe, not the button: the plugin only hides the button on start and keeps its "unclicked" class) */
+.jupyterlite_sphinx_iframe_container:not(:has(iframe)) { height: 4.5rem !important; }
 /* phones: a fade on the step rail's edge says there are more steps to the side */
 .step-rail.more ol { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
 /* the module number is in the course-map node; the title keeps it for screen readers only */
