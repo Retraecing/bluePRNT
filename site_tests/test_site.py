@@ -145,11 +145,14 @@ def test_course_tools():
         html = (SITE / "modules" / f"{i:02d}" / "index.html").read_text(encoding="utf-8")
         assert html.count("data-item=") == 3 and "I finished this module" not in html, i
         assert f'placeholder="BP-{i:02d}-XXXX-XX"' in html, i
-        # header: three things you'll learn, then a rail of every step, each linked to a section that exists
-        assert html.count("<li>", html.index('class="objectives"'), html.index('class="step-rail"')) == 3 and "At a glance" not in html, i
+        # header: the goal and the facts, no list, then a rail of every step (wrap up included), each linked to a section that exists
+        assert 'class="objectives"' not in html and "At a glance" not in html, i
         rail = html.split('class="step-rail"', 1)[1].split("</nav>", 1)[0]
         steps = re.findall(r'href="#([^"]+)"', rail)
-        assert len(steps) == 6 and all(f'id="{s}"' in html for s in steps), (i, steps)
+        assert len(steps) == 7 and "wrap-up" in steps and all(f'id="{s}"' in html for s in steps), (i, steps)
+        # the lab leads (it says how many checks), colab is a quiet line, the hand-in code and teacher notes are there
+        assert re.search(r"Required · about \d+ minutes · \d+ checks", html) and 'class="colab-alt"' in html and "or open in Colab" not in html, i
+        assert 'class="handin-code" hidden' in html and html.count('id="for-teachers"') == 1 and "Ask the class" in html, i
     proj = (SITE / "project" / "brief.html").read_text(encoding="utf-8")
     assert proj.count("data-item=") == 2 and 'placeholder="BP-PR-XXXX-XX"' in proj and 'class="prereq"' in proj
     assert 'class="verify-input"' in (SITE / "verify.html").read_text(encoding="utf-8")

@@ -18,7 +18,7 @@ orphan: true
 **Ways to use it.** One lesson: Module 02 or 03. A 4-week unit: Modules 01 to 05. A capstone: the final project, after 02, 05 and 09. The whole course: one module a week for 12 weeks. The [syllabus](syllabus.md) can put dates on every week for you.
 
 **Checking work.**
-- **Completion codes:** each lab's last cell prints a code only once every check in it has passed. Students paste it into the lesson's hand-in checklist. Check any code at **mlblueprnt.org/verify**.
+- **Completion codes:** each lab's last cell prints a code only once every check in it has passed. Students paste it into the lesson's hand-in checklist, which then gives a hand-in code covering the lab and Check yourself. Check any code at **mlblueprnt.org/verify**.
 - **Grading:** one rubric covers every experiment and the final project (prediction, evidence, who it fails, explanation). See the [teachers page](teachers.md#checking-work).
 - **Handing in:** in a lab, **File > Download** saves the notebook to upload to your learning platform, and every lab saves one image of what the student built.
 - **Finishing:** when all 11 modules and the project are done, students print a [certificate](certificate.md) with a line for your signature, and a [portfolio](portfolio.md) of everything they built.

@@ -104,48 +104,8 @@ REVIEWED = "December 2026"  # shortcut: one date for every module, make it per-m
 CHECKLIST = ('<fieldset class="handin"><legend>All three finish this module.</legend>'
              + CODE +
              '<label><input type="checkbox" data-item="built"> I saved the lab and what I built (File &gt; Download, and the image at the end)</label>'
-             '<label><input type="checkbox" data-item="quiz" disabled> Check yourself: every answer right (this ticks itself)</label></fieldset>')
-
-
-# what each module teaches, three steps each (the header's "you'll learn to" list)
-OBJECTIVES = {
-    "00": ["Run Python in a notebook and read what its error messages tell you",
-           "Store values in variables and lists, and repeat work with loops",
-           "Write your own function and draw your first chart"],
-    "01": ["Load a real dataset into a table and find the values that are missing",
-           "Answer questions with histograms, scatter plots and bar charts",
-           "Make charts that are labelled and readable without colour"],
-    "02": ["Train a model that learns a pattern from examples",
-           "Split the data and score the model only on examples it has never seen",
-           "Write k-nearest neighbours yourself, and check it beats a baseline"],
-    "03": ["Measure how wrong a model is with a loss",
-           "Use the gradient to step downhill, one small step at a time",
-           "Choose a learning rate that's neither too slow nor too big"],
-    "04": ["Sort examples into groups with logistic regression",
-           "Turn a score into a probability with the sigmoid",
-           "Read a decision boundary, and know where the model is least sure"],
-    "05": ["Spot overfitting and underfitting from training and validation scores",
-           "Choose between models with a validation set, and keep the test set for the end",
-           "Measure precision and recall when one group is rare"],
-    "06": ["Build a decision tree and read how it decides",
-           "Choose the best split with Gini impurity",
-           "Grow a random forest, and see why its vote beats one deep tree"],
-    "07": ["Write a neuron and a tiny network by hand",
-           "Explain how a hidden layer lets a network draw curved boundaries",
-           "Train a network and read its learning curve"],
-    "08": ["Turn an image into numbers a model can use",
-           "Build a digit reader from averages, then from a neural network",
-           "Test it on a digit you draw, and find what fools it"],
-    "09": ["Count who is in a dataset, and who is missing",
-           "Score a model group by group to find who it fails",
-           "Write a dataset card that says what the data can be trusted for"],
-    "10": ["Turn text into counts, and counts into next-letter probabilities",
-           "Write the loop that writes text one letter at a time",
-           "Explain how memory and temperature change what a language model writes"],
-    "project": ["Write down what good enough means before you test anything",
-                "Choose a model fairly and test it once, honestly",
-                "Find who your model fails, and decide whether to trust it"],
-}
+             '<label><input type="checkbox" data-item="quiz" disabled> Check yourself: every answer right (this ticks itself)</label>'
+             '<p class="handin-code" hidden>Your hand-in code, for the lab and Check yourself: <code></code><br>Give this one to your teacher.</p></fieldset>')
 
 
 def rail(m, body):
@@ -158,8 +118,8 @@ def rail(m, body):
         exp = re.search(r'<section class="assignment experiment" id="([^"]+)">.*?<p class="assignment-meta">Optional · about (\d+) minutes', body, re.S)
         steps = [("learn", "Learn", "", ""), ("try-it", "Try it", "", ""),
                  (lab[1], "Lab", f"{lab[2]} min", "lab") if lab else None,
-                 (exp[1], "Experiment", f"Optional · {exp[2]} min", "") if exp else None,
-                 ("check-yourself", "Check", "", "quiz"), ("hand-in-this-module", "Hand in", "", "handin")]
+                 (exp[1], "Experiment", "Optional", "") if exp else None,
+                 ("check-yourself", "Check", "", "quiz"), ("wrap-up", "Wrap up", "", ""), ("hand-in-this-module", "Hand in", "", "handin")]
     items = "".join(f'<li{f" data-step={chr(34)}{k}{chr(34)}" if k else ""}><a href="#{sid}"><span class="step-name">{name}</span>'
                     f'{f"<span class={chr(34)}step-sub{chr(34)}>{sub}</span>" if sub else ""}</a></li>'
                     for sid, name, sub, k in filter(None, steps) if f'id="{sid}"' in body)
@@ -167,7 +127,7 @@ def rail(m, body):
 
 
 def header(m, body):
-    # the at-a-glance box becomes the module's header: what you'll be able to do, what you'll learn, what you'll build, then the steps
+    # the at-a-glance box becomes the module's header: what you'll be able to do, what you'll build, the facts, then the steps
     box = re.search(r'<div class="at-a-glance admonition">\s*<p class="admonition-title">[^<]*</p>(.*?)</div>', body, re.S)
     if not box:
         return body
@@ -175,9 +135,7 @@ def header(m, body):
     meta = next((x for x in paras if "Time:" in x), "").replace("<p>", '<p class="module-meta">', 1)
     build = next((x for x in paras if "build:" in x), "").replace("<p>", '<p class="module-build">', 1)
     goal = m["outcome"][0].lower() + m["outcome"][1:]
-    objectives = "".join(f"<li>{o}</li>" for o in OBJECTIVES.get(m["id"], []))
-    intro = (f'<div class="module-intro"><p class="goal">By the end, you can {goal}</p>'
-             f'<p class="objectives-label">You\'ll learn to:</p><ul class="objectives">{objectives}</ul>{build}{meta}</div>')
+    intro = f'<div class="module-intro"><p class="goal">By the end, you can {goal}</p>{build}{meta}</div>'
     return body.replace(box[0], intro + rail(m, body), 1)
 
 
@@ -188,17 +146,84 @@ def marks(mid, time):
     return f'<td class="st" data-module="{mid}"><span class="t">{time}</span><ul class="marks" aria-label="Your progress">{items}</ul></td>'
 
 
-def assignment(x):
+# how many checks each lab has, read from the helpers (blueprnt/checks.py MODULE_CHECKS) so the two can't drift
+CHECKS = {k: len(re.findall(r'"check_\w+"', v)) for k, v in re.findall(
+    r'^    "(\d\d|project)": \[(.*?)\],$', (Path(__file__).parents[2] / "blueprnt" / "checks.py").read_text(encoding="utf-8"), re.M)}
+assert len(CHECKS) == 12 and all(CHECKS.values()), CHECKS
+
+
+def assignment(x, mid):
     # the lab and experiment sections become assignment panels, with their time and what they ask for up top
     kind, head, body = x[1], x[2], x[3]
     mins = re.search(r" Allow about (\d+) minutes\.", body)
     body = body.replace(mins[0], "", 1) if mins else body
     t = f"about {mins[1]} minutes" if mins else ""
-    meta = (f"Required · {t} · checks your work as you go and ends with your completion code" if kind == "lab"
+    meta = (f"Required · {t} · {CHECKS.get(mid, '')} checks, then your completion code" if kind == "lab"
             else f"Optional · {t} · predict, run, then explain what happened")
     status = '<p class="code-status"></p>' if kind == "lab" else ""
     head = head.replace("Lab (guided) – ", "Lab: ", 1).replace("Experiment (open-ended) – ", "Experiment: ", 1)
     return f'<section class="assignment {kind}" {head}<p class="assignment-meta">{meta}</p>{body}{status}</section>'
+
+
+# for teachers, collapsed under each lesson: what to watch for, one question for the class, what a good experiment write-up shows
+# (watch for, ask the class, look for). the project has the rubric instead
+TEACHER = {
+    "00": (["Mixing up <code>=</code> (store a value) and <code>==</code> (compare two values).",
+            "Printing a result inside a function instead of returning it, so the next line gets <code>None</code>."],
+           "An error message is Python telling you what it expected. Which error today told you the most, and how?",
+           "The error's name and line for each broken piece, and the fix explained in their own words, not just code that now runs."),
+    "01": (["Dropping every row with a missing value without first counting how many rows that removes.",
+            "Charts with no axis labels or units, which can't be read without the code."],
+           "We left out penguins with missing measurements. Which penguins might that remove, and could it change our answers?",
+           "A prediction written before running, a choice backed by the scores, and a note on why units matter when two measurements are combined."),
+    "02": (["Scoring the model on its training data and reading 100% as a great model.",
+            "Thinking a bigger k is always better, or always worse."],
+           "Why isn't a model that's 100% right on its training data good news on its own?",
+           "The gap between training and test accuracy at small k, and how much one lucky split moved the score."),
+    "03": (["A sign slip in the update: adding the gradient instead of subtracting it, so the loss climbs.",
+            "Thinking a bigger learning rate is always faster."],
+           "How is gradient descent like walking down a hill in fog? Where does the comparison break down?",
+           "The three loss curves linked to step size (slow, steady, blowing up), and which rate they'd pick and why."),
+    "04": (["Reading the sigmoid's output as a certain answer rather than a probability.",
+            "Thinking a straight line can always separate the groups if it trains for longer."],
+           "The model says 0.51 for one penguin and 0.99 for another. Should we treat those two guesses the same way?",
+           "That overlap caps how well any straight line can do, and that more data doesn't remove overlap."),
+    "05": (["Using the test set to choose between models, so the test score is no longer a fair test.",
+            "Judging a model by accuracy alone when one group is rare."],
+           "If you try 200 models and report the best test score, what have you actually measured?",
+           "Why the winning model fails on fresh data, linked to how many models were tried, not only the numbers."),
+    "06": (["Thinking a deeper tree is always a better tree.",
+            "Reading Gini impurity as accuracy: lower Gini means purer groups, not more right answers."],
+           "Why would a vote of many shaky trees be steadier than one careful tree?",
+           "The spread of 20 single trees compared with 20 forests, with numbers, and a reason averaging narrows it."),
+    "07": (["Forgetting the biases when counting a network's numbers.",
+            "Deciding the code is broken after one bad run, when the random start was unlucky."],
+           "Two classmates train the same network and get very different scores. Is one of them wrong?",
+           "The range of results across random starts, not just the best one, and whether the bigger network depended less on luck."),
+    "08": (["Assuming the network sees shapes the way we do, rather than numbers in fixed positions.",
+            "Trusting a prediction because the network was very sure."],
+           "Moving a digit one pixel can fool the network. What does that tell us about what it learned?",
+           "The drop in accuracy measured, and a clear split between what training on moved copies fixed and what it didn't."),
+    "09": (["Reporting one overall accuracy, which can hide a group the model fails.",
+            "Thinking bias in a model only comes from someone meaning harm."],
+           "Our model scored well overall but failed one species. If a model did that to people, who could be harmed?",
+           "How the number of examples of a group relates to its score, and what a dataset card should warn about."),
+    "10": (["Thinking the model understands words, when it only counts which letters follow which.",
+            "Thinking temperature changes what the model knows, rather than how it picks from what it knows."],
+           "When the model writes a real name it was trained on, is that creative? When is copying a problem for real AI?",
+           "Copies counted at each memory length, and the trade-off between names that look real and names that are new."),
+}
+
+
+def teacher_notes(mid):
+    if mid not in TEACHER:
+        return ""
+    watch, question, look = TEACHER[mid]
+    items = "".join(f"<li>{w}</li>" for w in watch)
+    return (f'<details class="teacher-notes" id="for-teachers"><summary>For teachers</summary>'
+            f'<p class="tn-label">Watch for</p><ul>{items}</ul>'
+            f'<p class="tn-label">Ask the class</p><p>{question}</p>'
+            f'<p class="tn-label">In the experiment write-up, look for</p><p>{look}</p></details>')
 
 
 def up_next(m, root):
@@ -236,14 +261,16 @@ def page(app, pagename, templatename, ctx, doctree):
             body = re.sub(r'(<section id="you-built-this">.*?</p>)', lambda x: x[1] + result_fig(m["id"], root), body, count=1, flags=re.S)
         body = body.replace('<label><input type="checkbox"> I finished this module</label>', CHECKLIST.replace("{tag}", m["id"]))
         body = re.sub(r'<section (id="(lab|experiment)-[^"]*">\s*<span[^>]*></span><h3>.*?</h3>)(.*?)</section>',
-                      lambda x: assignment((None, x[2], x[1], x[3])), body, flags=re.S)
+                      lambda x: assignment((None, x[2], x[1], x[3]), m["id"]), body, flags=re.S)
         # the next step leaves the hand-in box and becomes its own card
         body = re.sub(r'\s*<p><a class="start-button" href="[^"]+">Next: [^<]+</a></p>\s*</div>', "</div>", body, count=1)
-        body = re.sub(r'(<section id="hand-in-this-module">.*?)(</section>)', lambda x: x[1] + up_next(m, root) + x[2], body, count=1, flags=re.S)
+        body = re.sub(r'(<section id="hand-in-this-module">.*?)(</section>)', lambda x: x[1] + up_next(m, root) + x[2] + teacher_notes(m["id"]), body, count=1, flags=re.S)
         if m["ready"]:
             body = header(m, body)  # after the panels: the rail reads their times
         ctx["body"] = body
     ctx["body"] = re.sub(r"\?path=((?:\d\d_(?:lab|experiment)|project_\w+)\.ipynb)", rf"?path={LABS}/\1", ctx["body"])
+    ctx["body"] = re.sub(r'</a> <a href="(https://colab\.research\.google\.com/[^"]+)">or open in Colab</a> \(optional, needs a Google account\)</p>',
+                         r'</a></p><p class="colab-alt">Or <a href="\1">open it in Colab</a> (optional, needs a Google account)</p>', ctx["body"])
     # try-it: show the console's starter code as a plain block, readable before (or without) starting python
     ctx["body"] = re.sub(r'<div[^>]*?class="jupyterlite_sphinx_iframe_container".*?&code=([^&\']*)',
                          lambda x: static_code(unquote(x[1])) + x[0], ctx["body"], flags=re.S)

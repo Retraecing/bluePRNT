@@ -147,24 +147,21 @@ body.bp-hide-sidebar .bd-sidebar-primary { display: none !important; }
 .module-intro { max-width: 42rem; margin: 0.25rem 0 1.5rem; }
 .bd-article .module-intro p.goal { font-size: 1.22rem; line-height: 1.5; color: var(--bp-ink); margin: 0 0 1.25rem; }
 .bd-article p.goal { font-size: 1.05rem; }
-.bd-article .module-intro p.objectives-label { font-weight: 600; margin: 0 0 0.35rem; }
-.bd-article ul.objectives { margin: 0 0 1.25rem; padding-left: 1.2rem; }
-.bd-article ul.objectives li { margin: 0.2rem 0; }
-.bd-article ul.objectives li::marker { color: var(--bp-cobalt); }
 .bd-article .module-intro p.module-build { margin: 0 0 1rem; }
 .bd-article .module-intro p.module-meta { margin: 0; padding-top: 0.9rem; border-top: 1px solid var(--bp-hair); font-size: 0.9rem; color: var(--bp-ink-2); }
 
 /* step rail: the module's steps in order, sticky under the top bar, ticked as the checklist proves them */
 .step-rail { position: sticky; top: 48px; z-index: 5;  /* just under the theme's sticky top bar (49px) */ margin: 0 0 1.5rem; max-width: 38rem; background: var(--bp-paper);
   border-top: 1px solid var(--bp-rule); border-bottom: 1px solid var(--bp-rule); }
-.step-rail ol { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
+.step-rail ol { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scrollbar-width: none; counter-reset: step; }
 .step-rail ol::-webkit-scrollbar { display: none; }
-.step-rail li { flex: 1 0 auto; }
+.step-rail li { flex: 1 0 auto; counter-increment: step; }
 .step-rail a { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.45rem; height: 100%; box-sizing: border-box;
-  padding: 0.6rem 0.9rem 0.55rem; color: var(--bp-ink); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+  padding: 0.6rem 0.6rem 0.55rem; color: var(--bp-ink); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
 .step-rail li + li a { border-left: 1px solid var(--bp-hair); }
-.step-rail a::before { content: ""; grid-row: 1 / span 2; width: 0.85rem; height: 0.85rem; box-sizing: border-box; border: 1.5px solid var(--bp-control); border-radius: 50%; }
-.step-rail li.done a::before { border: 0; background: var(--bp-cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.step-rail a::before { content: counter(step); grid-row: 1 / span 2; font-family: var(--bp-mono); font-size: 0.78rem; font-weight: 500; color: var(--bp-ink-2); line-height: 1; }
+.step-rail a.current::before { color: var(--bp-cobalt); }
+.step-rail li.done a::before { content: ""; width: 0.85rem; height: 0.85rem; border-radius: 50%; background: var(--bp-cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
 .step-rail .step-name { font-size: 0.92rem; font-weight: 500; }
 .step-rail .step-sub { grid-column: 2; font-size: 0.78rem; color: var(--bp-ink-2); }
 .step-rail a:hover { background: var(--bp-sheet); text-decoration: none; }
@@ -464,6 +461,18 @@ table.course td.st .t { margin-bottom: 0.4rem; }
 .bd-article section.assignment { max-width: 38rem; box-sizing: border-box; margin: 1.75rem 0; padding: 1.5rem 1.75rem 1.25rem; border: 1px solid var(--bp-rule); border-radius: 4px; background: var(--bp-sheet); }
 .bd-article section.assignment.lab { border: 1.5px solid var(--bp-cobalt); }  /* the required one: a full cobalt border, no shadow */
 .bd-article section.assignment > h3 { margin-top: 0; }
+.bd-article section.assignment.lab { padding: 1.75rem 2rem 1.5rem; }
+.bd-article section.assignment.lab > h3 { font-size: 1.6rem; line-height: 1.25; }
+.bd-article section.assignment.experiment { background: transparent; border: 0; border-top: 1px solid var(--bp-hair); border-radius: 0; padding: 1.25rem 0 0; margin-top: 2rem; }
+.bd-article section.assignment.experiment > h3 { font-size: 1.15rem; }
+.bd-article p.colab-alt { margin: -0.25rem 0 0.5rem; font-size: 0.85rem; color: var(--bp-ink-2); }
+/* the hand-in code and the teacher notes */
+.bd-article p.handin-code { margin: 0.75rem 0 0; font-size: 0.92rem; }
+.bd-article p.handin-code code { font-size: 1rem; font-weight: 500; }
+details.teacher-notes { max-width: 38rem; margin: 0 0 2rem; padding: 0.75rem 0 0; border-top: 1px solid var(--bp-hair); font-size: 0.95rem; }
+details.teacher-notes summary { cursor: pointer; color: var(--bp-ink-2); font-weight: 500; }
+details.teacher-notes .tn-label { margin: 1rem 0 0.25rem; font-weight: 600; }
+details.teacher-notes ul { margin: 0; padding-left: 1.2rem; }
 .bd-article p.assignment-meta { margin: -0.35rem 0 1rem; font-size: 0.88rem; color: var(--bp-ink-2); }
 .bd-article section.assignment p.lab-note { margin-bottom: 0.5rem; }
 .bd-article p.code-status { margin: 1rem 0 0; padding-top: 0.9rem; border-top: 1px solid var(--bp-hair); font-size: 0.92rem; color: var(--bp-ink-2); }
