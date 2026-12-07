@@ -4,11 +4,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "_ext"))
 
-project = "BluePRNT"
-author = "BluePRNT contributors"
-copyright = "BluePRNT contributors. Code MIT, content CC BY 4.0"
+project = "bluePRNT"
+author = "bluePRNT contributors"
+copyright = "bluePRNT contributors. Code MIT, content CC BY 4.0"
 html_baseurl = "https://mlblueprnt.org/"
-html_title = "BluePRNT"
+html_title = "bluePRNT"
+html_logo = "_static/logo.svg"  # the bluePRNT() wordmark, drawn by scripts/make_logo.py
+html_favicon = "_static/favicon.svg"
 
 
 extensions = [

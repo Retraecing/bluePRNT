@@ -25,7 +25,7 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 /* ============================================================================
-   BluePRNT: a technical field guide on paper.
+   bluePRNT: a technical field guide on paper.
    paper page, a brighter reading sheet, pale blue-grey for things you operate
    (navigation, consoles, labs, code), deep ink text, one muted cobalt accent.
    ochre is the only second accent: it marks a result you made.
@@ -84,6 +84,7 @@ body.bp-hide-sidebar .bd-sidebar-primary { display: none !important; }
 /* navigation: the course map, on pale blue-grey */
 .bd-sidebar-primary { background: var(--bp-surface); border-right: 1px solid var(--bp-rule); padding-top: 0; }
 .bd-sidebar-primary .navbar-brand { height: 49px; margin: 0 0 0.75rem; padding: 0; border-bottom: 1px solid var(--bp-rule); }
+.bd-sidebar-primary .navbar-brand img.logo__image { height: 24px; width: auto; max-width: none; margin: 0; }  /* the bluePRNT() wordmark */
 .bd-sidebar-primary .navbar-brand .title, .bd-sidebar-primary .navbar-brand p { font-family: var(--bp-mono); font-weight: 600;
   color: var(--bp-cobalt); letter-spacing: -0.01em; }
 .bd-sidebar-primary .caption-text { font-size: 0.82rem; font-weight: 600; color: var(--bp-ink-2); }
@@ -276,6 +277,8 @@ nav.az { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin: 1rem 0 2re
 .bd-main .bd-content .bd-article-container:has(table.course) { max-width: min(100%, 66rem); }
 .bd-article:has(table.course) > section > h1 { font-family: var(--bp-mono); font-size: 2.6rem; font-weight: 600;
   letter-spacing: -0.04em; color: var(--bp-cobalt); margin: 0.5rem 0 0.4rem; }
+.bd-article h1.wordmark img { display: block; height: 3.25rem; width: auto; }
+@media (max-width: 40rem) { .bd-article h1.wordmark img { height: 2.5rem; } }
 .imprint { font-size: 0.92rem; color: var(--bp-ink-2); margin: 0 0 0; padding: 0.5rem 0;
   border-top: 1px solid var(--bp-ink); border-bottom: 1px solid var(--bp-rule); max-width: none !important; }
 /* graph paper under the masthead: a lab notebook's page, faint enough to read over */

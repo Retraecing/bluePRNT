@@ -275,6 +275,8 @@ def page(app, pagename, templatename, ctx, doctree):
     ctx["body"] = re.sub(r'<div[^>]*?class="jupyterlite_sphinx_iframe_container".*?&code=([^&\']*)',
                          lambda x: static_code(unquote(x[1])) + x[0], ctx["body"], flags=re.S)
     if pagename == "index":
+        # the masthead is the drawn wordmark; the heading keeps the name as its text (img alt)
+        ctx["body"] = ctx["body"].replace("<h1>bluePRNT<a", '<h1 class="wordmark"><img src="_static/logo.svg" alt="bluePRNT"><a', 1)
         def row(x):
             mid = x[4] or "project"
             node = f'<td class="wk" aria-hidden="true">{mid}</td>' if mid != "project" else '<td class="wk final" aria-hidden="true">Final</td>'
