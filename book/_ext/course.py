@@ -288,11 +288,57 @@ def crumb(m, root):
             f'<span>Stage {m["stage_no"]} of {STAGES}: {m["stage"]}</span><span>{pos}</span></nav>')
 
 
+SITE_DESC = ("A free, self-paced machine-learning course for beginners: 11 modules and a final project, "
+             "with real Python that runs in your browser. No account needed.")
+
+
+def share_tags(app, pagename, ctx, m):
+    # what a shared link shows (classroom, chat, search): a description, the share image, the phone home-screen icon
+    import html
+    if pagename == "index":
+        ctx["title"] = "A free machine-learning course"  # the tab read "bluePRNT — bluePRNT"
+        desc = SITE_DESC
+    elif m:
+        desc = f'Module {m["id"]} of bluePRNT, a free machine-learning course. By the end, you can {m["outcome"][0].lower() + m["outcome"][1:]}'
+        if m["id"] == "project":
+            desc = f'The final project of bluePRNT, a free machine-learning course: {m["outcome"][0].lower() + m["outcome"][1:]}'
+    else:  # the page's first paragraph
+        first = re.search(r"</h1>.*?<p>(.*?)</p>", ctx["body"], re.S)
+        desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", first[1])).strip() if first else SITE_DESC
+    if len(desc) > 200:
+        desc = desc[:197].rsplit(" ", 1)[0] + "…"
+    base = app.config.html_baseurl
+    url = base if pagename == "index" else f"{base}{pagename}.html"
+    title = html.escape(re.sub(r"<[^>]+>", "", ctx.get("title", "")) + " — bluePRNT" if pagename != "index" else "bluePRNT: a free machine-learning course")
+    d, root = html.escape(desc), "../" * pagename.count("/")
+    ctx["metatags"] = ctx.get("metatags", "") + (
+        f'\n<meta name="description" content="{d}">'
+        f'\n<meta property="og:type" content="website"><meta property="og:site_name" content="bluePRNT">'
+        f'\n<meta property="og:title" content="{title}"><meta property="og:description" content="{d}">'
+        f'\n<meta property="og:url" content="{url}"><meta property="og:image" content="{base}_static/share.png">'
+        f'\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+        f'\n<meta property="og:image:alt" content="bluePRNT: a free machine-learning course, in your browser">'
+        f'\n<meta name="twitter:card" content="summary_large_image">'
+        f'\n<link rel="apple-touch-icon" href="{root}_static/apple-touch-icon.png">')
+
+
+def sitemap(app, exc):
+    # every page the site builds, for search engines (robots.txt in _extra points here)
+    if exc or app.builder.name != "html":
+        return
+    base = app.config.html_baseurl
+    urls = sorted(base if d == "index" else f"{base}{d}.html" for d in app.env.found_docs)
+    body = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
+    (Path(app.outdir) / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>\n', encoding="utf-8")
+
+
 def page(app, pagename, templatename, ctx, doctree):
     if "body" not in ctx:
         return
     root = "../" * pagename.count("/")
     m = next((m for m in MODS if m["href"] == pagename + ".html"), None)
+    share_tags(app, pagename, ctx, m)
     if m:
         body = ctx["body"].replace("<h1", crumb(m, root) + "<h1", 1)
         body = re.sub(r"<h1>(\d\d) ", r'<h1><span class="mod-num">\1</span> ', body, count=1)  # chapter number, set apart
@@ -329,6 +375,7 @@ def page(app, pagename, templatename, ctx, doctree):
 
 def setup(app):
     app.connect("html-page-context", page)
+    app.connect("build-finished", sitemap)
     # these pages are built from other files (home table, lesson sources), so never trust the incremental cache
     app.connect("env-get-outdated", lambda *a: ["glossary", *(m["href"][:-5] for m in MODS)])
     return {"parallel_read_safe": True}

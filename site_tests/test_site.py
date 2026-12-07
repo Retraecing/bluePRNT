@@ -194,3 +194,17 @@ def test_home_title():
     assert '<span class="visually-hidden">bluePRNT</span>' in title and "data-phrases=" in title
     assert len(re.search(r'class="wm"[^>]*data-stops="([^"]+)"', title)[1].split()) == 8
     assert 'class="type-pause" type="button" aria-pressed="false" hidden' in title and "Machine Learning" in title
+
+
+def test_launch_basics():
+    # shared links show a description and image; phones get an icon; search engines get robots.txt and a sitemap
+    for page in ("index.html", "modules/03/index.html", "privacy.html"):
+        html = (SITE / page).read_text(encoding="utf-8")
+        desc = re.search(r'<meta name="description" content="([^"]+)"', html)
+        assert desc and len(desc[1]) > 40, page
+        assert 'property="og:image" content="https://mlblueprnt.org/_static/share.png"' in html and "apple-touch-icon.png" in html, page
+    assert "<title>A free machine-learning course &#8212; bluePRNT</title>" in (SITE / "index.html").read_text(encoding="utf-8")
+    assert (SITE / "_static" / "share.png").exists() and (SITE / "_static" / "apple-touch-icon.png").exists()
+    assert "Sitemap: https://mlblueprnt.org/sitemap.xml" in (SITE / "robots.txt").read_text(encoding="utf-8")
+    sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+    assert "<loc>https://mlblueprnt.org/</loc>" in sitemap and "modules/03/index.html" in sitemap and "project/brief.html" in sitemap
