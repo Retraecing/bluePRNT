@@ -185,3 +185,12 @@ def test_calmer_lessons():
         assert handin.rstrip().endswith("</a>") and 'class="up-next"' in handin, i
     home = (SITE / "index.html").read_text(encoding="utf-8")
     assert '<td class="wk" aria-hidden="true">00</td>' in home and "Week 1 · 2½ h" in home and '<td class="wk final"' in home
+
+
+def test_home_title():
+    # bluePRNT("...") masthead: the name as text for screen readers, eight letter stops to type, the phrases, a pause button
+    home = (SITE / "index.html").read_text(encoding="utf-8")
+    title = home.split('<div class="wordmark-row">', 1)[1].split("</div>", 1)[0]
+    assert '<span class="visually-hidden">bluePRNT</span>' in title and "data-phrases=" in title
+    assert len(re.search(r'class="wm"[^>]*data-stops="([^"]+)"', title)[1].split()) == 8
+    assert 'class="type-pause" type="button" aria-pressed="false" hidden' in title and "Machine Learning" in title

@@ -277,8 +277,34 @@ nav.az { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin: 1rem 0 2re
 .bd-main .bd-content .bd-article-container:has(table.course) { max-width: min(100%, 66rem); }
 .bd-article:has(table.course) > section > h1 { font-family: var(--bp-mono); font-size: 2.6rem; font-weight: 600;
   letter-spacing: -0.04em; color: var(--bp-cobalt); margin: 0.5rem 0 0.4rem; }
-.bd-article h1.wordmark img { display: block; height: 3.25rem; width: auto; }
-@media (max-width: 40rem) { .bd-article h1.wordmark img { height: 2.5rem; } }
+/* the home title: bluePRNT("..."), sitting on the imprint's rule. the call wraps under the name on phones */
+.wordmark-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin: 0.75rem 0 0.35rem; }
+.bd-article h1.wordmark { display: flex; flex-wrap: wrap; row-gap: 0.4rem; margin: 0; line-height: 0; }
+h1.wordmark svg { display: block; height: 3.25rem; width: auto; overflow: visible; }
+h1.wordmark .call .parens { stroke: var(--bp-cobalt); }
+h1.wordmark .call text { font-family: var(--bp-mono); font-weight: 500; letter-spacing: 0; fill: var(--bp-cobalt); white-space: pre; }  /* positions assume plex mono's 0.6em advance */
+h1.wordmark .caret { fill: var(--bp-cobalt); opacity: 0; }
+h1.wordmark.typing .caret { opacity: 1; }
+h1.wordmark .caret.blink { animation: bp-blink 1.05s steps(1) infinite; }
+h1.wordmark.paused .caret { animation: none; }
+@keyframes bp-blink { 50% { opacity: 0; } }
+.type-pause { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; margin-bottom: 0.2rem; border: 1px solid var(--bp-rule);
+  border-radius: 3px; background: transparent; color: var(--bp-ink-2); cursor: pointer; }
+.type-pause:hover { color: var(--bp-ink); border-color: var(--bp-control); }
+.type-pause:focus-visible { outline: 2px solid var(--bp-cobalt); outline-offset: 2px; }
+.type-pause svg { width: 0.85rem; height: 0.85rem; fill: currentColor; }
+.type-pause .i-play, .type-pause[aria-pressed="true"] .i-pause { display: none; }
+.type-pause[aria-pressed="true"] .i-play { display: inline; }
+@media (max-width: 40rem) { h1.wordmark svg { height: 2.5rem; } }
+
+/* small motions that say something changed: progress fills in, a step's tick lands when it's done */
+@media (prefers-reduced-motion: no-preference) {
+  .course-progress .bar span, .side-progress .bar span { transform-origin: left; animation: bp-fill 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+  .step-rail li.just-done a::before { animation: bp-land 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  .handin-code code.typing::after { content: ""; display: inline-block; width: 0.5ch; height: 1em; margin-left: 1px; vertical-align: -0.15em; background: currentColor; }
+}
+@keyframes bp-fill { from { transform: scaleX(0); } }
+@keyframes bp-land { from { transform: scale(0.4); opacity: 0; } }
 .imprint { font-size: 0.92rem; color: var(--bp-ink-2); margin: 0 0 0; padding: 0.5rem 0;
   border-top: 1px solid var(--bp-ink); border-bottom: 1px solid var(--bp-rule); max-width: none !important; }
 /* graph paper under the masthead: a lab notebook's page, faint enough to read over */

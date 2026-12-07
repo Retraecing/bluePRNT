@@ -35,6 +35,83 @@ document.addEventListener("DOMContentLoaded", () => {
     stick();
   }
 
+  // home title: the wordmark types itself, then bluePRNT("...") cycles its phrases. without js or with reduced motion
+  // the page shows the static title the build wrote. the loop stops off screen, in a hidden tab, or on the pause button
+  const hero = document.querySelector("h1.wordmark[data-phrases]");
+  // the build places ")" from plex mono's nominal width; browsers round glyph widths at small sizes, so measure and re-place
+  const TX = 30;  // where the argument starts, as in book/_ext/course.py hero()
+  const closeParen = () => {
+    const t = hero.querySelector(".call text");
+    hero.querySelector(".call .rp").setAttribute("transform", `translate(${TX + (t.textContent ? t.getComputedTextLength() : 0) + 12})`);
+  };
+  if (hero) document.fonts.ready.then(closeParen);
+  if (hero && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const wm = hero.querySelector("svg.wm"), call = hero.querySelector("svg.call");
+    const clip = wm.querySelector("#wm-type rect"), wcaret = wm.querySelector(".caret");
+    const stops = wm.dataset.stops.split(" ").map(Number);
+    const text = call.querySelector("text"), caret = call.querySelector(".caret");
+    const phrases = JSON.parse(hero.dataset.phrases);
+    const button = hero.parentElement.querySelector(".type-pause");
+    let paused = false, onScreen = true;
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(hero);
+    // a wait that only counts time while the title is running (paused, off screen and hidden tabs don't use it up)
+    const wait = (ms) => new Promise((done) => {
+      let left = ms, last = performance.now();
+      const step = () => {
+        const now = performance.now();
+        if (!paused && onScreen && !document.hidden) left -= Math.min(now - last, 250);  // cap: a long gap means the tab was away
+        last = now;
+        if (left <= 0) done(); else setTimeout(step, Math.min(left, 40));
+      };
+      setTimeout(step, Math.min(left, 40));
+    });
+    const jitter = (a, b) => a + Math.random() * (b - a);  // people don't type at a metronome's pace
+    // the argument: quotes open as a pair, like an editor, with the caret between them
+    const render = (typed, quoted) => {
+      const s = quoted ? `"${typed}"` : "";
+      text.textContent = s;
+      caret.setAttribute("x", TX + (quoted ? text.getSubStringLength(0, 1 + typed.length) : 0) - 2);
+      closeParen();
+    };
+    const blink = (on) => caret.classList.toggle("blink", on);
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      paused = !paused;
+      button.setAttribute("aria-pressed", String(paused));
+      button.querySelector(".visually-hidden").textContent = paused ? "Play the title animation" : "Pause the title animation";
+      hero.classList.toggle("paused", paused);
+    });
+    (async () => {
+      hero.classList.add("typing");
+      call.style.visibility = "hidden";
+      clip.setAttribute("width", 0);
+      wcaret.setAttribute("x", 2);
+      await wait(450);
+      for (const x of stops) {  // the name, one letter at a time
+        clip.setAttribute("width", x + 1);
+        wcaret.setAttribute("x", x + 4);
+        await wait(jitter(70, 140));
+      }
+      await wait(260);
+      wcaret.remove();
+      render("", false);
+      call.style.visibility = "";  // "(" typed, ")" closes itself
+      await wait(420);
+      for (let k = 0; ; k = (k + 1) % phrases.length) {
+        const p = phrases[k];
+        render("", true);
+        await wait(180);
+        for (let j = 1; j <= p.length; j++) { render(p.slice(0, j), true); await wait(jitter(45, 105)); }
+        blink(true);
+        await wait(2300);
+        blink(false);
+        for (let j = p.length - 1; j >= 0; j--) { render(p.slice(0, j), true); await wait(28); }
+        render("", false);
+        await wait(380);
+      }
+    })();
+  }
+
   // syllabus: a start date fills in the week each module starts ("1 (1)" = standard week (fast-track week))
   const start = document.querySelector(".start-date");
   if (start) {

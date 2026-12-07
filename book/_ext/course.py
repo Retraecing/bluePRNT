@@ -241,6 +241,40 @@ def result_fig(mid, root):
             '<figcaption>What yours should look like. Your numbers may differ a little if you changed the code.</figcaption></figure>')
 
 
+# home masthead: the wordmark's letters, then a call whose argument types and changes (tools.js runs it).
+# phrases stay at 16 characters or fewer: the call reserves room for the longest, so nothing moves while it types
+PHRASES = ["Machine Learning", "Zero-to-ML", "Your first model", "In your browser", "No account"]
+REST = "Zero-to-ML"  # what shows without javascript or with reduced motion
+FS, ADV, TX = 54, 54 * 0.6, 30  # argument font size, plex mono's advance (600/1000 em), where the text starts
+
+
+def hero():
+    import html, json
+    assert all(len(p) <= 16 for p in PHRASES) and REST in PHRASES
+    logo = (Path(__file__).parents[1] / "_static" / "logo.svg").read_text(encoding="utf-8")
+    stops = re.search(r'data-stops="([^"]+)"', logo)[1]
+    end = float(stops.split()[-1]) + 8
+    # the letters alone, under a clip the script widens one letter at a time, with a caret that follows
+    inner = re.sub(r'<g class="parens".*?</g>', "", logo.split("</title>", 1)[1].rsplit("</svg>", 1)[0], flags=re.S)
+    letters = (f'<svg class="wm" viewBox="-1 0 {end:g} 90" data-stops="{stops}" aria-hidden="true" focusable="false">'
+               f'<clipPath id="wm-type"><rect x="-1" y="0" width="{end + 1:g}" height="90"/></clipPath>'
+               f'<g clip-path="url(#wm-type)">{inner}</g><rect class="caret" x="0" y="20" width="4" height="66"/></svg>')
+    # the call: same parentheses as the logo (scripts/make_logo.py paren(): y 3..87, depth 11, weight 9)
+    r = (42 * 42 + 11 * 11) / 22
+    n = len(REST) + 2
+    width = TX + 18 * ADV + 34
+    call = (f'<svg class="call" viewBox="0 0 {width:g} 90" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">'
+            f'<g class="parens" fill="none" stroke-width="9"><path d="M17,3 A{r:.2f},{r:.2f} 0 0 0 17,87"/>'
+            f'<path class="rp" d="M0,3 A{r:.2f},{r:.2f} 0 0 1 0,87" transform="translate({TX + n * ADV + 12:.1f})"/></g>'
+            f'<text x="{TX}" y="80" font-size="{FS}">"{REST}"</text>'
+            f'<rect class="caret" x="0" y="36" width="4" height="50"/></svg>')
+    pause = ('<button class="type-pause" type="button" aria-pressed="false" hidden>'
+             '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/>'
+             '<path class="i-play" d="M5 3l8 5-8 5z"/></svg><span class="visually-hidden">Pause the title animation</span></button>')
+    return (f'<div class="wordmark-row"><h1 class="wordmark" data-phrases="{html.escape(json.dumps(PHRASES))}">'
+            f'<span class="visually-hidden">bluePRNT</span>{letters}{call}</h1>{pause}</div>')
+
+
 def crumb(m, root):
     pos = f"Module {m['id']} of 11" if m["id"] != "project" else "Final project"
     return (f'<nav class="kicker" aria-label="Breadcrumb"><a href="{root}index.html#the-course">Course</a>'
@@ -275,8 +309,7 @@ def page(app, pagename, templatename, ctx, doctree):
     ctx["body"] = re.sub(r'<div[^>]*?class="jupyterlite_sphinx_iframe_container".*?&code=([^&\']*)',
                          lambda x: static_code(unquote(x[1])) + x[0], ctx["body"], flags=re.S)
     if pagename == "index":
-        # the masthead is the drawn wordmark; the heading keeps the name as its text (img alt)
-        ctx["body"] = ctx["body"].replace("<h1>bluePRNT<a", '<h1 class="wordmark"><img src="_static/logo.svg" alt="bluePRNT"><a', 1)
+        ctx["body"] = re.sub(r"<h1>bluePRNT<a [^>]*>#</a></h1>", lambda x: hero(), ctx["body"], count=1)
         def row(x):
             mid = x[4] or "project"
             node = f'<td class="wk" aria-hidden="true">{mid}</td>' if mid != "project" else '<td class="wk final" aria-hidden="true">Final</td>'
