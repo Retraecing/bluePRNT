@@ -1,4 +1,3 @@
-# checks: right answers pass, common wrong ones get the specific hint
 import pytest
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
@@ -150,7 +149,6 @@ def test_decide(capsys):
 
 
 def test_pyodide_matches_kernel():
-    # a pyodide the kernel wasn't built for loads but can't run code (ASM_CONSTS error in the browser)
     import re
     from pathlib import Path
     from jupyterlite_pyodide_kernel.constants import PYODIDE_VERSION
@@ -231,7 +229,6 @@ def test_name_error_hint():
 
 
 def test_name_error_shown_with_hint():
-    # the handler must display the error itself (ipython ignores its return value)
     from IPython.core.interactiveshell import InteractiveShell
     from blueprnt import hints
 
@@ -458,7 +455,7 @@ def test_poster(tmp_path, monkeypatch, capsys):
     matplotlib.use("Agg")
     monkeypatch.chdir(tmp_path)
     bp.save_poster(PLAN, CARD, 0.87, 1, {"Adelie": 0.7, "Gentoo": 0.95})
-    bp.save_poster({"client": "..."}, {}, 0.5, 2, {"x": 0.5})  # unfinished cells still draw
+    bp.save_poster({"client": "..."}, {}, 0.5, 2, {"x": 0.5})
     assert (tmp_path / "project_poster.png").exists()
 
 
@@ -469,7 +466,7 @@ def test_completion_code(capsys):
     bp.check_flatten(lambda img: [v for row in img for v in row])
     capsys.readouterr()
     assert "2 of 3" in hint(capsys, bp.completion_code, 8)
-    bp.check_flatten(lambda img: None)  # a later failing run takes the pass back
+    bp.check_flatten(lambda img: None)
     capsys.readouterr()
     assert "3 of 3" in hint(capsys, bp.completion_code, "08")
     checks._passed.update(checks.MODULE_CHECKS["project"])
@@ -481,19 +478,17 @@ def test_completion_code(capsys):
 
 
 def test_code_scheme_matches_js():
-    # the lesson pages check codes in js (progress.js bpCodeOk): both sides must agree
     import shutil, subprocess
     from pathlib import Path
     from blueprnt import checks
     if not shutil.which("node"):
         pytest.skip("node not installed")
     js = (Path(__file__).resolve().parents[1] / "book" / "_static" / "progress.js").read_text(encoding="utf-8")
-    lib = js[:js.index("function bpPlaceCall")]  # the pure functions at the top, no page needed
+    lib = js[:js.index("function bpPlaceCall")]
     codes = [checks._code(t, r) for t, r in (("03", "A7KQ"), ("PR", "ZZ22"), ("10", "MNPQ"))]
     script = lib + f"console.log(JSON.stringify({codes}.map((c) => [bpCodeOk(c), bpCodeOk(c.slice(0, -1) + (c.endsWith('X') ? 'Y' : 'X'))])))"
     out = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout
     assert out.strip() == "[[true,false],[true,false],[true,false]]"
-    # hand-in codes (lab code + quiz chars): genuine, tampered, and the older lab-only form
     script = lib + (f"const c = {codes[0]!r}; const h = bpHandin(c);"
                     "console.log(JSON.stringify([h.length, bpCheckCode(h), bpCheckCode(c), bpCheckCode(h.slice(0, -1) + (h.endsWith('X') ? 'Y' : 'X')),"
                     " bpCheckCode(c + '-AB') === '' || bpHandin(c) === c + '-AB']))")
@@ -502,7 +497,6 @@ def test_code_scheme_matches_js():
 
 
 def test_progress_code_round_trip():
-    # move.html: a progress code carries codes and ticks to another device, refuses a typo, and merging never loses progress
     import json, shutil, subprocess
     from pathlib import Path
     from blueprnt import checks
@@ -522,5 +516,5 @@ console.log(JSON.stringify([code.length, back.codes, back.items["01"], bpImport(
 """
     out = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
     assert out[0] < 60 and out[1] == p["codes"] and out[2] == ["quiz"]
-    assert out[3] is None and out[4] is None  # a changed character or a cut-short code is refused
-    assert out[5] == ["00", "project"] and out[6] == ["built"]  # finished parts come across; what was here stays
+    assert out[3] is None and out[4] is None
+    assert out[5] == ["00", "project"] and out[6] == ["built"]

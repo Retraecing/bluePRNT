@@ -1,13 +1,9 @@
-# prep self-hosted jupyterlite assets in _output/:
-#   pyodide.tar.bz2 -> pruned pyodide dist (only pkgs the course uses)
-#   wheels/         -> piplite wheels (blueprnt + widgets)
-# runs at build time only; the site itself makes no 3rd-party reqs
 import json, shutil, subprocess, sys, tarfile, urllib.request
 from pathlib import Path
 
-PYODIDE = "314.0.6"  # must match jupyterlite-pyodide-kernel's PYODIDE_VERSION: 314.0.8 with kernel 0.8.7 fails at runtime (ASM_CONSTS error)
+PYODIDE = "314.0.6"
 URL = f"https://github.com/pyodide/pyodide/releases/download/{PYODIDE}/pyodide-{PYODIDE}.tar.bz2"
-KEEP = ["micropip", "packaging", "ipython", "comm", "jedi",  # jedi etc: kernel startup deps
+KEEP = ["micropip", "packaging", "ipython", "comm", "jedi",
         "numpy", "pandas",
         "matplotlib", "scikit-learn", "pyodide-http", "sqlite3", "ssl"]
 WHEELS = ["ipywidgets==8.1.9", "comm==0.2.3", "jupyterlab_widgets==3.0.17"]
@@ -17,8 +13,7 @@ OUT = ROOT / "_output"
 
 
 def closure(pkgs, names):
-    # dep closure over lock entries; skip names not in this dist
-    norm = {k.lower().replace("_", "-"): k for k in pkgs}  # deps use mixed _/- names
+    norm = {k.lower().replace("_", "-"): k for k in pkgs}
     seen, todo = set(), list(names)
     while todo:
         n = norm.get(todo.pop().lower().replace("_", "-"))
@@ -31,7 +26,7 @@ def closure(pkgs, names):
 def pyodide():
     OUT.mkdir(exist_ok=True)
     full, dst = OUT / f"pyodide-{PYODIDE}-full.tar.bz2", OUT / "pyodide.tar.bz2"
-    stamp = OUT / "pyodide.version"  # rebuild the pruned dist when PYODIDE changes
+    stamp = OUT / "pyodide.version"
     if dst.exists() and stamp.exists() and stamp.read_text() == PYODIDE:
         return
     if not full.exists():  # cached in ci
@@ -46,7 +41,7 @@ def pyodide():
     drop = {p["file_name"] for n, p in lock["packages"].items() if n not in keep}
     lock["packages"] = {n: p for n, p in lock["packages"].items() if n in keep}
     (d / "pyodide-lock.json").write_text(json.dumps(lock))
-    for f in d.iterdir():  # only drop unused pkg files (+ .metadata); keep stdlib etc
+    for f in d.iterdir():
         if f.name.removesuffix(".metadata") in drop:
             f.unlink()
     with tarfile.open(dst, "w:bz2") as t:

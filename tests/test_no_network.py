@@ -1,4 +1,3 @@
-# fail if any net module is imported anywhere in the pkg
 import ast
 from pathlib import Path
 

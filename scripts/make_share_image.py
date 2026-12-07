@@ -1,6 +1,3 @@
-# renders the link-preview image (1200x630) and the phone home-screen icon (180x180) to png with a headless browser,
-# from the same drawing and fonts the site uses. run after scripts/make_logo.py and a site build:
-#   python scripts/make_share_image.py  -> book/_static/share.png, apple-touch-icon.png
 import re, shutil, subprocess, tempfile, time
 from pathlib import Path
 
@@ -18,10 +15,8 @@ def fonts():
 
 
 def share():
-    # the home title as the build writes it (static: bluePRNT("Zero-to-ML")), then one honest line about the course
     home = (ROOT / "book" / "_build" / "html" / "index.html").read_text(encoding="utf-8")
     title = re.search(r'<h1 class="wordmark".*?</h1>', home, re.S)[0]
-    # the call keeps room for the longest phrase while it types; still, it only needs room for its own words
     rp = float(re.search(r'class="rp"[^>]*translate\(([\d.]+)\)', title)[1])
     title = re.sub(r'(<svg class="call" viewBox="0 0 )[\d.]+', lambda x: f"{x[1]}{rp + 20:g}", title, count=1)
     return f'''<!doctype html><meta charset="utf-8"><style>{fonts()}
@@ -41,7 +36,6 @@ small {{ margin-top: auto; font-size: 26px; color: {INK2}; }}
 
 
 def icon():
-    # the favicon's parentheses, full bleed: the phone rounds the corners itself
     svg = (STATIC / "favicon.svg").read_text(encoding="utf-8").replace(' rx="12"', "")
     return f'<!doctype html><style>html, body {{ margin: 0; }} svg {{ display: block; width: 180px; height: 180px; }}</style>{svg}'
 
@@ -52,15 +46,15 @@ def shoot(page, out, w, h):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         src = Path(d) / "page.html"
         src.write_text(page, encoding="utf-8")
-        subprocess.run([exe, "--headless", "--no-sandbox",  # the page is one this script just wrote, nothing from the web
-                        "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1", f"--user-data-dir={d}",  # own profile: a running browser would take the job and drop it
+        subprocess.run([exe, "--headless", "--no-sandbox",
+                        "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1", f"--user-data-dir={d}",
                         f"--window-size={w},{h}", f"--screenshot={out}", "--virtual-time-budget=3000", src.as_uri()],
                        check=True, capture_output=True, timeout=60)
-        for _ in range(60):  # edge's launcher returns before the render has written the file
+        for _ in range(60):
             if out.exists() and out.stat().st_size > 1000:
                 break
             time.sleep(0.5)
-        time.sleep(1)  # let it finish writing and let go of the profile before the folder is removed
+        time.sleep(1)
     assert out.exists() and out.stat().st_size > 1000, out
 
 

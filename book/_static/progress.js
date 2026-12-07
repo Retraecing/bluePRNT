@@ -1,13 +1,10 @@
-// progress kept only in this browser (localStorage). nothing is sent anywhere.
-// shortcut: ready list is hardcoded, add a module id here when its lesson ships
 const BP_READY = ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10"];
 const BP_KEY = "bp-progress";
 
 function bpLoad() {
   try { return JSON.parse(localStorage.getItem(BP_KEY)) || { done: [], last: null }; }
-  catch { return { done: [], last: null }; }  // storage blocked or corrupt: behave as a first visit
+  catch { return { done: [], last: null }; }
 }
-// completion codes, the same scheme as blueprnt/checks.py (_code): BP-<tag>-<4 random>-<2 check chars>
 const BP_ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function bpFnv(text) {
   let h = 0x811c9dc5;
@@ -20,12 +17,10 @@ function bpCodeOk(code, tag) {
   const h = bpFnv(`blueprnt|${m[1]}|${m[2]}`);
   return m[3] === BP_ALPHA[h % 32] + BP_ALPHA[(h >>> 5) % 32];
 }
-// hand-in code: the lab code plus 2 check chars over it, added once check yourself is all right, e.g. BP-03-XXXX-XX-QQ
 function bpHandin(code) {
   const h = bpFnv(`blueprnt|quiz|${code}`);
   return `${code}-${BP_ALPHA[h % 32]}${BP_ALPHA[(h >>> 5) % 32]}`;
 }
-// ret "both" (lab and quiz), "lab" (an older lab-only code) or "" (not genuine)
 function bpCheckCode(code) {
   const c = String(code).trim().toUpperCase();
   const lab = c.slice(0, 13);
@@ -33,7 +28,6 @@ function bpCheckCode(code) {
   if (c.length === 13) return "lab";
   return c.length === 16 && bpHandin(lab) === c ? "both" : "";
 }
-// type text into an element a character at a time (instant with reduced motion)
 function bpType(el, text, ms = 35) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; return; }
   let i = 0;
@@ -44,8 +38,6 @@ function bpType(el, text, ms = 35) {
     if (i >= text.length) { clearInterval(t); el.classList.remove("typing"); }
   }, ms);
 }
-// progress code (move.html): every part's hand-in code and ticks, short enough to copy by hand. per part, in course order:
-// the code's 4 random + 2 check characters (or "-" for none), then one character for the ticks (1 saved, 2 quiz, 4 handed in)
 const BP_ORDER = [...BP_READY, "project"];
 function bpExport(p) {
   return "P1 " + BP_ORDER.map((id) => {
@@ -54,7 +46,6 @@ function bpExport(p) {
     return (c ? c.slice(6, 10) + c.slice(11, 13) : "-") + BP_ALPHA[f];
   }).join(" ");
 }
-// ret {codes, items} from a progress code, or null if it isn't one (typo, made up, or cut short)
 function bpImport(text) {
   const s = String(text).toUpperCase().replace(/\s+/g, "");
   if (!s.startsWith("P1")) return null;
@@ -75,7 +66,6 @@ function bpImport(text) {
   }
   return i === s.length ? out : null;
 }
-// fold imported progress into this device's: nothing here is lost, each part keeps whatever is further along
 function bpMerge(p, add) {
   p.codes = p.codes || {};
   p.items = p.items || {};
@@ -87,7 +77,6 @@ function bpMerge(p, add) {
   }
   return p;
 }
-// bluePRNT("..."): put ")" after the measured text; fit trims the call's width to it (the certificate's name)
 function bpPlaceCall(svg, fit) {
   const t = svg.querySelector("text"), w = t.textContent ? t.getComputedTextLength() : 0;
   svg.querySelector(".rp").setAttribute("transform", `translate(${30 + w + 12})`);
@@ -99,7 +88,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const p = bpLoad();
   const root = document.documentElement.dataset.content_root || "./";
 
-  // lesson or project page: remember it, wire the hand-in checklist (code + boxes, all done = finished)
   const box = document.querySelector(".progress-box[data-module]");
   if (box) {
     const id = box.dataset.module;
@@ -128,20 +116,18 @@ document.addEventListener("DOMContentLoaded", () => {
       p.done = all ? [...new Set([...p.done, id])] : p.done.filter((m) => m !== id);
       bpSave(p);
       box.classList.toggle("complete", all);
-      // one code for the teacher: the lab code, extended once the quiz is all right
       const hand = box.querySelector(".handin-code");
       if (hand) {
         const show = !!p.codes[id] && p.items[id].includes("quiz");
         const code = hand.querySelector("code");
-        if (show && hand.hidden && loaded) bpType(code, bpHandin(p.codes[id]));  // earned just now: it types itself out
+        if (show && hand.hidden && loaded) bpType(code, bpHandin(p.codes[id]));
         else if (show) code.textContent = bpHandin(p.codes[id]);
         hand.hidden = !show;
       }
-      // the step rail under the module title: tick the steps the checklist proves
       document.querySelectorAll(".step-rail li[data-step]").forEach((li) => {
         const step = li.dataset.step;
         const on = step === "lab" ? !!p.codes[id] : step === "quiz" ? p.items[id].includes("quiz") : all;
-        if (on && loaded && !li.classList.contains("done")) {  // done just now: the tick lands
+        if (on && loaded && !li.classList.contains("done")) {
           li.classList.add("just-done");
           setTimeout(() => li.classList.remove("just-done"), 400);
         }
@@ -151,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
         note.textContent = on ? " (done)" : "";
       });
     };
-    let loaded = false;  // the first update draws the saved state; only later changes animate
+    let loaded = false;
     codeIn?.addEventListener("input", update);
     manual.forEach((cb) => cb.addEventListener("change", update));
     document.addEventListener("bp-quiz", (e) => { if (auto && e.detail.allRight && !auto.checked) { auto.checked = true; update(); } });
@@ -159,11 +145,10 @@ document.addEventListener("DOMContentLoaded", () => {
     loaded = true;
   }
 
-  // home: swap "Start learning" for "Continue" once someone has opened a lesson
   const order = [...BP_READY, "project"];
   const href = (id) => id === "project" ? `${root}project/brief.html` : `${root}modules/${id}/index.html`;
   const start = document.querySelector(".start-button[data-continue]");
-  const first = order.find((m) => !p.done.includes(m));  // the one rule for "next": the course map and sidebar use it too
+  const first = order.find((m) => !p.done.includes(m));
   if (start && p.last && order.includes(p.last)) {
     if (!first) {
       start.href = `${root}certificate.html`;
@@ -171,7 +156,6 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       start.href = href(first);
       start.textContent = first === "project" ? "Continue: the final project" : `Continue: Module ${first}`;
-      // reading ahead (or behind)? a quiet way back to the page they were on
       if (p.last !== first && !p.done.includes(p.last)) {
         const back = p.last === "project" ? "the final project" : `Module ${p.last}`;
         start.insertAdjacentHTML("afterend", ` <a class="start-over" href="${href(p.last)}">or go back to ${back}</a>`);
@@ -179,7 +163,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // project page: point out the modules it builds on that aren't finished here (a nudge, never a lock)
   const pre = document.querySelector(".prereq[data-needs]");
   if (pre) {
     const left = pre.dataset.needs.split(" ").filter((m) => !p.done.includes(m));
@@ -188,7 +171,6 @@ document.addEventListener("DOMContentLoaded", () => {
       : "<strong>Ready:</strong> you've finished Modules 02, 05 and 09 on this device.";
   }
 
-  // certificate page: unlock once every module and the project have a code and a finished checklist
   const status = document.querySelector(".cert-status");
   if (status) {
     const codes = p.codes || {};
@@ -203,7 +185,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (list) list.textContent = order.map((m) => m === "project" ? codes[m] : bpHandin(codes[m])).join("  ");
     }
     const name = document.querySelector(".cert-name-input");
-    // the name goes on its line and into bluePRNT("...") at the top
     const call = document.querySelector(".cert-mark svg.call");
     const draw = () => {
       const n = name.value.trim();
@@ -211,7 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (call) {
         call.querySelector("text").textContent = n ? `"${n}"` : "";
         bpPlaceCall(call, true);
-        document.fonts.ready.then(() => bpPlaceCall(call, true));  // a letter like Ł loads jost's extra file: measure again once it's in
+        document.fonts.ready.then(() => bpPlaceCall(call, true));
       }
     };
     name?.addEventListener("input", draw);
@@ -220,7 +201,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (date) date.textContent = new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
   }
 
-  // counts (home + syllabus) over the whole program: 11 modules and the project
   const finished = order.filter((m) => p.done.includes(m));
   const nextId = order.find((m) => !p.done.includes(m));
   document.querySelectorAll(".progress-count").forEach((el) => {
@@ -234,7 +214,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (p.done.includes(el.dataset.module)) el.textContent = "Done";
   });
 
-  // home course map: each module's parts, from the hand-in checklist
   document.querySelectorAll("td.st[data-module]").forEach((td) => {
     const id = td.dataset.module;
     const items = (p.items || {})[id] || [];
@@ -248,14 +227,12 @@ document.addEventListener("DOMContentLoaded", () => {
     row.classList.toggle("next", id === nextId && !!p.last);
   });
 
-  // course map: a stage's sticker is earned when every module in it is finished
   document.querySelectorAll(".sticker-slot[data-mods]").forEach((el) => {
     const got = el.dataset.mods.split(" ").every((m) => p.done.includes(m));
     el.classList.toggle("earned", got);
     el.parentElement.querySelector(".stage-state").textContent = got ? " (stage finished, sticker earned)" : "";
   });
 
-  // move page: show this device's progress code, and add one from another device
   const moveCode = document.querySelector(".move-code");
   if (moveCode) {
     const copy = document.querySelector(".move-copy");
@@ -281,7 +258,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // lesson: the lab panel says whether its completion code is in yet
   const codeStatus = document.querySelector(".assignment.lab .code-status");
   if (codeStatus && box) {
     const code = (p.codes || {})[box.dataset.module];
@@ -291,7 +267,6 @@ document.addEventListener("DOMContentLoaded", () => {
     codeStatus.classList.toggle("ok", !!code);
   }
 
-  // sidebar = course map: progress on top, tick what's done, mark what's next
   const side = document.querySelector(".bd-sidebar-primary nav.bd-docs-nav");
   if (side && finished.length) {
     side.insertAdjacentHTML("beforebegin", `<div class="side-progress"><p>Your progress: ${finished.length} of ${order.length}</p>`
@@ -299,14 +274,13 @@ document.addEventListener("DOMContentLoaded", () => {
       + `<a class="move-link" href="${root}move.html">Move to another device</a></div>`);
   }
   document.querySelectorAll(".bd-sidebar-primary .toctree-l1 > a").forEach((a) => {
-    const id = a.href.match(/\/modules\/(\d\d)\/index\.html/)?.[1] || (/\/project\/brief\.html/.test(a.href) ? "project" : null);  // resolved url: the current page's link is "#"
+    const id = a.href.match(/\/modules\/(\d\d)\/index\.html/)?.[1] || (/\/project\/brief\.html/.test(a.href) ? "project" : null);
     if (!id) return;
     if (p.done.includes(id)) a.insertAdjacentHTML("beforeend", '<span class="nav-mark done"><span class="visually-hidden">done</span></span>');
     else if (id === nextId && p.last) a.insertAdjacentHTML("beforeend", '<span class="nav-mark">Next</span>');
     else a.insertAdjacentHTML("beforeend", `<span class="nav-time">${id === "project" ? "4 periods" : "2½ h"}</span>`);
   });
 
-  // privacy page: clear everything (shared chromebooks)
   document.querySelectorAll(".reset-progress").forEach((b) => b.addEventListener("click", () => {
     try { localStorage.removeItem(BP_KEY); } catch {}
     b.textContent = "Done. This device has forgotten your progress.";

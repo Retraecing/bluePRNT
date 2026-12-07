@@ -1,4 +1,3 @@
-# gen static figs for book/_static/fig (home strip + lesson diagrams). rerun after data/style changes
 from pathlib import Path
 
 import matplotlib
@@ -12,7 +11,6 @@ import blueprnt as bp
 OUT = Path(__file__).resolve().parents[1] / "book" / "_static" / "fig"
 OUT.mkdir(parents=True, exist_ok=True)
 bp.style()
-# site figures sit on the reading sheet, so draw them in its palette: paper, ink, grey-blue rules
 BG, INK, MUTED, LINE = "#fbfaf6", "#17223b", "#4b5568", "#cbd3dd"
 plt.rcParams.update({"figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG, "axes.edgecolor": LINE,
                      "text.color": INK, "axes.labelcolor": INK, "axes.titlecolor": INK, "xtick.color": MUTED, "ytick.color": MUTED,
@@ -36,7 +34,7 @@ def line_fit():
     x = rng.uniform(0, 10, 30); y = 2 * x + 1 + rng.normal(0, 2, 30)
     fig, ax = tile("A line that fits itself")
     ax.scatter(x, y, s=15)
-    for i, (m, ls) in enumerate([(0.3, ":"), (1.2, "--"), (2.0, "-")]):  # illustrative snapshots, not real steps
+    for i, (m, ls) in enumerate([(0.3, ":"), (1.2, "--"), (2.0, "-")]):
         ax.plot([0, 10], [1, 1 + 10 * m], ls=ls, color=bp.PALETTE[1 + i], label=["start", "learning", "fitted"][i])
     ax.set(xlabel="x", ylabel="y"); ax.legend(fontsize=8)
     save(fig, "home_line.png")
@@ -73,7 +71,6 @@ def text():
     save(fig, "home_text.png")
 
 
-# --- lesson diagrams ---
 def m00_cell():
     fig, ax = plt.subplots(figsize=(7, 2)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(0, 2)
     for x, label in [(0.2, 'code cell\nprint(2 + 3)'), (3.7, "Python\nruns it"), (7.2, "output\n5")]:
@@ -100,7 +97,7 @@ def m02_knn():
     df = bp.load_penguins(dropna=True)
     X = df[["bill_length_mm", "flipper_length_mm"]].to_numpy()
     new = np.array([46.0, 205.0])
-    near = np.argsort(((X - new) ** 2 * [1, 0.05]).sum(1))[:5]  # scale so the circle reads ok
+    near = np.argsort(((X - new) ** 2 * [1, 0.05]).sum(1))[:5]
     fig, ax = plt.subplots(figsize=(6, 4))
     for s, c, mk in zip(sorted(df.species.unique()), bp.PALETTE, bp.MARKERS):
         d = df[df.species == s]
@@ -115,7 +112,7 @@ def m02_knn():
 
 def m03_downhill():
     x, y = bp.make_line_data()
-    b = np.polyfit(x, y, 1)[1]  # hold b at its best value so the hill is 1-d
+    b = np.polyfit(x, y, 1)[1]
     loss = lambda w: ((y - (w * x + b)) ** 2).mean()
     ws = np.linspace(-0.5, 6, 200)
     steps, w = [], 0.0
@@ -151,7 +148,6 @@ def m04_boundary():
 
 
 def m05_data():
-    # the lab's own data and split (notebooks/src/05_lab.txt), so the lesson shows what the learner will see
     from sklearn.model_selection import train_test_split
     rng_ = np.random.default_rng(1)
     x = np.sort(rng_.uniform(0, 1, 30)); y = np.sin(2 * np.pi * x) + rng_.normal(0, 0.25, 30)
@@ -163,7 +159,7 @@ def m05_data():
 
 def m05_overfit():
     import warnings
-    warnings.simplefilter("ignore")  # degree 15 is meant to be badly conditioned
+    warnings.simplefilter("ignore")
     x, y, degrees, tr, va = m05_data()
     fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.8))
     xs = np.linspace(0, 1, 200); a.scatter(x, y, color=MUTED, s=15, label="data")
@@ -176,7 +172,6 @@ def m05_overfit():
 
 
 def m06_forest():
-    # the lab's moons (notebooks/src/06_lab.txt step 11): one deep tree next to a forest of 100
     from sklearn.datasets import make_moons
     from sklearn.ensemble import RandomForestClassifier
     from sklearn.model_selection import train_test_split
@@ -192,7 +187,6 @@ def m06_forest():
 
 
 def m07_circles():
-    # the lab's rings (notebooks/src/07_lab.txt steps 6-7)
     import warnings
     from sklearn.datasets import make_circles
     from sklearn.linear_model import LogisticRegression
@@ -206,7 +200,6 @@ def m07_circles():
 
 
 def m07_network():
-    # left: a 2-3-1 network drawn as layers; right: line vs network on the rings
     Xf, yf, Xv, yv, line, net = m07_circles()
     fig, (a, b, c) = plt.subplots(1, 3, figsize=(14, 4), gridspec_kw={"width_ratios": [1.1, 1, 1]})
     layers = [[0.3, 0.7], [0.15, 0.5, 0.85], [0.5]]
@@ -227,7 +220,6 @@ def m07_network():
 
 
 def m08_digits():
-    # the lab's digits and network (notebooks/src/08_lab.txt steps 2-5)
     import warnings
     from sklearn.datasets import load_digits
     from sklearn.model_selection import train_test_split
@@ -240,7 +232,6 @@ def m08_digits():
 
 
 def m08_pixels():
-    # one digit as a grid of numbers next to its picture, then the 10 average digits
     d, Xtr, ytr, *_ = m08_digits()
     fig = plt.figure(figsize=(14, 4.2))
     gs = fig.add_gridspec(2, 10, height_ratios=[2.2, 1], hspace=0.6)
@@ -259,7 +250,6 @@ def m08_pixels():
 
 
 def m09_models():
-    # the lab's team (two islands) and fair (all islands) models (notebooks/src/09_lab.txt steps 3-6)
     from sklearn.model_selection import train_test_split
     from sklearn.neighbors import KNeighborsClassifier
     from sklearn.pipeline import make_pipeline
@@ -273,7 +263,6 @@ def m09_models():
 
 
 def m09_gap():
-    # left: sizes by species and sex; right: the team's own test vs every island vs gentoo only
     df, test, size, team, acc, _ = m09_models()
     fig, (a, b) = plt.subplots(1, 2, figsize=(12, 4.2), gridspec_kw={"width_ratios": [1.3, 1]})
     for i, s in enumerate(sorted(df.species.unique())):
@@ -301,7 +290,6 @@ def m09_result():
 
 
 def m10_build(n):
-    # the lab's build(n) (notebooks/src/10_lab.txt step 6)
     from collections import Counter
     table = {}
     for name in bp.load_names():
@@ -312,7 +300,6 @@ def m10_build(n):
 
 
 def m10_model():
-    # left: the 27 x 27 count table; right: what comes after "ja" with a memory of 2
     one, two = m10_build(1), m10_build(2)
     letters = list(".abcdefghijklmnopqrstuvwxyz")
     grid = np.array([[one.get(a, {}).get(b, 0) for b in letters] for a in letters])
@@ -327,7 +314,6 @@ def m10_model():
 
 
 def m10_result():
-    # the lab's "you built this" cell, with invent written inline
     import random
     n, table, rng, names = 3, m10_build(3), random.Random(0), set(bp.load_names())
     new = []
@@ -361,7 +347,6 @@ def m08_result():
     save(fig, "result_m08.png")
 
 
-# --- "you built this": each lab's final chart, made with the lab's own code, shown at the end of the lesson ---
 def results():
     from sklearn.linear_model import LogisticRegression
     from sklearn.model_selection import train_test_split
@@ -426,7 +411,6 @@ def results():
 
 
 def project_result():
-    # an example poster, from the project notebook's starter model (not the best one: students should beat it)
     from sklearn.model_selection import train_test_split
     from sklearn.neighbors import KNeighborsClassifier
     from blueprnt.plots import poster_figure

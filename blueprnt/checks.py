@@ -1,4 +1,3 @@
-# check_* fns: print ✅ or a specific hint. ret None so notebooks don't echo True/False. never raise on learner input
 __all__ = [
     "check_average", "check_double", "check_count_vowels",
     "check_clean", "check_mean_mass",
@@ -21,7 +20,7 @@ __all__ = [
 ]
 
 
-_passed, _current = set(), [None]  # names of checks whose last run passed, in this python session
+_passed, _current = set(), [None]
 
 
 def _ok(msg="nice, that's right!"):
@@ -42,7 +41,6 @@ def _close(a, b, tol=1e-6):
 
 
 def _call(fn, *args):
-    # run learner fn; ret (val, err msg)
     try:
         return fn(*args), None
     except NameError as e:
@@ -261,8 +259,6 @@ def check_decide(fn):
     return _ok("above 0.5 means Chinstrap, below means Adelie. the boundary is exactly where the model is 50/50.")
 
 
-# --- module 00, extra ---
-
 def check_fahrenheit(fahrenheit):
     if not callable(fahrenheit):
         return _hint("fahrenheit should be a function. start with: def fahrenheit(c):")
@@ -329,8 +325,6 @@ def check_mean_of(mean_of):
     return _ok("fixed! dividing by len(numbers) works for any length of list, not just 7.")
 
 
-# --- module 01, extra ---
-
 def check_filter(heavy, df_clean):
     want = df_clean[df_clean["body_mass_g"] > 5000]
     if heavy is None:
@@ -367,8 +361,6 @@ def check_longest_flipper(answer, df_clean):
     return _ok(f"{want}. .idxmax() gives the label of the biggest value, so code can answer the question for you.")
 
 
-# --- module 02, extra ---
-
 def check_wrong(n_wrong, preds, y_test):
     import numpy as np
 
@@ -394,7 +386,7 @@ def check_knn(fn, X_train, y_train):
             _, idx = ref.kneighbors(row[None, :])
             votes = np.unique(ya[idx[0]], return_counts=True)[1]
             if (votes == votes.max()).sum() > 1:
-                continue  # a tied vote can fairly go either way: don't judge it
+                continue
             got, err = _call(fn, row, Xa, ya, k)
             if err:
                 return _hint(f"your function crashed: {err}")
@@ -417,8 +409,6 @@ def check_scaled(model, X_test, y_test):
         return _hint("the pipeline hasn't learned yet. call model.fit(X_train, y_train).")
     return _ok(f"test accuracy with scaling: {acc:.2f}. now every measurement gets a fair say in the distance.")
 
-
-# --- module 03, extra ---
 
 def check_numeric_grad(numeric_dw, x, y):
     h = 0.0001
@@ -444,8 +434,6 @@ def check_prediction(pred, w, b):
         return _hint("use your learned w and b: pred = w * 12 + b.")
     return _ok(f"about {pred:.1f}. the true rule (3 × 12 + 4) gives 40, so the line has learned it well.")
 
-
-# --- module 04, extra ---
 
 def check_score(z, model, X_test):
     import numpy as np
@@ -704,7 +692,7 @@ def check_closest(fn):
 
 def check_drawing(fn):
     rows = ["..##....", ".#..#...", "....#...", "...#....", "..#.....", ".####...", "........", "........"]
-    drawing = "\n" + "\n".join(rows) + "\n"  # like a triple-quoted string
+    drawing = "\n" + "\n".join(rows) + "\n"
     want = [1 if c == "#" else 0 for c in "".join(rows)]
     got, err = _call(fn, drawing)
     if err:
@@ -851,7 +839,7 @@ def check_make_name(fn):
 
         def pick(letter):
             calls.append(letter)
-            if len(calls) > 50:  # a loop that ignores "." would run forever
+            if len(calls) > 50:
                 raise _NeverStopped()
             return rules[letter]
         return pick
@@ -871,15 +859,12 @@ def check_make_name(fn):
     return _ok("pick a letter, add it, repeat until stop. a chatbot writes with exactly this loop, just with word pieces.")
 
 
-# --- final project: these only confirm results exist and add up. they can't judge how good the thinking is ---
-
 PLAN_FIELDS = ["client", "question", "prediction", "rule"]
 PROJECT_CARD_FIELDS = ["name", "trained_on", "works_worst_for", "verdict", "why"]
 VERDICTS = ["use it", "don't use it", "use it only for some groups"]
 
 
 def _filled(d, fields, what, exempt=()):
-    # ret a hint msg for the first empty/missing field, else None
     if not isinstance(d, dict):
         return f"{what} should be the dictionary from the cell, with your answers in its quotes."
     for field in fields:
@@ -943,9 +928,6 @@ def check_verdict(card, group_scores, plan):
     return _ok("your verdict follows from your own rule and your test. that's a decision backed by evidence.")
 
 
-# --- completion codes: proof a lab was really done. same scheme as book/_static/progress.js (bpCodeOk) ---
-# shortcut: the scheme is public, so a determined learner can forge a code; it stops casual box-ticking only
-
 MODULE_CHECKS = {
     "00": ["check_average", "check_double", "check_count_vowels", "check_fahrenheit", "check_describe", "check_biggest", "check_mean_of"],
     "01": ["check_clean", "check_mean_mass", "check_filter", "check_ratio", "check_longest_flipper"],
@@ -960,7 +942,7 @@ MODULE_CHECKS = {
     "10": ["check_pairs", "check_next_probs", "check_make_name"],
     "project": ["check_plan", "check_tried", "check_test", "check_verdict"],
 }
-_ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # no I or O: easy to copy by hand
+_ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
 
 def _fnv(text):
@@ -999,7 +981,6 @@ def completion_code(module):
 
 
 def _track(fn):
-    # remember which check is running, so _ok can record that it passed
     import functools
 
     @functools.wraps(fn)

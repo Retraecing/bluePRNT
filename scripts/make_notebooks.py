@@ -1,10 +1,3 @@
-# build .ipynb from notebooks/src/*.txt (src = source of truth; edit those, then rerun)
-# src fmt: blocks start w/ a line "=== md|code|task|solution|try"
-#   try      -> a "try this" prompt (md); text after a line "--- code" becomes a starter code cell
-#   task     -> "your turn" cell, lab only
-#   solution -> replaces the preceding task cell in solutions/NN_solutions.ipynb
-# NN_lab.txt -> notebooks/NN_lab.ipynb + solutions/NN_solutions.ipynb
-# NN_experiment.txt -> notebooks/NN_experiment.ipynb
 import base64, re, sys
 from pathlib import Path
 
@@ -32,7 +25,6 @@ def parse(text):
 
 def badge(path):
     url = f"https://colab.research.google.com/github/{REPO}/blob/main/{path}"
-    # text link, not the badge image: the image would be a 3rd-party req inside jupyterlite
     howto = ("**How to use this notebook:** run the cells in order, from the top. Click a grey code cell, then press "
              "**Shift + Enter** (or click ▶) to run it. Run the first code cell before anything else: it prints `ready`.\n\n"
              "![The notebook toolbar. 1 marks the Run button, 2 the Stop button, 3 the Restart-and-run-all button, "
@@ -53,7 +45,6 @@ FIG_REF = re.compile(r"\]\(fig:([\w.-]+)\)")
 
 
 def md_cell(body):
-    # ![alt](fig:name.png) -> a cell attachment: the picture travels inside the notebook (offline, colab, saved copies)
     cell = nbf.v4.new_markdown_cell(FIG_REF.sub(r"](attachment:\1)", body))
     names = FIG_REF.findall(body)
     if names:
@@ -62,7 +53,6 @@ def md_cell(body):
 
 
 def reveal(solution):
-    # a folded worked answer under a task's check: try first, check, then peek if still stuck
     return nbf.v4.new_markdown_cell(
         "<details><summary><b>Stuck? Show one way to do it</b></summary>\n\n"
         "Try it yourself first and run the check: you'll remember it much better. Then compare.\n\n"
@@ -70,7 +60,7 @@ def reveal(solution):
 
 
 def build(blocks, path, solutions):
-    cells, pending = [], None  # pending: the solution to reveal under the next check
+    cells, pending = [], None
     for i, (kind, body) in enumerate(blocks):
         if kind == "code" and pending and "bp.check_" in body:
             cells.append(nbf.v4.new_code_cell(body))
@@ -84,9 +74,9 @@ def build(blocks, path, solutions):
             if first:
                 body = body.replace("\n", f"\n\n{badge(path)}\n\n", 1) if "\n" in body else f"{body}\n\n{badge(path)}"
             cells.append(md_cell(body))
-            if first:  # title + how-to come first, then the setup cell: the page opens with words, not code
+            if first:
                 cells.append(nbf.v4.new_code_cell(SETUP))
-        elif kind == "try":  # "try this": a predict / change / extend step, with an optional starter cell after "--- code"
+        elif kind == "try":
             text, _, code = body.partition("\n--- code\n")
             cells.append(md_cell("#### ✎ Try this\n" + text))
             if code.strip():
@@ -99,14 +89,13 @@ def build(blocks, path, solutions):
             cells.append(nbf.v4.new_code_cell(body, metadata={"tags": ["solution"]}))
     nb = nbf.v4.new_notebook(cells=cells)
     nb.metadata.update({
-        "kernelspec": {"name": "python", "display_name": "Python (Pyodide)", "language": "python"},  # jupyterlite's name; "python3" pops a select-kernel dialog
+        "kernelspec": {"name": "python", "display_name": "Python (Pyodide)", "language": "python"},
         "language_info": {"name": "python"},
     })
     return nb
 
 
 def outputs():
-    # ret {out path: notebook}
     res = {}
     for src in sorted((ROOT / "notebooks" / "src").glob("*.txt")):
         blocks = parse(src.read_text(encoding="utf-8"))
@@ -119,7 +108,6 @@ def outputs():
 
 
 def render(nb):
-    # strip random cell ids so output is stable
     for c in nb.cells:
         c.pop("id", None)
     nb.nbformat_minor = 4
@@ -127,7 +115,7 @@ def render(nb):
 
 
 if __name__ == "__main__":
-    check = "--check" in sys.argv  # ci: fail if .ipynb is stale
+    check = "--check" in sys.argv
     stale = []
     for rel, nb in outputs().items():
         p, txt = ROOT / rel, render(nb)

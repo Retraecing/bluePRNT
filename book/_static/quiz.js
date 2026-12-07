@@ -1,4 +1,3 @@
-// instant-feedback quizzes. answers stay in the page: nothing stored, nothing sent
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".quiz").forEach((q) => {
     const fb = q.querySelector(".feedback");
@@ -15,7 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// lesson: show the check-yourself score right above "I finished this module" (in the page only)
 function updateScore() {
   const box = document.querySelector(".progress-box");
   if (!box) return;
@@ -24,10 +22,9 @@ function updateScore() {
   let out = box.querySelector(".quiz-score");
   if (!out) { out = document.createElement("p"); out.className = "quiz-score"; box.prepend(out); }
   out.textContent = `Check yourself: ${n} of ${qs.length} right` + (n === qs.length ? ". Nice work." : ". Get every one right and the checklist ticks itself.");
-  document.dispatchEvent(new CustomEvent("bp-quiz", { detail: { allRight: n === qs.length } }));  // progress.js ticks the quiz box
+  document.dispatchEvent(new CustomEvent("bp-quiz", { detail: { allRight: n === qs.length } }));
 }
 
-// placement check: recommend a track once every question is answered
 function updatePlacement() {
   const box = document.querySelector(".placement");
   if (!box) return;

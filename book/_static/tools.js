@@ -1,8 +1,6 @@
-// syllabus dates, the portfolio page and print buttons. all in the page: nothing is saved or sent
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".print-page").forEach((b) => b.addEventListener("click", () => window.print()));
 
-  // module step rail: mark the step whose section is in view
   const rail = document.querySelector(".step-rail");
   if (rail) {
     const links = [...rail.querySelectorAll("a")];
@@ -13,9 +11,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const line = window.innerHeight * 0.35;
       let cur = -1;
       targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < line) cur = i; });
-      const last = targets.length - 1;  // the last step can't scroll up to the line: count it once it's on screen at the page's end
+      const last = targets.length - 1;
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8 && targets[last]?.getBoundingClientRect().top < window.innerHeight) cur = last;
-      if (cur !== shown && cur >= 0) list.scrollTo({ left: links[cur].parentElement.offsetLeft - 16 });  // phones: keep it on screen
+      if (cur !== shown && cur >= 0) list.scrollTo({ left: links[cur].parentElement.offsetLeft - 16 });
       shown = cur;
       links.forEach((a, i) => {
         a.classList.toggle("current", i === cur);
@@ -28,35 +26,30 @@ document.addEventListener("DOMContentLoaded", () => {
     list.addEventListener("scroll", edge, { passive: true });
     addEventListener("resize", edge);
     edge();
-    // stick just under the theme's top bar, whose height changes with the screen size
     const bar = document.querySelector(".bd-header-article");
     const stick = () => { if (bar) rail.style.top = `${Math.max(0, bar.getBoundingClientRect().height - 1)}px`; };
     addEventListener("resize", stick);
     stick();
   }
 
-  // home title: the wordmark types itself, then bluePRNT("...") cycles its phrases. without js or with reduced motion
-  // the page shows the static title the build wrote. the loop stops off screen, in a hidden tab, or on the pause button.
-  // click the phrase (or tab to it) to write your own words; nothing is kept
   const hero = document.querySelector("h1.wordmark[data-phrases]");
   if (hero) {
-    const TX = 30;  // where the argument starts, as in book/_ext/course.py lockup()
+    const TX = 30;
     const wm = hero.querySelector("svg.wm"), call = hero.querySelector("svg.call");
     const text = call.querySelector("text"), caret = call.querySelector(".caret");
-    const rest = text.textContent;  // the static title, for when someone clears their own words
+    const rest = text.textContent;
     const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let own = false;  // someone is writing their own words: the cycle waits for them
-    // the argument: quotes open as a pair, like an editor, with the caret between them
+    let own = false;
     const render = (typed, quoted) => {
       text.textContent = quoted ? `"${typed}"` : "";
       caret.setAttribute("x", TX + (quoted ? text.getSubStringLength(0, 1 + typed.length) : 0) - 2);
-      bpPlaceCall(call);  // measured: browsers round glyph widths, so the build's ")" is only close
+      bpPlaceCall(call);
     };
     const blink = (on) => caret.classList.toggle("blink", on);
     document.fonts.ready.then(() => bpPlaceCall(call));
 
     const input = hero.parentElement.querySelector(".own-arg");
-    const room = call.viewBox.baseVal.width - TX - 34;  // the call's space, kept for the longest phrase
+    const room = call.viewBox.baseVal.width - TX - 34;
     call.insertAdjacentHTML("afterbegin", "<title>Click to write your own</title>");
     call.addEventListener("click", () => input.focus());
     input.addEventListener("focus", () => {
@@ -69,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     input.addEventListener("input", () => {
       render(input.value, true);
-      while (input.value && text.getComputedTextLength() > room) {  // keep it inside the title
+      while (input.value && text.getComputedTextLength() > room) {
         input.value = input.value.slice(0, -1);
         render(input.value, true);
       }
@@ -77,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
     input.addEventListener("blur", () => {
       blink(false);
       hero.classList.remove("own");
-      if (input.value.trim()) { caret.classList.add("off"); return; }  // their words stay until they clear them
+      if (input.value.trim()) { caret.classList.add("off"); return; }
       input.value = "";
       own = false;
       if (!motion) { hero.classList.remove("typing"); text.textContent = rest; bpPlaceCall(call); }
@@ -90,18 +83,17 @@ document.addEventListener("DOMContentLoaded", () => {
       const button = hero.parentElement.querySelector(".type-pause");
       let paused = false, onScreen = true;
       new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(hero);
-      // a wait that only counts time while the title is running (paused, off screen, hidden tabs and own words don't use it up)
       const wait = (ms) => new Promise((done) => {
         let left = ms, last = performance.now();
         const step = () => {
           const now = performance.now();
-          if (!paused && !own && onScreen && !document.hidden) left -= Math.min(now - last, 250);  // cap: a long gap means the tab was away
+          if (!paused && !own && onScreen && !document.hidden) left -= Math.min(now - last, 250);
           last = now;
           if (left <= 0) done(); else setTimeout(step, Math.min(left, 40));
         };
         setTimeout(step, Math.min(left, 40));
       });
-      const jitter = (a, b) => a + Math.random() * (b - a);  // people don't type at a metronome's pace
+      const jitter = (a, b) => a + Math.random() * (b - a);
       button.hidden = false;
       button.addEventListener("click", () => {
         paused = !paused;
@@ -115,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
         clip.setAttribute("width", 0);
         wcaret.setAttribute("x", 2);
         await wait(450);
-        for (const x of stops) {  // the name, one letter at a time
+        for (const x of stops) {
           clip.setAttribute("width", x + 1);
           wcaret.setAttribute("x", x + 4);
           await wait(jitter(70, 140));
@@ -123,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
         await wait(260);
         wcaret.remove();
         render("", false);
-        call.style.visibility = "";  // "(" typed, ")" closes itself
+        call.style.visibility = "";
         await wait(420);
         for (let k = 0; ; k = (k + 1) % phrases.length) {
           const p = phrases[k];
@@ -141,7 +133,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // syllabus: a start date fills in the week each module starts ("1 (1)" = standard week (fast-track week))
   const start = document.querySelector(".start-date");
   if (start) {
     const fast = document.querySelector(".fast-track");
@@ -161,14 +152,13 @@ document.addEventListener("DOMContentLoaded", () => {
     fast?.addEventListener("change", fill);
   }
 
-  // verify page (teachers): which modules a pasted set of completion codes covers. bpCodeOk is in progress.js
   const vin = document.querySelector(".verify-input");
   if (vin) {
     const out = document.querySelector(".verify-result");
     document.querySelector(".verify-run").addEventListener("click", () => {
       const found = [...new Set(vin.value.toUpperCase().match(/BP-[0-9A-Z]{2}-[0-9A-Z]{4}-[0-9A-Z]{2}(?:-[0-9A-Z]{2}(?![0-9A-Z]))?/g) || [])];
       if (!found.length) { out.textContent = "No codes found. They look like BP-03-XXXX-XX-XX."; return; }
-      const best = {};  // per part: "both" beats "lab"
+      const best = {};
       found.forEach((c) => { const k = bpCheckCode(c), t = c.split("-")[1]; if (k && best[t] !== "both") best[t] = k; });
       const bad = found.filter((c) => !bpCheckCode(c));
       const ok = new Set(Object.keys(best));
@@ -181,7 +171,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // portfolio: lay out the images the labs saved, straight from the learner's own files
   const files = document.querySelector(".portfolio-files");
   if (files) {
     const grid = document.querySelector(".portfolio-grid");
@@ -193,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
       [...files.files].sort((a, b) => a.name.localeCompare(b.name)).forEach((f) => {
         const fig = document.createElement("figure");
         const img = document.createElement("img");
-        img.src = URL.createObjectURL(f);  // a local blob url: the file never leaves this computer
+        img.src = URL.createObjectURL(f);
         img.alt = `${label(f.name)}: ${f.name}`;
         const cap = document.createElement("figcaption");
         cap.textContent = label(f.name);
@@ -201,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
         grid.append(fig);
       });
       grid.hidden = !grid.children.length;
-      files.value = "";  // the same file can be added again after starting over
+      files.value = "";
     });
     document.querySelector(".portfolio-clear")?.addEventListener("click", () => { grid.replaceChildren(); grid.hidden = true; });
     const name = document.querySelector(".portfolio-name-input");

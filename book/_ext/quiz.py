@@ -1,6 +1,3 @@
-# {quiz} directive -> static html for _static/quiz.js
-# body: question line(s), then "- option" lines; mark the right one w/ trailing " *"
-# question lines indented 4 sp -> code block; `x` -> inline code
 import re
 from html import escape
 
@@ -13,7 +10,6 @@ def inline(s):
 
 
 def question(lines):
-    # ret html: text lines -> <p class="q">, runs of 4-sp indented lines -> <pre>
     out, code = [], []
     for l in lines + [""]:
         if l.startswith("    "):

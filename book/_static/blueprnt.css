@@ -1,6 +1,3 @@
-/* fonts: ibm plex sans to read, plex mono for structure (module ids, labels, metadata, code, formulas). self-hosted (no 3rd-party reqs, OFL in fonts/) */
-/* jost: only bluePRNT("...") (home title, certificate name), the closest free match to the drawn wordmark (OFL-Jost.txt).
-   latin-ext loads only when a name needs it */
 @font-face { font-family: "Jost"; font-style: normal; font-weight: 500; font-display: swap;
   src: url("fonts/jost-500-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -32,27 +29,20 @@
   src: url("fonts/ibm-plex-mono-500-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
-/* ============================================================================
-   bluePRNT: a technical field guide on paper.
-   paper page, a brighter reading sheet, pale blue-grey for things you operate
-   (navigation, consoles, labs, code), deep ink text, one muted cobalt accent.
-   ochre is the only second accent: it marks a result you made.
-   plex sans to read; plex mono only for numbers, identifiers, code and measurements.
-   ========================================================================== */
 html[data-theme="light"], html[data-theme="dark"] {
   color-scheme: light;
   --bp-paper: #f3f0e8;      /* page */
   --bp-sheet: #fbfaf6;      /* reading surface */
   --bp-ink: #17223b;        /* text: 14:1 on paper */
-  --bp-ink-2: #4b5568;      /* secondary text: 6.6:1 on paper */
+  --bp-ink-2: #4b5568;
   --bp-cobalt: #2c4c9c;     /* accent: 7:1 on paper */
   --bp-cobalt-2: #1f3a7e;   /* accent hover */
-  --bp-surface: #e8edf2;    /* pale blue-grey: nav, consoles, labs */
+  --bp-surface: #e8edf2;
   --bp-code: #eef1f5;
-  --bp-rule: #cbd3dd;       /* grey-blue borders: decorative lines only */
-  --bp-control: #7a8599;    /* inputs, quiz options, empty status rings: 3.1:1 on surface, 3.3:1 on paper */
+  --bp-rule: #cbd3dd;
+  --bp-control: #7a8599;
   --bp-hair: #dde2e8;       /* hairlines */
-  --bp-ochre: #8a5212;      /* results you built: 5.8:1 on paper */
+  --bp-ochre: #8a5212;
   --bp-ochre-tint: #f8f0e2;
   --bp-ok: #2e6b3d; --bp-miss: #8a5212;
   --bp-label: var(--bp-ink-2);
@@ -80,19 +70,16 @@ a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2px solid var(--bp-cobalt); outline-offset: 3px; }
 body { line-height: 1.6; background: var(--bp-paper); color: var(--bp-ink); }
 
-/* chrome: one theme (switch hidden), no top bar (it duplicated the sidebar search) */
 .theme-switch-button, .bd-header { display: none !important; }
 body.bp-hide-sidebar .bd-sidebar-primary { display: none !important; }
 
-/* the reading sheet: a brighter page on the paper desk, between hairlines */
 .bd-main .bd-content { background: var(--bp-sheet); border-left: 1px solid var(--bp-hair); border-right: 1px solid var(--bp-hair); }
 .bd-header-article { background: var(--bp-sheet); border-bottom: 1px solid var(--bp-hair); }
 .bd-header-article .primary-toggle { margin-left: 8px; }
 
-/* navigation: the course map, on pale blue-grey */
 .bd-sidebar-primary { background: var(--bp-surface); border-right: 1px solid var(--bp-rule); padding-top: 0; }
 .bd-sidebar-primary .navbar-brand { height: 49px; margin: 0 0 0.75rem; padding: 0; border-bottom: 1px solid var(--bp-rule); }
-.bd-sidebar-primary .navbar-brand img.logo__image { height: 24px; width: auto; max-width: none; margin: 0; }  /* the bluePRNT() wordmark */
+.bd-sidebar-primary .navbar-brand img.logo__image { height: 24px; width: auto; max-width: none; margin: 0; }
 .bd-sidebar-primary .navbar-brand .title, .bd-sidebar-primary .navbar-brand p { font-family: var(--bp-mono); font-weight: 600;
   color: var(--bp-cobalt); letter-spacing: -0.01em; }
 .bd-sidebar-primary .caption-text { font-size: 0.82rem; font-weight: 600; color: var(--bp-ink-2); }
@@ -102,7 +89,6 @@ body.bp-hide-sidebar .bd-sidebar-primary { display: none !important; }
 .bd-sidebar-primary .toctree-l1 > a.current, .bd-sidebar-primary .toctree-l1.current > a {
   background: var(--bp-sheet); color: var(--bp-cobalt); font-weight: 600; box-shadow: inset 0 0 0 1px var(--bp-rule); }
 .nav-num { display: inline-block; min-width: 1.9rem; font-family: var(--bp-mono); font-size: 0.82rem; font-weight: 500; color: var(--bp-cobalt); }
-/* each module link: number, title, then a tick, "Next" or its time on the right */
 .bd-sidebar-primary .toctree-l1 > a { display: flex; align-items: baseline; gap: 0.3rem; }
 .nav-mark, .nav-time { margin-left: auto; flex: none; padding-left: 0.4rem; font-size: 0.75rem; }
 .nav-time { color: var(--bp-ink-2); font-weight: 400; }
@@ -116,7 +102,6 @@ body.bp-hide-sidebar .bd-sidebar-primary { display: none !important; }
 .bd-sidebar-secondary .page-toc .nav-link { font-size: 0.85rem; }
 #pst-back-to-top { font-size: 0.85rem; border-radius: 3px; padding: 0.3rem 0.9rem; background: var(--bp-ink); color: var(--bp-sheet); }
 
-/* ---------- reading ---------- */
 .bd-article { font-size: 1.0625rem; padding-bottom: 4rem; }
 .bd-article p, .bd-article li { text-wrap: pretty; }
 .bd-article :is(p, ul:not(.steps), ol:not(.steps), dl:not(.facts), details, .admonition, .quiz, .progress-box, .formula) { max-width: 38rem; }
@@ -128,7 +113,6 @@ body.bp-hide-sidebar .bd-sidebar-primary { display: none !important; }
 .bd-article table, .bd-article .progress-count { font-variant-numeric: tabular-nums; }
 .headerlink { color: var(--bp-rule) !important; }
 
-/* code: pale blue-grey, a hairline, the mono voice */
 .bd-article code.literal { font-size: 0.86em; padding: 0.08em 0.3em; border-radius: 3px; background: var(--bp-code); border: 0; color: var(--bp-ink); }
 .bd-article div.highlight, .bd-article div.highlight pre { background: var(--bp-code); }
 .bd-article div.highlight pre { border-radius: 4px; border: 1px solid var(--bp-rule); padding: 0.9rem 1.1rem;
@@ -136,7 +120,6 @@ body.bp-hide-sidebar .bd-sidebar-primary { display: none !important; }
 .bd-article img { border-radius: 3px; }
 .bd-article p > img, .bd-article img.align-default { border: 1px solid var(--bp-hair); }
 
-/* tables: data, so the header row is set in mono */
 .bd-article table.table { margin: 1.5rem 0 2rem; border-collapse: collapse; }
 .bd-article table.table th { font-size: 0.88rem; font-weight: 600; color: var(--bp-ink-2); background: none; border-bottom: 1px solid var(--bp-ink); }
 .bd-article table.table td, .bd-article table.table th { padding: 0.65rem 0.9rem 0.65rem 0; vertical-align: top; }
@@ -145,26 +128,22 @@ body.bp-hide-sidebar .bd-sidebar-primary { display: none !important; }
 .bd-article table.table, .bd-article table.table :is(td, th, thead, tbody, tr) { border-left: 0; border-right: 0; border-top: 0; }
 .bd-article table.table thead th { background: none !important; }
 
-/* ---------- lesson: a chapter of one textbook ---------- */
-/* where-am-i line (navigation, not decoration) */
 .kicker { display: flex; flex-wrap: wrap; gap: 0.2rem 0.55rem; margin: 0 0 0.9rem; font-size: 0.85rem; color: var(--bp-ink-2); }
 .kicker a { color: var(--bp-cobalt); }
 .kicker > span::before { content: "/"; margin-right: 0.55rem; color: var(--bp-rule); }
 .mod-num { font-family: var(--bp-mono); font-weight: 500; color: var(--bp-cobalt); margin-right: 0.15em; letter-spacing: -0.03em; }
 
-/* module header: what you'll be able to do, three things you'll learn, what you'll build, then the facts */
 .module-intro { max-width: 42rem; margin: 0.25rem 0 1.5rem; }
 .bd-article .module-intro p.goal { font-size: 1.22rem; line-height: 1.5; color: var(--bp-ink); margin: 0 0 1.25rem; }
 .bd-article p.goal { font-size: 1.05rem; }
 .bd-article .module-intro p.module-build { margin: 0 0 1rem; }
 .bd-article .module-intro p.module-meta { margin: 0; padding-top: 0.9rem; border-top: 1px solid var(--bp-hair); font-size: 0.9rem; color: var(--bp-ink-2); }
 
-/* step rail: the module's steps in order, sticky under the top bar, ticked as the checklist proves them */
-.step-rail { position: sticky; top: 48px; z-index: 5;  /* just under the theme's sticky top bar (49px) */ margin: 0 0 1.5rem; max-width: 38rem; background: var(--bp-paper);
+.step-rail { position: sticky; top: 48px; z-index: 5; margin: 0 0 1.5rem; max-width: 38rem; background: var(--bp-paper);
   border-top: 1px solid var(--bp-rule); border-bottom: 1px solid var(--bp-rule); }
 .step-rail ol { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scrollbar-width: none; counter-reset: step; }
 .step-rail ol::-webkit-scrollbar { display: none; }
-.step-rail li { flex: 1 0 auto; counter-increment: step; position: relative; }  /* holds its visually-hidden "(done)": unheld, it escaped the scrolling list and widened the page on phones */
+.step-rail li { flex: 1 0 auto; counter-increment: step; position: relative; }
 .step-rail a { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.45rem; height: 100%; box-sizing: border-box;
   padding: 0.6rem 0.6rem 0.55rem; color: var(--bp-ink); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
 .step-rail li + li a { border-left: 1px solid var(--bp-hair); }
@@ -177,9 +156,8 @@ body.bp-hide-sidebar .bd-sidebar-primary { display: none !important; }
 .step-rail a.current { border-bottom-color: var(--bp-cobalt); background: var(--bp-sheet); }
 .step-rail a.current .step-name { color: var(--bp-cobalt); }
 .step-rail a:focus-visible { outline: 2px solid var(--bp-cobalt); outline-offset: -2px; }
-html { scroll-padding-top: 8.5rem; }  /* jumping to a step lands below the top bar and the rail */
+html { scroll-padding-top: 8.5rem; }
 
-/* parts and sections carry numbers, so "see 02.3" means something */
 .bd-article > section { counter-reset: part eq; }
 .bd-article section:is(#learn, #do, #check, #wrap-up) { counter-increment: part; counter-reset: sec; }
 .bd-article section:is(#learn, #do, #check, #wrap-up) > h2 { display: flex; align-items: baseline; gap: 0.75rem;
@@ -193,7 +171,6 @@ html { scroll-padding-top: 8.5rem; }  /* jumping to a step lands below the top b
   font-size: 0.85rem; color: var(--bp-cobalt); margin-right: 0.7rem; }
 .bd-article section:is(#learn, #do, #check, #wrap-up) > section:first-of-type > h3 { margin-top: 0.5rem; }
 
-/* doing: consoles, labs and experiments sit on the operate surface, full border, no side bars */
 .bd-article section:is([id="try-it"], [id^="lab-guided"], [id^="experiment-open-ended"]) { background: var(--bp-surface);
   border: 1px solid var(--bp-rule); border-radius: 4px; padding: 1.1rem 1.4rem 0.5rem; margin: 1.5rem 0; }
 .bd-article section:is([id="try-it"], [id^="lab-guided"], [id^="experiment-open-ended"]) > h3 { margin-top: 0.2rem; }
@@ -204,14 +181,12 @@ html { scroll-padding-top: 8.5rem; }  /* jumping to a step lands below the top b
   padding: 0.6rem 1.2rem; border-radius: 3px !important; box-shadow: none !important; background: var(--bp-cobalt) !important;
   color: #fff !important; font-family: var(--pst-font-family-base) !important; font-size: 0.95rem !important; font-weight: 500; }
 .jupyterlite_sphinx_iframe_container:hover .jupyterlite_sphinx_try_it_button { background: var(--bp-cobalt-2) !important; }
-/* phones: the console takes the panel's full width and a little more height, so starter code doesn't wrap */
 @media (max-width: 640px) { .jupyterlite_sphinx_iframe_container { height: 360px !important; width: calc(100% + 2rem) !important; margin-left: -1rem; } }
 .try-code { margin: 0 0 0.4rem; }
 details.howto { margin: 0 0 1rem; font-size: 0.95rem; }
 details.howto summary { cursor: pointer; color: var(--bp-cobalt); }
 details.howto[open] summary { margin-bottom: 0.5rem; }
 
-/* equations: centred in mono, numbered, with a symbol legend */
 .formula { counter-increment: eq; position: relative; margin: 1.5rem 0 1.75rem; padding: 1rem 3.5rem 0.9rem 1.25rem;
   background: var(--bp-sheet); border: 1px solid var(--bp-rule); border-radius: 4px; }
 .formula::after { content: "(" counter(eq) ")"; position: absolute; right: 1.1rem; top: 1rem; font-family: var(--bp-mono);
@@ -221,7 +196,6 @@ details.howto[open] summary { margin-bottom: 0.5rem; }
 .bd-article .formula p.where { margin: 0.75rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--bp-rule);
   font-size: 0.9rem; color: var(--bp-ink-2); }
 
-/* knowledge check: numbered questions on the sheet, answers are the only surfaces */
 .bd-article section#check-yourself { counter-reset: q; }
 .quiz { counter-increment: q; margin: 1.5rem 0; padding-top: 1.25rem; border-top: 1px solid var(--bp-hair); }
 .quiz .q { font-weight: 500; margin-bottom: 0.6rem; }
@@ -240,14 +214,12 @@ details.howto[open] summary { margin-bottom: 0.5rem; }
 .quiz-score { font-size: 0.92rem; font-weight: 600; margin: 0 0 0.75rem; }
 .placement-result { font-weight: 600; font-size: 1.05rem; }
 
-/* you built this: the result of the module, in the one warm accent */
 .bd-article section#you-built-this { background: var(--bp-ochre-tint); border: 1px solid #dcc39c; border-radius: 4px;
   padding: 1.1rem 1.4rem 0.4rem; margin: 2rem 0 1rem; }
 .bd-article section#you-built-this > h3 { margin-top: 0.2rem; }
 .bd-article section#you-built-this > h3::before { color: var(--bp-ochre) !important; }
 .bd-article section#you-built-this code.literal { background: #fff; color: var(--bp-ochre); font-weight: 500; }
 
-/* finished: progress kept in this browser (see progress.js) */
 .progress-box { background: var(--bp-surface); max-width: 38rem; box-sizing: border-box; border: 1px solid var(--bp-rule); border-radius: 4px; padding: 1.2rem 1.4rem 0.5rem; margin: 1.25rem 0 1.75rem; }
 .progress-box label { font-weight: 500; display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
 .progress-box input[type=checkbox] { width: 1.1rem; height: 1.1rem; accent-color: var(--bp-cobalt); }
@@ -261,7 +233,6 @@ details.howto[open] summary { margin-bottom: 0.5rem; }
   border-radius: 3px; color: var(--bp-ok); }
 .reset-progress, .quiet-button { padding: 0.5rem 1rem; border: 1px solid var(--bp-rule); border-radius: 3px; background: var(--bp-surface); color: inherit; cursor: pointer; }
 
-/* previous / next module: a clear two-way signpost */
 .prev-next-area { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bp-ink); }
 .prev-next-area a { border: 1px solid var(--bp-rule); border-radius: 4px; padding: 0.85rem 1.1rem; background: var(--bp-paper); max-width: none; }
 .prev-next-area a:hover { border-color: var(--bp-cobalt); text-decoration: none; }
@@ -282,23 +253,20 @@ nav.az { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin: 1rem 0 2re
   border-bottom: 1px solid var(--bp-rule); font-family: var(--bp-mono); font-size: 0.95rem; }
 .bd-article p.introduced { margin: 0 0 0.2rem; font-size: 0.85rem; color: var(--bp-ink-2); }
 
-/* ---------- home: masthead + the curriculum as the centrepiece ---------- */
 .bd-main .bd-content .bd-article-container:has(table.course) { max-width: min(100%, 66rem); }
 .bd-article:has(table.course) > section > h1 { font-family: var(--bp-mono); font-size: 2.6rem; font-weight: 600;
   letter-spacing: -0.04em; color: var(--bp-cobalt); margin: 0.5rem 0 0.4rem; }
-/* the home title: bluePRNT("..."), sitting on the imprint's rule. the call wraps under the name on phones */
 .wordmark-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin: 0.75rem 0 0.35rem; }
 .bd-article h1.wordmark { display: flex; flex-wrap: wrap; row-gap: 0.4rem; margin: 0; line-height: 0; }
 h1.wordmark svg { display: block; height: 3.25rem; width: auto; overflow: visible; }
 :is(h1.wordmark, .cert-mark) .call .parens { stroke: var(--bp-cobalt); }
-h1.wordmark svg.call { height: calc(3.25rem * 104 / 90); max-width: 100%; }  /* same scale as the name: its viewbox is 104 tall, not 90 */
-:is(h1.wordmark, .cert-mark) .call text { font-family: "Jost", var(--pst-font-family-base); font-weight: 500; letter-spacing: 0; fill: var(--bp-cobalt); white-space: pre; }  /* tools.js measures it to place the caret and ) */
+h1.wordmark svg.call { height: calc(3.25rem * 104 / 90); max-width: 100%; }
+:is(h1.wordmark, .cert-mark) .call text { font-family: "Jost", var(--pst-font-family-base); font-weight: 500; letter-spacing: 0; fill: var(--bp-cobalt); white-space: pre; }
 h1.wordmark .caret { fill: var(--bp-cobalt); opacity: 0; }
 h1.wordmark.typing .caret { opacity: 1; }
 h1.wordmark .caret.blink { animation: bp-blink 1.05s steps(1) infinite; }
 h1.wordmark.paused .caret { animation: none; }
 h1.wordmark .caret.off { opacity: 0; }
-/* write your own: the phrase is a text field in disguise */
 h1.wordmark svg.call { cursor: text; }
 .wordmark-row { position: relative; }
 .wordmark-row:has(.own-arg:focus-visible) svg.call { outline: 2px solid var(--bp-cobalt); outline-offset: 4px; border-radius: 3px; }
@@ -312,7 +280,6 @@ h1.wordmark svg.call { cursor: text; }
 .type-pause[aria-pressed="true"] .i-play { display: inline; }
 @media (max-width: 40rem) { h1.wordmark svg { height: 2.5rem; } h1.wordmark svg.call { height: calc(2.5rem * 104 / 90); } }
 
-/* small motions that say something changed: progress fills in, a step's tick lands when it's done */
 @media (prefers-reduced-motion: no-preference) {
   .course-progress .bar span, .side-progress .bar span { transform-origin: left; animation: bp-fill 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
   .step-rail li.just-done a::before { animation: bp-land 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -322,7 +289,6 @@ h1.wordmark svg.call { cursor: text; }
 @keyframes bp-land { from { transform: scale(0.4); opacity: 0; } }
 .imprint { font-size: 0.92rem; color: var(--bp-ink-2); margin: 0 0 0; padding: 0.5rem 0;
   border-top: 1px solid var(--bp-ink); border-bottom: 1px solid var(--bp-rule); max-width: none !important; }
-/* graph paper under the masthead: a lab notebook's page, faint enough to read over */
 .masthead { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2.5rem; align-items: start;
   padding: 2.25rem 0 2.5rem; border-bottom: 1px solid var(--bp-rule);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0V24' fill='none' stroke='%23e3e7ec' stroke-width='1'/%3E%3C/svg%3E"); }
@@ -337,7 +303,6 @@ h1.wordmark svg.call { cursor: text; }
 .facts dt { font-size: 0.85rem; font-weight: 600; color: var(--bp-ink-2); margin: 0; }
 .bd-article dl.facts dd { margin: 0.15rem 0 0; padding: 0; font-size: 0.98rem; line-height: 1.45; }
 
-/* the curriculum: one vertical path, stages along a rail, each module a node */
 .table-scroll { margin: 1.5rem 0 2rem; }
 table.course, table.course tbody, table.course tr, table.course td, table.course th { display: block; }
 table.course { width: 100%; font-size: 0.97rem; line-height: 1.5; }
@@ -371,7 +336,6 @@ table.course td.st .t { display: block; color: var(--bp-ink-2); }
   table.course td.st .t { display: inline; margin-left: 0.4rem; }
 }
 
-/* learning approach: the order is the information, so the steps are numbered */
 ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 1.75rem 0; display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; max-width: 66rem; border-top: 1px solid var(--bp-rule); border-left: 1px solid var(--bp-rule); }
 ol.steps li { counter-increment: step; margin: 0; padding: 1rem 1.1rem 1.1rem; line-height: 1.55; font-size: 0.97rem;
@@ -396,10 +360,9 @@ ol.steps strong { display: block; font-weight: 600; }
 .bd-article figure.result { margin: 0.5rem 0 1rem; max-width: 34rem; }
 .bd-article figure.result img { width: 100%; border: 1px solid #dcc39c; background: var(--bp-sheet); }
 .bd-article figure.result figcaption { font-size: 0.85rem; color: var(--bp-ink-2); margin-top: 0.4rem; }
-.bd-article section:target > h3, .bd-article section:target > h2 { background: none; }  /* no highlight band on jump links */
-.bd-search-container { padding: 1.5rem 1.75rem; }  /* search page: keep results off the sheet edges */
+.bd-article section:target > h3, .bd-article section:target > h2 { background: none; }
+.bd-search-container { padding: 1.5rem 1.75rem; }
 
-/* small comforts: copy code, gentle feedback, smooth jumps (all off for reduced motion) */
 .copy-code { position: absolute; top: 0.45rem; right: 0.45rem; padding: 0.15rem 0.55rem; font-size: 0.78rem;
   color: var(--bp-ink-2); background: var(--bp-sheet); border: 1px solid var(--bp-rule); border-radius: 3px; cursor: pointer; opacity: 0.85;
   transition: opacity 0.15s ease-out, border-color 0.15s ease-out; }
@@ -414,9 +377,6 @@ ol.steps strong { display: block; font-weight: 600; }
 table.course tr:not(.stage):hover td:nth-child(2) a { color: var(--bp-cobalt); }
 .progress-box input:checked + * , .progress-box label:has(input:checked) { color: var(--bp-ok); }
 
-/* motion: one authored moment. on the home page the course path draws itself and the ready modules
-   fill in order, so the sequence reads as a route. content is visible from the first frame; only colour
-   and the rail's length animate. everything else stays still. */
 table.course tbody tr:nth-child(2) { --i: 0; } table.course tbody tr:nth-child(3) { --i: 1; } table.course tbody tr:nth-child(4) { --i: 2; }
 table.course tbody tr:nth-child(6) { --i: 3; } table.course tbody tr:nth-child(7) { --i: 4; } table.course tbody tr:nth-child(9) { --i: 5; }
 table.course tbody tr:nth-child(10) { --i: 6; } table.course tbody tr:nth-child(12) { --i: 7; } table.course tbody tr:nth-child(13) { --i: 8; }
@@ -431,7 +391,6 @@ table.course tbody tr:nth-child(10) { --i: 6; } table.course tbody tr:nth-child(
 @keyframes bp-settle { from { transform: translateY(4px); } }
 .progress-box.complete { border-color: var(--bp-ok); background: #eef4ee; }
 
-/* ---------- course tools: required parts, hand-in checklist, schedule, certificate, portfolio ---------- */
 fieldset.handin { border: 0; margin: 0 0 0.4rem; padding: 0; display: grid; gap: 0.55rem; }
 fieldset.handin legend { font-size: 0.92rem; color: var(--bp-ink-2); margin-bottom: 0.6rem; padding: 0; }
 .schedule-tool { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; }
@@ -458,13 +417,11 @@ fieldset.handin legend { font-size: 0.92rem; color: var(--bp-ink-2); margin-bott
   .bd-header, .bd-sidebar-primary, .bd-sidebar-secondary, .bd-footer, .bd-footer-article, .prev-next-area, .header-article, .kicker,
   .print-page, .schedule-tool, .reset-progress, .quiet-button, .headerlink { display: none !important; }
   .bd-main .bd-content .bd-article-container { max-width: none; }
-  /* certificate and portfolio pages print just the sheet */
   .bd-article:has(.certificate) section > :not(.cert-locked), .cert-locked > :not(.certificate),
   .bd-article:has(.portfolio-sheet) section > :not(.portfolio-sheet) { display: none !important; }
   .certificate, .portfolio-sheet { margin: 0; break-inside: avoid; }
 }
 
-/* ---------- completion codes, project readiness, verify, reviewed date ---------- */
 .code-item { display: grid; gap: 0.3rem; }
 .code-item label { display: grid; gap: 0.35rem; font-weight: 500; }
 .code-input, .verify-input { font-family: var(--bp-mono); font-size: 0.95rem; letter-spacing: 0.04em; padding: 0.5rem 0.75rem;
@@ -478,15 +435,12 @@ fieldset.handin legend { font-size: 0.92rem; color: var(--bp-ink-2); margin-bott
 .prereq:not(:empty) { max-width: 38rem; padding: 0.9rem 1.1rem; margin: 0.5rem 0 1rem; border: 1px solid var(--bp-rule); border-radius: 4px; background: var(--bp-surface); }
 .verify-table { margin-top: 0.75rem; }
 
-/* ---------- program layout: the course map as a progress map, assignment panels, up next, footer ---------- */
-/* progress bars: one hairline track, cobalt fill. the number beside it says the same thing in words */
 .course-progress { margin-top: 1.5rem; max-width: 26rem; }
 .course-progress .progress-count { margin: 0 0 0.45rem; }
 .bar { height: 6px; border-radius: 3px; background: var(--bp-hair); overflow: hidden; }
 .bar span { display: block; height: 100%; width: 0; background: var(--bp-cobalt); border-radius: inherit; }
 @media (prefers-reduced-motion: no-preference) { .bar span { transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1); } }
 
-/* course map rows: a module's circle fills when it's finished; the next one is ringed */
 table.course tr:not(.stage) td.wk { background: var(--bp-sheet); border-color: var(--bp-rule); color: var(--bp-ink-2); }
 table.course tr.complete td.wk { background: var(--bp-cobalt); border-color: var(--bp-cobalt); color: #fff; }
 table.course tr.next:not(.complete) td.wk { border: 2px solid var(--bp-cobalt); color: var(--bp-cobalt); font-weight: 500; }
@@ -501,16 +455,14 @@ table.course td.st .t { margin-bottom: 0.4rem; }
 .marks li.on::before { border: 0; background: var(--bp-cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
 @media (max-width: 640px) { .marks { justify-content: flex-start; } table.course td.st { text-align: left; justify-self: start; grid-row: auto; grid-column: 1; padding-left: 2.1rem; margin-top: 0.5rem; } }
 
-/* lab and experiment: the work of the module, set out as assignments rather than a button in the text */
 .bd-article section.assignment { max-width: 38rem; box-sizing: border-box; margin: 1.75rem 0; padding: 1.5rem 1.75rem 1.25rem; border: 1px solid var(--bp-rule); border-radius: 4px; background: var(--bp-sheet); }
-.bd-article section.assignment.lab { border: 1.5px solid var(--bp-cobalt); }  /* the required one: a full cobalt border, no shadow */
+.bd-article section.assignment.lab { border: 1.5px solid var(--bp-cobalt); }
 .bd-article section.assignment > h3 { margin-top: 0; }
 .bd-article section.assignment.lab { padding: 1.75rem 2rem 1.5rem; }
 .bd-article section.assignment.lab > h3 { font-size: 1.6rem; line-height: 1.25; }
 .bd-article section.assignment.experiment { background: transparent; border: 0; border-top: 1px solid var(--bp-hair); border-radius: 0; padding: 1.25rem 0 0; margin-top: 2rem; }
 .bd-article section.assignment.experiment > h3 { font-size: 1.15rem; }
 .bd-article p.colab-alt { margin: -0.25rem 0 0.5rem; font-size: 0.85rem; color: var(--bp-ink-2); }
-/* the hand-in code and the teacher notes */
 .bd-article p.handin-code { margin: 0.75rem 0 0; font-size: 0.92rem; }
 .bd-article p.handin-code code { font-size: 1rem; font-weight: 500; }
 details.teacher-notes { max-width: 38rem; margin: 0 0 2rem; padding: 0.75rem 0 0; border-top: 1px solid var(--bp-hair); font-size: 0.95rem; }
@@ -523,7 +475,6 @@ details.teacher-notes ul { margin: 0; padding-left: 1.2rem; }
 .bd-article p.code-status.ok { color: var(--bp-ok); }
 .bd-article p.code-status code { font-size: 0.88rem; }
 
-/* up next: the step after hand-in, named, so the course reads as a sequence */
 a.up-next { display: grid; gap: 0.3rem; max-width: 38rem; margin: 1.25rem 0 1.75rem; padding: 1.1rem 3rem 1.1rem 1.4rem; position: relative;
   border: 1px solid var(--bp-rule); border-radius: 4px; background: var(--bp-sheet); color: var(--bp-ink); text-decoration: none; }
 a.up-next::after { content: ""; position: absolute; right: 1.4rem; top: 50%; width: 0.6rem; height: 0.6rem; margin-top: -0.3rem;
@@ -535,7 +486,6 @@ a.up-next:focus-visible { outline: 2px solid var(--bp-cobalt); outline-offset: 2
 @media (prefers-reduced-motion: no-preference) { a.up-next::after { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
   a.up-next:hover::after { transform: translateX(3px) rotate(45deg); } }
 
-/* sidebar: progress on top */
 svg.sticker { display: inline-block; width: 1.6rem; height: 1.6rem; vertical-align: -0.45rem; flex: none; }
 svg.sticker .disc { fill: none; stroke: var(--bp-rule); stroke-width: 1.5; }
 svg.sticker .mark { stroke: var(--bp-control); stroke-linecap: butt; stroke-linejoin: miter; }
@@ -544,7 +494,6 @@ svg.sticker .mark .dot { fill: var(--bp-control); stroke: none; }
 :is(.sticker-slot.earned, .cert-stickers) svg.sticker .mark { stroke: var(--bp-paper); }
 :is(.sticker-slot.earned, .cert-stickers) svg.sticker .mark .dot { fill: var(--bp-paper); }
 .sticker-slot { margin-right: 0.55rem; }
-/* the certificate: bluePRNT("their name") at the top, the six stickers above the signature */
 .cert-mark { display: flex; flex-wrap: wrap; row-gap: 0.4rem; line-height: 0; margin: 0 0 0.9rem; }
 .cert-mark svg { display: block; height: 2.4rem; width: auto; max-width: 100%; overflow: visible; }
 .cert-mark svg.call { height: calc(2.4rem * 104 / 90); }
@@ -575,25 +524,17 @@ svg.sticker .mark .dot { fill: var(--bp-control); stroke: none; }
 .bp-footer a:hover { color: var(--bp-cobalt); }
 .bp-footer .bp-footer-small { grid-column: 1 / -1; max-width: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--bp-rule); font-size: 0.82rem; }
 @media (max-width: 720px) { .bp-footer { grid-template-columns: 1fr 1fr; } .bp-footer-about { grid-column: 1 / -1; } }
-/* the experiment is optional: its button steps back so the lab's is the one call to action */
 .bd-article section.assignment.experiment .lab-button { background: transparent; color: var(--bp-cobalt) !important; box-shadow: inset 0 0 0 1px var(--bp-cobalt); }
 .bd-article section.assignment.experiment .lab-button:hover { background: var(--bp-sheet); color: var(--bp-cobalt-2) !important; }
-/* the up next card already names the next module: the theme's own next link would only repeat it */
-/* a lesson ends on its up next card: the theme's previous/next block and the right-hand contents column would only repeat it */
 .bd-main:has(a.up-next) .prev-next-area { display: none; }
 body:has(.step-rail) .bd-sidebar-secondary, body:has(.step-rail) .secondary-toggle { display: none !important; }
 .bd-article section:is([id="try-it"], [id^="lab-"], [id^="experiment-"], #you-built-this) { max-width: 38rem; box-sizing: border-box; }
 .bd-article section#hand-in-this-module > p { font-size: 0.92rem; color: var(--bp-ink-2); }
-/* the console waits as a button, not a 440px blank box, until it's started */
-/* (keyed on the iframe, not the button: the plugin only hides the button on start and keeps its "unclicked" class) */
 .jupyterlite_sphinx_iframe_container:not(:has(iframe)) { height: 4.5rem !important; }
-/* phones: a fade on the step rail's edge says there are more steps to the side */
 .step-rail.more ol { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
-/* the module number is in the course-map node; the title keeps it for screen readers only */
 table.course td:nth-child(2) .num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 table.course td:nth-child(3) { padding-left: 0; }
 table.course td.wk.final { font-family: inherit; font-size: 0.68rem; font-weight: 600; letter-spacing: 0; }
-/* phones: course facts as a compact grid, so the course map starts sooner */
 @media (max-width: 760px) {
   .facts { display: grid; grid-template-columns: 1fr 1fr; }
   .facts > div { padding: 0.6rem 0.8rem; }

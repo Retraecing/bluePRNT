@@ -1,6 +1,3 @@
-# course map from the home table (book/index.md is the one source for stage, week, outcome, status)
-# adds to each module page: a "where am i" breadcrumb, the outcome in the at-a-glance box,
-# and on unwritten modules the outcome + a way back.
 import re
 from pathlib import Path
 from urllib.parse import unquote
@@ -14,7 +11,6 @@ ROW = re.compile(r'<tr(?: class="later")?><td class="wk">(\d+)</td><td><a href="
 
 
 def load(src):
-    # ret [{id, title, stage, stage_no, outcome, ready, href}] in course order
     mods, stage, no = [], None, 0
     for line in src.splitlines():
         if m := re.search(r'<tr class="stage"><th[^>]*>([^<]+)</th>', line):
@@ -26,8 +22,6 @@ def load(src):
 
 
 def labs_folder():
-    # labs are served from a folder named after their content: jupyterlite keeps a learner's saved copy per path,
-    # so a new folder whenever any notebook changes means everyone opens the updated lab (old copies stay under File > Open)
     import hashlib
     nbs = sorted((Path(__file__).parents[2] / "notebooks").glob("*.ipynb"))
     h = hashlib.sha256(b"".join(p.read_bytes() for p in nbs)).hexdigest()[:6]
@@ -38,7 +32,6 @@ LABS, _NBS = labs_folder()
 
 
 def stage_labs(contents_dir):
-    # copy the notebooks into jupyterlite's contents under LABS (book/_contents is git-ignored, rebuilt every time)
     import shutil
     shutil.rmtree(contents_dir, ignore_errors=True)
     (contents_dir / LABS).mkdir(parents=True)
@@ -58,7 +51,6 @@ def static_code(src):
 
 
 def first_use():
-    # ret {term: module id} for the first ready module whose lesson links the term
     seen = {}
     for m in MODS:
         if m["ready"]:
@@ -99,8 +91,7 @@ RESULT_ALT = {
 
 
 CODE = ('<div class="code-item"><label>Completion code from the last cell of the lab <input type="text" class="code-input" data-item="lab" placeholder="BP-{tag}-XXXX-XX" autocomplete="off" spellcheck="false" maxlength="20"></label><span class="code-msg" aria-live="polite"></span></div>')
-REVIEWED = "December 2026"  # shortcut: one date for every module, make it per-module once they're revised separately
-# what counts towards finishing (syllabus "Finishing the course"); the checklist ticks are kept by progress.js
+REVIEWED = "December 2026"
 CHECKLIST = ('<fieldset class="handin"><legend>All three finish this module.</legend>'
              + CODE +
              '<label><input type="checkbox" data-item="built"> I saved the lab and what I built (File &gt; Download, and the image at the end)</label>'
@@ -109,7 +100,6 @@ CHECKLIST = ('<fieldset class="handin"><legend>All three finish this module.</le
 
 
 def rail(m, body):
-    # the module's steps, in order, linked to their sections. progress.js marks done steps and the one in view
     if m["id"] == "project":
         steps = [("the-idea", "The idea", "", ""), ("are-you-ready", "Ready?", "", ""), ("choose-a-brief", "Choose a brief", "", ""),
                  ("how-it-s-graded", "Grading", "", ""), ("hand-in-your-project", "Hand in", "", "handin")]
@@ -127,7 +117,6 @@ def rail(m, body):
 
 
 def header(m, body):
-    # the at-a-glance box becomes the module's header: what you'll be able to do, what you'll build, the facts, then the steps
     box = re.search(r'<div class="at-a-glance admonition">\s*<p class="admonition-title">[^<]*</p>(.*?)</div>', body, re.S)
     if not box:
         return body
@@ -140,20 +129,17 @@ def header(m, body):
 
 
 def marks(mid, time):
-    # home course map: which parts of a module are done on this device (progress.js fills in the states)
     parts = [("lab", "Lab code"), ("quiz", "Quiz"), ("built", "Saved")] if mid != "project" else [("lab", "Code"), ("handed", "Handed in")]
     items = "".join(f'<li data-part="{k}">{label}<span class="visually-hidden">: not done</span></li>' for k, label in parts)
     return f'<td class="st" data-module="{mid}"><span class="t">{time}</span><ul class="marks" aria-label="Your progress">{items}</ul></td>'
 
 
-# how many checks each lab has, read from the helpers (blueprnt/checks.py MODULE_CHECKS) so the two can't drift
 CHECKS = {k: len(re.findall(r'"check_\w+"', v)) for k, v in re.findall(
     r'^    "(\d\d|project)": \[(.*?)\],$', (Path(__file__).parents[2] / "blueprnt" / "checks.py").read_text(encoding="utf-8"), re.M)}
 assert len(CHECKS) == 12 and all(CHECKS.values()), CHECKS
 
 
 def assignment(x, mid):
-    # the lab and experiment sections become assignment panels, with their time and what they ask for up top
     kind, head, body = x[1], x[2], x[3]
     mins = re.search(r" Allow about (\d+) minutes\.", body)
     body = body.replace(mins[0], "", 1) if mins else body
@@ -165,8 +151,6 @@ def assignment(x, mid):
     return f'<section class="assignment {kind}" {head}<p class="assignment-meta">{meta}</p>{body}{status}</section>'
 
 
-# for teachers, collapsed under each lesson: what to watch for, one question for the class, what a good experiment write-up shows
-# (watch for, ask the class, look for). the project has the rubric instead
 TEACHER = {
     "00": (["Mixing up <code>=</code> (store a value) and <code>==</code> (compare two values).",
             "Printing a result inside a function instead of returning it, so the next line gets <code>None</code>."],
@@ -241,28 +225,20 @@ def result_fig(mid, root):
             '<figcaption>What yours should look like. Your numbers may differ a little if you changed the code.</figcaption></figure>')
 
 
-# home masthead: the wordmark's letters, then a call whose argument types and changes (tools.js runs it).
-# phrases stay at 16 characters or fewer: the call reserves room for the longest, so nothing moves while it types
-# title case, like the module titles they come from
 PHRASES = ["Machine Learning", "Zero-to-ML", "Your First Model", "Gradient Descent", "Decision Trees",
            "Neural Networks", "Computer Vision", "How AI Writes"]
-REST = "Zero-to-ML"  # what shows without javascript or with reduced motion
-# the argument is set in jost 500, the closest free match to the drawn letters. its caps are 0.70 em, so at 100 they
-# stand exactly as tall as the name's (10..80), and the logo's parentheses fit it; they reach a little lower to hold g and y
-FS, TX = 100, 30  # argument font size, where the text starts
-# widths at FS, measured in the browser with quotes: the longest phrase ("Machine Learning") and REST. re-measure if phrases change
+REST = "Zero-to-ML"
+FS, TX = 100, 30
 LONGEST, REST_W = 880, 546
-CALL_H, PAREN_END = 104, 99       # the call's viewbox height and where its parentheses end
+CALL_H, PAREN_END = 104, 99
 
 
 def lockup(arg, arg_w, width, typing=False):
-    # bluePRNT("arg"): the wordmark's letters, then a call in the logo's parentheses (scripts/make_logo.py paren():
-    # from y 3, depth 11, weight 9, here longer to hold descenders). typing adds the clip and carets the home title animates
     logo = (Path(__file__).parents[1] / "_static" / "logo.svg").read_text(encoding="utf-8")
     stops = re.search(r'data-stops="([^"]+)"', logo)[1]
     end = float(stops.split()[-1]) + 8
     inner = re.sub(r'<g class="parens".*?</g>', "", logo.split("</title>", 1)[1].rsplit("</svg>", 1)[0], flags=re.S)
-    if typing:  # a clip the script widens one letter at a time, with a caret that follows
+    if typing:
         inner = (f'<clipPath id="wm-type"><rect x="-1" y="0" width="{end + 1:g}" height="90"/></clipPath>'
                  f'<g clip-path="url(#wm-type)">{inner}</g><rect class="caret" x="0" y="20" width="4" height="66"/>')
     letters = (f'<svg class="wm" viewBox="-1 0 {end:g} 90" data-stops="{stops}" aria-hidden="true" focusable="false">{inner}</svg>')
@@ -279,26 +255,23 @@ def lockup(arg, arg_w, width, typing=False):
 
 def hero():
     import html, json
-    assert all(len(p) <= 16 for p in PHRASES) and REST in PHRASES  # 16 characters is about LONGEST wide in jost
+    assert all(len(p) <= 16 for p in PHRASES) and REST in PHRASES
     pause = ('<button class="type-pause" type="button" aria-pressed="false" hidden>'
              '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/>'
              '<path class="i-play" d="M5 3l8 5-8 5z"/></svg><span class="visually-hidden">Pause the title animation</span></button>')
-    # click the phrase (or tab to it) and write your own; nothing is kept
     own = ('<input class="own-arg visually-hidden" type="text" maxlength="24" autocomplete="off" spellcheck="false" '
            'aria-label="Write your own words in the title (just for fun, nothing is saved)">')
     return (f'<div class="wordmark-row"><h1 class="wordmark" data-phrases="{html.escape(json.dumps(PHRASES))}">'
             f'<span class="visually-hidden">bluePRNT</span>{lockup(REST, REST_W, TX + LONGEST + 34, typing=True)}</h1>{own}{pause}</div>')
 
 
-# stage stickers: the brand's parentheses around a small mark for each stage of the course, earned when every
-# module in the stage is finished (progress.js). drawn on a 64 box in one stroke, like the logo
 STICKER_MARKS = {
-    "Foundations": '<path d="M22,21 L30,28 L22,35 M32,41 H42"/>',                               # >_ a first line of code
-    "How models learn": '<path d="M21,21 Q32,49 43,21"/><circle cx="32" cy="29.6" r="3.3" class="dot"/>',  # a ball resting at the bottom of the loss valley
+    "Foundations": '<path d="M22,21 L30,28 L22,35 M32,41 H42"/>',
+    "How models learn": '<path d="M21,21 Q32,49 43,21"/><circle cx="32" cy="29.6" r="3.3" class="dot"/>',
     "Models you can trust": '<path d="M21,33 L28,40 L43,23"/>',                                   # a check that passed
     "Neural networks": '<path d="M24,24 L40,32 L24,40"/><circle cx="24" cy="24" r="3.2"/><circle cx="24" cy="40" r="3.2"/><circle cx="40" cy="32" r="3.2"/>',
     "ML in the world": '<circle cx="32" cy="32" r="10.5"/><ellipse cx="32" cy="32" rx="4.5" ry="10.5"/><path d="M21.5,32 H42.5"/>',
-    "Your own model": '<path d="M25,45 V19 M25,20 H41 L37,26.5 L41,33 H25"/>',                    # a flag: you planted your own
+    "Your own model": '<path d="M25,45 V19 M25,20 H41 L37,26.5 L41,33 H25"/>',
 }
 
 
@@ -312,7 +285,6 @@ def sticker(stage):
 
 
 def stage_rows(body):
-    # course map: each stage heading carries its sticker and the modules that earn it
     def row(x):
         mods = " ".join(m["id"] for m in MODS if m["stage"] == x[1])
         return (f'<tr class="stage"><th colspan="4" scope="rowgroup"><span class="sticker-slot" data-mods="{mods}">{sticker(x[1])}</span>'
@@ -321,7 +293,6 @@ def stage_rows(body):
 
 
 def certificate(body):
-    # the certificate's mark is bluePRNT("their name") (tools.js fills it in), and it shows the six stickers
     mark = (f'<div class="cert-mark">{lockup("", 0, TX + 34)}</div>')
     stickers = '<div class="cert-stickers">' + "".join(
         f'<figure>{sticker(s)}<figcaption>{s}</figcaption></figure>' for s in STICKER_MARKS) + "</div>"
@@ -341,16 +312,15 @@ SITE_DESC = ("A free, self-paced machine-learning course for beginners: 11 modul
 
 
 def share_tags(app, pagename, ctx, m):
-    # what a shared link shows (classroom, chat, search): a description, the share image, the phone home-screen icon
     import html
     if pagename == "index":
-        ctx["title"] = "A free machine-learning course"  # the tab read "bluePRNT — bluePRNT"
+        ctx["title"] = "A free machine-learning course"
         desc = SITE_DESC
     elif m:
         desc = f'Module {m["id"]} of bluePRNT, a free machine-learning course. By the end, you can {m["outcome"][0].lower() + m["outcome"][1:]}'
         if m["id"] == "project":
             desc = f'The final project of bluePRNT, a free machine-learning course: {m["outcome"][0].lower() + m["outcome"][1:]}'
-    else:  # the page's first paragraph
+    else:
         first = re.search(r"</h1>.*?<p>(.*?)</p>", ctx["body"], re.S)
         desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", first[1])).strip() if first else SITE_DESC
     if len(desc) > 200:
@@ -371,7 +341,6 @@ def share_tags(app, pagename, ctx, m):
 
 
 def sitemap(app, exc):
-    # every page the site builds, for search engines (robots.txt in _extra points here)
     if exc or app.builder.name != "html":
         return
     base = app.config.html_baseurl
@@ -389,24 +358,22 @@ def page(app, pagename, templatename, ctx, doctree):
     share_tags(app, pagename, ctx, m)
     if m:
         body = ctx["body"].replace("<h1", crumb(m, root) + "<h1", 1)
-        body = re.sub(r"<h1>(\d\d) ", r'<h1><span class="mod-num">\1</span> ', body, count=1)  # chapter number, set apart
+        body = re.sub(r"<h1>(\d\d) ", r'<h1><span class="mod-num">\1</span> ', body, count=1)
         if not m["ready"]:
             body = body.replace("</h1>", f'</h1><p class="goal"><strong>By the end, you can:</strong> {m["outcome"]}</p>', 1)
-        if m["ready"]:  # you built this: show what the lab's final chart looks like (scripts/make_figures.py results())
+        if m["ready"]:
             body = re.sub(r'(<section id="you-built-this">.*?</p>)', lambda x: x[1] + result_fig(m["id"], root), body, count=1, flags=re.S)
         body = body.replace('<label><input type="checkbox"> I finished this module</label>', CHECKLIST.replace("{tag}", m["id"]))
         body = re.sub(r'<section (id="(lab|experiment)-[^"]*">\s*<span[^>]*></span><h3>.*?</h3>)(.*?)</section>',
                       lambda x: assignment((None, x[2], x[1], x[3]), m["id"]), body, flags=re.S)
-        # the next step leaves the hand-in box and becomes its own card
         body = re.sub(r'\s*<p><a class="start-button" href="[^"]+">Next: [^<]+</a></p>\s*</div>', "</div>", body, count=1)
         body = re.sub(r'(<section id="hand-in-this-module">.*?)(</section>)', lambda x: x[1] + up_next(m, root) + x[2] + teacher_notes(m["id"]), body, count=1, flags=re.S)
         if m["ready"]:
-            body = header(m, body)  # after the panels: the rail reads their times
+            body = header(m, body)
         ctx["body"] = body
     ctx["body"] = re.sub(r"\?path=((?:\d\d_(?:lab|experiment)|project_\w+)\.ipynb)", rf"?path={LABS}/\1", ctx["body"])
     ctx["body"] = re.sub(r'</a> <a href="(https://colab\.research\.google\.com/[^"]+)">or open in Colab</a> \(optional, needs a Google account\)</p>',
                          r'</a></p><p class="colab-alt">Or <a href="\1">open it in Colab</a> (optional, needs a Google account)</p>', ctx["body"])
-    # try-it: show the console's starter code as a plain block, readable before (or without) starting python
     ctx["body"] = re.sub(r'<div[^>]*?class="jupyterlite_sphinx_iframe_container".*?&code=([^&\']*)',
                          lambda x: static_code(unquote(x[1])) + x[0], ctx["body"], flags=re.S)
     if pagename == "index":
@@ -427,6 +394,5 @@ def page(app, pagename, templatename, ctx, doctree):
 def setup(app):
     app.connect("html-page-context", page)
     app.connect("build-finished", sitemap)
-    # these pages are built from other files (home table, lesson sources), so never trust the incremental cache
     app.connect("env-get-outdated", lambda *a: ["glossary", "index", "certificate", *(m["href"][:-5] for m in MODS)])
     return {"parallel_read_safe": True}

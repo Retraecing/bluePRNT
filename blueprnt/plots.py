@@ -1,10 +1,8 @@
-# plot helpers: colorblind-safe palette (okabe-ito) + distinct markers so color is never the only cue
 PALETTE = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#D55E00", "#F0E442", "#000000"]
 MARKERS = ["o", "s", "^", "D", "v", "P", "X", "*"]
 
 
 def style():
-    # apply course defaults to matplotlib
     import matplotlib.pyplot as plt
     from cycler import cycler
 
@@ -19,7 +17,6 @@ def style():
 
 
 def save_figure(fig, filename):
-    # save png next to the notebook + show a one-click download link (data url: no server, works offline)
     import io
 
     fig.savefig(filename, dpi=150, bbox_inches="tight")
@@ -29,14 +26,12 @@ def save_figure(fig, filename):
 
 
 def save_text(text, filename):
-    # same as save_figure, for plain text (eg the m09 dataset card as markdown)
     with open(filename, "w", encoding="utf-8") as f:
         f.write(text)
     return _offer(filename, text.encode("utf-8"), "text/markdown")
 
 
 def poster_figure(plan, card, test_score, test_looks, group_scores):
-    # the final project's one-page verdict poster, for a gallery walk. ret fig
     import matplotlib.pyplot as plt
     from textwrap import fill
 
@@ -61,10 +56,10 @@ def poster_figure(plan, card, test_score, test_looks, group_scores):
     if m is not None:
         right.axvline(m, color="#333333", linestyle="--", label=f"my rule: at least {m}")
         right.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), frameon=False)
-    for i, (s, b) in enumerate(zip(group_scores.values(), low)):  # words too, so colour is never the only cue
+    for i, (s, b) in enumerate(zip(group_scores.values(), low)):
         right.text(s + 0.02, i, f"{s:.2f}" + (" below rule" if b else ""), va="center",
                    bbox={"facecolor": right.get_facecolor(), "edgecolor": "none", "pad": 1})
-    right.set_xlim(0, 1.35)  # room for the labels past a full bar
+    right.set_xlim(0, 1.35)
     right.set_xticks([0, 0.2, 0.4, 0.6, 0.8, 1])
     right.invert_yaxis()
     right.set_title(f"Test score {test_score:.2f} (test set looked at {looks})\nScore for each group", fontsize=11)
@@ -88,19 +83,17 @@ def _offer(filename, data, mime):
     try:
         from IPython.display import HTML, display
         display(HTML(f'<a download="{escape(filename)}" href="{href}">Download {escape(filename)}</a>'))
-    except ImportError:  # plain python: the file is saved, nothing to click
+    except ImportError:
         pass
-    print(f"saved {filename}.")  # no return: a returned name would echo under the cell
+    print(f"saved {filename}.")
 
 
 def _axis_label(name):
-    # "bill_length_mm" -> "bill length (mm)"
     name = str(name)
     return name[:-3].replace("_", " ") + " (mm)" if name.endswith("_mm") else name.replace("_", " ")
 
 
 def plot_boundary(model, X, y, ax=None):
-    # shade each class region of a fitted 2-feature classifier, draw the boundary, scatter the points. ret ax
     import matplotlib.pyplot as plt
     import numpy as np
     import pandas as pd
@@ -112,12 +105,12 @@ def plot_boundary(model, X, y, ax=None):
     g0, g1 = np.meshgrid(np.linspace(lo[0] - pad[0], hi[0] + pad[0], 200), np.linspace(lo[1] - pad[1], hi[1] + pad[1], 200))
     grid = np.c_[g0.ravel(), g1.ravel()]
     if hasattr(X, "columns"):
-        grid = pd.DataFrame(grid, columns=X.columns)  # keep feature names so sklearn doesn't warn
+        grid = pd.DataFrame(grid, columns=X.columns)
     classes = list(model.classes_)
     z = pd.Series(model.predict(grid)).map({c: i for i, c in enumerate(classes)}).to_numpy(float).reshape(g0.shape)
     n = len(classes)
     ax.contourf(g0, g1, z, levels=np.arange(n + 1) - 0.5, colors=PALETTE[:n], alpha=0.12)
-    ax.contour(g0, g1, z, levels=np.arange(n - 1) + 0.5, colors=plt.rcParams["text.color"], linewidths=1)  # ink follows the theme (black in labs)
+    ax.contour(g0, g1, z, levels=np.arange(n - 1) + 0.5, colors=plt.rcParams["text.color"], linewidths=1)
     labels = np.asarray(y)
     for i, c in enumerate(classes):
         m = labels == c

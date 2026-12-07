@@ -1,4 +1,3 @@
-# plain-language help under python errors learners hit by running cells out of order
 import textwrap
 
 def name_error_hint(name):
@@ -10,7 +9,6 @@ def name_error_hint(name):
 
 
 def install():
-    # show the normal error, then the hint. no-op outside ipython (scripts, tests)
     try:
         from IPython import get_ipython
     except ImportError:
@@ -20,10 +18,8 @@ def install():
         return
 
     def on_name_error(shell, etype, value, tb, tb_offset=None):
-        # ipython ignores the return value here, so show it ourselves: the normal traceback + the hint as its last line.
-        # _showtraceback is the per-kernel display hook (jupyterlite, ipykernel and the terminal each define it)
         stb = shell.InteractiveTB.structured_traceback(etype, value, tb, tb_offset=tb_offset)
-        hint = textwrap.fill(name_error_hint(getattr(value, "name", None) or str(value)), 64)  # error boxes don't wrap
+        hint = textwrap.fill(name_error_hint(getattr(value, "name", None) or str(value)), 64)
         stb = stb + ["", hint]
         shell._showtraceback(etype, value, stb)
         return stb
