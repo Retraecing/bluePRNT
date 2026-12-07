@@ -19,7 +19,7 @@ When you've finished every module and the final project, you can print a certifi
 <p><span class="cert-date"></span><br><span class="cert-small">Date</span></p>
 <p><span class="cert-sign">&nbsp;</span><br><span class="cert-small">Teacher's signature (optional)</span></p>
 </div>
-<p class="cert-small cert-label-codes">Completion codes, one from each lab and the project:</p>
+<p class="cert-small cert-label-codes">Hand-in codes, one for each module (its lab and Check yourself) and one for the project:</p>
 <p class="cert-small cert-codes"></p>
 <p class="cert-small cert-honest">Each code appears only when every check in that lab has passed. Teachers can check them at mlblueprnt.org/verify. BluePRNT has no accounts, so a teacher's signature confirms who did the work.</p>
 </div>

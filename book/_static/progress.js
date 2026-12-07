@@ -20,6 +20,19 @@ function bpCodeOk(code, tag) {
   const h = bpFnv(`blueprnt|${m[1]}|${m[2]}`);
   return m[3] === BP_ALPHA[h % 32] + BP_ALPHA[(h >>> 5) % 32];
 }
+// hand-in code: the lab code plus 2 check chars over it, added once check yourself is all right, e.g. BP-03-XXXX-XX-QQ
+function bpHandin(code) {
+  const h = bpFnv(`blueprnt|quiz|${code}`);
+  return `${code}-${BP_ALPHA[h % 32]}${BP_ALPHA[(h >>> 5) % 32]}`;
+}
+// ret "both" (lab and quiz), "lab" (an older lab-only code) or "" (not genuine)
+function bpCheckCode(code) {
+  const c = String(code).trim().toUpperCase();
+  const lab = c.slice(0, 13);
+  if (!bpCodeOk(lab)) return "";
+  if (c.length === 13) return "lab";
+  return c.length === 16 && bpHandin(lab) === c ? "both" : "";
+}
 function bpSave(p) { try { localStorage.setItem(BP_KEY, JSON.stringify(p)); } catch {} }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -55,6 +68,13 @@ document.addEventListener("DOMContentLoaded", () => {
       p.done = all ? [...new Set([...p.done, id])] : p.done.filter((m) => m !== id);
       bpSave(p);
       box.classList.toggle("complete", all);
+      // one code for the teacher: the lab code, extended once the quiz is all right
+      const hand = box.querySelector(".handin-code");
+      if (hand) {
+        const show = !!p.codes[id] && p.items[id].includes("quiz");
+        hand.hidden = !show;
+        if (show) hand.querySelector("code").textContent = bpHandin(p.codes[id]);
+      }
       // the step rail under the module title: tick the steps the checklist proves
       document.querySelectorAll(".step-rail li[data-step]").forEach((li) => {
         const step = li.dataset.step;
@@ -112,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
       status.textContent = "You've finished every module and the final project. Type your name below, then print your certificate.";
       document.querySelectorAll(".cert-locked").forEach((el) => { el.hidden = false; });
       const list = document.querySelector(".cert-codes");
-      if (list) list.textContent = order.map((m) => codes[m]).join("  ");
+      if (list) list.textContent = order.map((m) => m === "project" ? codes[m] : bpHandin(codes[m])).join("  ");
     }
     const name = document.querySelector(".cert-name-input");
     name?.addEventListener("input", () => { document.querySelector(".cert-name").textContent = name.value.trim() || "\u00a0"; });

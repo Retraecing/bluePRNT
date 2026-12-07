@@ -493,3 +493,9 @@ def test_code_scheme_matches_js():
     script = lib + f"console.log(JSON.stringify({codes}.map((c) => [bpCodeOk(c), bpCodeOk(c.slice(0, -1) + (c.endsWith('X') ? 'Y' : 'X'))])))"
     out = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout
     assert out.strip() == "[[true,false],[true,false],[true,false]]"
+    # hand-in codes (lab code + quiz chars): genuine, tampered, and the older lab-only form
+    script = lib + (f"const c = {codes[0]!r}; const h = bpHandin(c);"
+                    "console.log(JSON.stringify([h.length, bpCheckCode(h), bpCheckCode(c), bpCheckCode(h.slice(0, -1) + (h.endsWith('X') ? 'Y' : 'X')),"
+                    " bpCheckCode(c + '-AB') === '' || bpHandin(c) === c + '-AB']))")
+    out = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == '[16,"both","lab","",true]'
