@@ -16,10 +16,18 @@ Lots of people learning with bluePRNT are under 18, so we keep this simple: we c
 
 ## What we do collect
 
-- **Page view counts.** We use a privacy-friendly, cookie-free counter that records totals (for example "Module 02 was viewed 40 times this week"). It does not identify you.
 - **Only what you choose to type into our anonymous forms.** The forms (module finished, ask a question, submit a project) don't ask who you are. Please don't type your name or any personal information into them.
 
-We only use form answers to make the course better, and we only ever publish totals.
+We don't count page views and there are no analytics on this site. We only use form answers to make the course better, and we only ever publish totals.
+
+## Who else sees anything
+
+- **The web host.** This site is hosted on GitHub Pages. Like any web host, GitHub sees the basic details every browser sends when it loads a page, such as its IP address, and may log them for security. GitHub keeps these under [its own privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). We don't get these logs.
+- **The form service.** The forms are run by [Tally](https://tally.so), which stores the answers for us, including any files you upload with a project, under [its privacy policy](https://tally.so/help/privacy-policy). Only the people who run bluePRNT can read them.
+
+## Deleting a form answer
+
+The forms are anonymous, so we can't tell which answer is yours. If you typed something personal by mistake, ask us to delete it: use the [question form](https://mlblueprnt.org/forms/question/) or open an issue on GitHub. Say which form, the day you sent it and roughly what it was about, without repeating the personal detail, and we'll delete that answer.
 
 ## Progress saved on your device
 
