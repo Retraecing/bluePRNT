@@ -27,4 +27,4 @@ bluePRNT is built on other people's data, research and open-source work. Thank y
 
 The site and labs are built with [Sphinx](https://www.sphinx-doc.org/), [MyST](https://mystmd.org/), the [Sphinx Book Theme](https://sphinx-book-theme.readthedocs.io/), [JupyterLite](https://jupyterlite.readthedocs.io/) and [Pyodide](https://pyodide.org/). The labs use [NumPy](https://numpy.org/), [pandas](https://pandas.pydata.org/), [Matplotlib](https://matplotlib.org/) and [scikit-learn](https://scikit-learn.org/). Charts use the colour-blind-safe palette by Okabe and Ito.
 
-The fonts are [IBM Plex Sans and IBM Plex Mono](https://github.com/IBM/plex), under the SIL Open Font Licence, served from this site.
+The fonts are [IBM Plex Sans and IBM Plex Mono](https://github.com/IBM/plex), and [Jost](https://github.com/indestructible-type/Jost) for the home page title, all under the SIL Open Font Licence and served from this site.

@@ -247,15 +247,17 @@ def result_fig(mid, root):
 PHRASES = ["Machine Learning", "Zero-to-ML", "Your First Model", "Gradient Descent", "Decision Trees",
            "Neural Networks", "Computer Vision", "How AI Writes"]
 REST = "Zero-to-ML"  # what shows without javascript or with reduced motion
-# the argument's capitals stand as tall as the name's (plex mono caps are 0.698 em; the logo's run 10..80), so the
-# logo's parentheses fit it the way they fit the name. they reach a little lower here, to hold g and y
-FS, ADV, TX = 100, 100 * 0.6, 30  # argument font size, plex mono's advance (600/1000 em), where the text starts
+# the argument is set in jost 500, the closest free match to the drawn letters. its caps are 0.70 em, so at 100 they
+# stand exactly as tall as the name's (10..80), and the logo's parentheses fit it; they reach a little lower to hold g and y
+FS, TX = 100, 30  # argument font size, where the text starts
+# widths at FS, measured in the browser with quotes: the longest phrase ("Machine Learning") and REST. re-measure if phrases change
+LONGEST, REST_W = 880, 546
 CALL_H, PAREN_END = 104, 99       # the call's viewbox height and where its parentheses end
 
 
 def hero():
     import html, json
-    assert all(len(p) <= 16 for p in PHRASES) and REST in PHRASES
+    assert all(len(p) <= 16 for p in PHRASES) and REST in PHRASES  # 16 characters is about LONGEST wide in jost
     logo = (Path(__file__).parents[1] / "_static" / "logo.svg").read_text(encoding="utf-8")
     stops = re.search(r'data-stops="([^"]+)"', logo)[1]
     end = float(stops.split()[-1]) + 8
@@ -267,11 +269,10 @@ def hero():
     # the call: the logo's parentheses (scripts/make_logo.py paren(): from y 3, depth 11, weight 9), longer to hold descenders
     hh = (PAREN_END - 3) / 2
     r = (hh * hh + 11 * 11) / 22
-    n = len(REST) + 2
-    width = TX + 18 * ADV + 34
+    width = TX + LONGEST + 34  # room for the longest phrase, so nothing moves while it types
     call = (f'<svg class="call" viewBox="0 0 {width:g} {CALL_H}" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">'
             f'<g class="parens" fill="none" stroke-width="9"><path d="M17,3 A{r:.2f},{r:.2f} 0 0 0 17,{PAREN_END}"/>'
-            f'<path class="rp" d="M0,3 A{r:.2f},{r:.2f} 0 0 1 0,{PAREN_END}" transform="translate({TX + n * ADV + 12:.1f})"/></g>'
+            f'<path class="rp" d="M0,3 A{r:.2f},{r:.2f} 0 0 1 0,{PAREN_END}" transform="translate({TX + REST_W + 12})"/></g>'
             f'<text x="{TX}" y="80" font-size="{FS}">"{REST}"</text>'
             f'<rect class="caret" x="0" y="8" width="5" height="90"/></svg>')
     pause = ('<button class="type-pause" type="button" aria-pressed="false" hidden>'
