@@ -372,6 +372,7 @@ def page(app, pagename, templatename, ctx, doctree):
             body = header(m, body)
         ctx["body"] = body
     ctx["body"] = re.sub(r"\?path=((?:\d\d_(?:lab|experiment)|project_\w+)\.ipynb)", rf"?path={LABS}/\1", ctx["body"])
+    ctx["body"] = ctx["body"].replace('href="https://mlblueprnt.org/forms/', f'href="{root}forms/')  # works on any host
     ctx["body"] = re.sub(r'</a> <a href="(https://colab\.research\.google\.com/[^"]+)">or open in Colab</a> \(optional, needs a Google account\)</p>',
                          r'</a></p><p class="colab-alt">Or <a href="\1">open it in Colab</a> (optional, needs a Google account)</p>', ctx["body"])
     ctx["body"] = re.sub(r'<div[^>]*?class="jupyterlite_sphinx_iframe_container".*?&code=([^&\']*)',

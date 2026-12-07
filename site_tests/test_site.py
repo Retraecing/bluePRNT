@@ -210,3 +210,10 @@ def test_console_opens_full_size():
     css = (SITE / "_static" / "blueprnt.css").read_text(encoding="utf-8")
     assert ".jupyterlite_sphinx_iframe_container:not(:has(iframe))" in css and ":has(.jupyterlite_sphinx_try_it_button_unclicked)" not in css
     assert re.search(r"\.step-rail li \{[^}]*position: relative", css)
+
+
+def test_form_links_are_relative():
+    for f in SITE.rglob("*.html"):
+        if "lite" not in f.parts:
+            assert 'href="https://mlblueprnt.org/forms/' not in f.read_text(encoding="utf-8"), f
+    assert 'href="../../forms/finished-m03/"' in (SITE / "modules" / "03" / "index.html").read_text(encoding="utf-8")
