@@ -44,6 +44,55 @@ function bpType(el, text, ms = 35) {
     if (i >= text.length) { clearInterval(t); el.classList.remove("typing"); }
   }, ms);
 }
+// progress code (move.html): every part's hand-in code and ticks, short enough to copy by hand. per part, in course order:
+// the code's 4 random + 2 check characters (or "-" for none), then one character for the ticks (1 saved, 2 quiz, 4 handed in)
+const BP_ORDER = [...BP_READY, "project"];
+function bpExport(p) {
+  return "P1 " + BP_ORDER.map((id) => {
+    const it = (p.items || {})[id] || [], c = (p.codes || {})[id];
+    const f = (it.includes("built") ? 1 : 0) | (it.includes("quiz") ? 2 : 0) | (it.includes("handed") ? 4 : 0);
+    return (c ? c.slice(6, 10) + c.slice(11, 13) : "-") + BP_ALPHA[f];
+  }).join(" ");
+}
+// ret {codes, items} from a progress code, or null if it isn't one (typo, made up, or cut short)
+function bpImport(text) {
+  const s = String(text).toUpperCase().replace(/\s+/g, "");
+  if (!s.startsWith("P1")) return null;
+  let i = 2;
+  const out = { codes: {}, items: {} };
+  for (const id of BP_ORDER) {
+    const tag = id === "project" ? "PR" : id;
+    if (s[i] === "-") i += 1;
+    else {
+      const code = `BP-${tag}-${s.slice(i, i + 4)}-${s.slice(i + 4, i + 6)}`;
+      if (!bpCodeOk(code, tag)) return null;
+      out.codes[id] = code;
+      i += 6;
+    }
+    const f = BP_ALPHA.indexOf(s[i++]);
+    if (f < 0 || f > 7) return null;
+    out.items[id] = [f & 1 && "built", f & 2 && "quiz", f & 4 && "handed"].filter(Boolean);
+  }
+  return i === s.length ? out : null;
+}
+// fold imported progress into this device's: nothing here is lost, each part keeps whatever is further along
+function bpMerge(p, add) {
+  p.codes = p.codes || {};
+  p.items = p.items || {};
+  for (const id of BP_ORDER) {
+    if (add.codes[id] && !p.codes[id]) p.codes[id] = add.codes[id];
+    p.items[id] = [...new Set([...(p.items[id] || []), ...(add.items[id] || [])])];
+    const need = id === "project" ? ["handed"] : ["built", "quiz"];
+    if (p.codes[id] && need.every((k) => p.items[id].includes(k))) p.done = [...new Set([...p.done, id])];
+  }
+  return p;
+}
+// bluePRNT("..."): put ")" after the measured text; fit trims the call's width to it (the certificate's name)
+function bpPlaceCall(svg, fit) {
+  const t = svg.querySelector("text"), w = t.textContent ? t.getComputedTextLength() : 0;
+  svg.querySelector(".rp").setAttribute("transform", `translate(${30 + w + 12})`);
+  if (fit) svg.setAttribute("viewBox", `0 0 ${30 + w + 34} ${svg.viewBox.baseVal.height}`);
+}
 function bpSave(p) { try { localStorage.setItem(BP_KEY, JSON.stringify(p)); } catch {} }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -154,7 +203,19 @@ document.addEventListener("DOMContentLoaded", () => {
       if (list) list.textContent = order.map((m) => m === "project" ? codes[m] : bpHandin(codes[m])).join("  ");
     }
     const name = document.querySelector(".cert-name-input");
-    name?.addEventListener("input", () => { document.querySelector(".cert-name").textContent = name.value.trim() || "\u00a0"; });
+    // the name goes on its line and into bluePRNT("...") at the top
+    const call = document.querySelector(".cert-mark svg.call");
+    const draw = () => {
+      const n = name.value.trim();
+      document.querySelector(".cert-name").textContent = n || "\u00a0";
+      if (call) {
+        call.querySelector("text").textContent = n ? `"${n}"` : "";
+        bpPlaceCall(call, true);
+        document.fonts.ready.then(() => bpPlaceCall(call, true));  // a letter like Ł loads jost's extra file: measure again once it's in
+      }
+    };
+    name?.addEventListener("input", draw);
+    if (call) document.fonts.ready.then(() => bpPlaceCall(call, true));
     const date = document.querySelector(".cert-date");
     if (date) date.textContent = new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
   }
@@ -187,6 +248,39 @@ document.addEventListener("DOMContentLoaded", () => {
     row.classList.toggle("next", id === nextId && !!p.last);
   });
 
+  // course map: a stage's sticker is earned when every module in it is finished
+  document.querySelectorAll(".sticker-slot[data-mods]").forEach((el) => {
+    const got = el.dataset.mods.split(" ").every((m) => p.done.includes(m));
+    el.classList.toggle("earned", got);
+    el.parentElement.querySelector(".stage-state").textContent = got ? " (stage finished, sticker earned)" : "";
+  });
+
+  // move page: show this device's progress code, and add one from another device
+  const moveCode = document.querySelector(".move-code");
+  if (moveCode) {
+    const copy = document.querySelector(".move-copy");
+    const show = () => {
+      const any = BP_ORDER.some((id) => (p.codes || {})[id] || ((p.items || {})[id] || []).length);
+      moveCode.textContent = any ? bpExport(p) : "Nothing saved on this device yet.";
+      copy.hidden = !any;
+    };
+    show();
+    copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(moveCode.textContent); copy.textContent = "Copied"; }
+      catch { getSelection().selectAllChildren(moveCode); copy.textContent = "Selected: press Ctrl+C to copy"; }  // clipboard blocked
+    });
+    const input = document.querySelector(".move-in"), msg = document.querySelector(".move-msg");
+    document.querySelector(".move-load").addEventListener("click", () => {
+      const add = bpImport(input.value);
+      msg.classList.toggle("ok", !!add);
+      if (!add) { msg.textContent = "That isn't a progress code yet. Copy all of it, starting with P1."; return; }
+      bpSave(bpMerge(p, add));
+      msg.textContent = `Added. This device now has ${BP_ORDER.filter((id) => p.done.includes(id)).length} of ${BP_ORDER.length} parts finished.`;
+      input.value = "";
+      show();
+    });
+  }
+
   // lesson: the lab panel says whether its completion code is in yet
   const codeStatus = document.querySelector(".assignment.lab .code-status");
   if (codeStatus && box) {
@@ -201,7 +295,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const side = document.querySelector(".bd-sidebar-primary nav.bd-docs-nav");
   if (side && finished.length) {
     side.insertAdjacentHTML("beforebegin", `<div class="side-progress"><p>Your progress: ${finished.length} of ${order.length}</p>`
-      + `<div class="bar" aria-hidden="true"><span style="width:${(100 * finished.length) / order.length}%"></span></div></div>`);
+      + `<div class="bar" aria-hidden="true"><span style="width:${(100 * finished.length) / order.length}%"></span></div>`
+      + `<a class="move-link" href="${root}move.html">Move to another device</a></div>`);
   }
   document.querySelectorAll(".bd-sidebar-primary .toctree-l1 > a").forEach((a) => {
     const id = a.href.match(/\/modules\/(\d\d)\/index\.html/)?.[1] || (/\/project\/brief\.html/.test(a.href) ? "project" : null);  // resolved url: the current page's link is "#"

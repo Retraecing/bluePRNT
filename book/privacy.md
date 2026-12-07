@@ -35,6 +35,8 @@ When you complete the hand-in checklist at the end of a module, your browser rem
 
 <p><button type="button" class="reset-progress">Clear my progress on this device</button></p>
 
+To carry your progress to another device, copy your [progress code](move.md). It holds the same codes and ticks, and nothing about you.
+
 ## Certificates and portfolios
 
 The name you type on the certificate page, and the images you add to your portfolio, are only shown on that page. They aren't saved or sent anywhere, and they're gone when you close it.
