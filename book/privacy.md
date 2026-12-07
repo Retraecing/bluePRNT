@@ -17,6 +17,7 @@ Lots of people learning with bluePRNT are under 18, so we keep this simple: we c
 ## What we do collect
 
 - **Only what you choose to type into our anonymous forms.** The two forms (module finished, and ask a question) don't ask who you are. Please don't type your name or any personal information into them.
+- **Emails you send us.** If you email hello@mlblueprnt.org, we see your email address. We only use it to reply, and we delete the email when we're done. If you'd rather stay anonymous, use the question form instead.
 
 We don't count page views and there are no analytics on this site. We only use form answers to make the course better, and we only ever publish totals.
 
@@ -47,4 +48,4 @@ Some optional "Go deeper" notebooks open in Google Colab, which needs a Google a
 
 ## Questions
 
-Parents and teachers can reach us by opening an issue on our [GitHub repository](https://github.com/Retraecing/BluePRNT/issues).
+Parents and teachers can email hello@mlblueprnt.org or open an issue on our [GitHub repository](https://github.com/Retraecing/BluePRNT/issues).

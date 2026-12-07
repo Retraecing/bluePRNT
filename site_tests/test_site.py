@@ -160,6 +160,7 @@ def test_program_layout():
         assert 'class="assignment lab"' in html and 'class="assignment experiment"' in html and 'class="code-status"' in html, i
         assert 'class="up-next"' in html and "Allow about" not in html and "Hand in this module" in html and "Finished?" not in html, i
         assert 'class="bp-footer"' in html and "accessibility.html" in html, i
+        assert 'mailto:hello@mlblueprnt.org' in html, i
     side = (SITE / "modules" / "00" / "index.html").read_text(encoding="utf-8").split('class="bd-sidebar-primary', 1)[1].split("</nav>", 1)[0]
     assert "credits.html" not in side and "privacy.html" not in side
 
