@@ -1,6 +1,6 @@
 # Anonymous forms
 
-Three forms, built in [Tally](https://tally.so). Tally was chosen because respondents can answer and upload files without signing in (checked December 2026; free plan caps uploads at 10 MB per file). Google Forms requires respondents to sign in for file uploads, so it isn't used.
+Two forms, built in [Tally](https://tally.so). Tally was chosen because respondents answer without signing in or making an account. Built December 2026: "How did the module go?" (tally.so/r/aO6dyB) and "Ask a question" (tally.so/r/e56RPe).
 
 ## Setup (once)
 
@@ -8,6 +8,8 @@ Three forms, built in [Tally](https://tally.so). Tally was chosen because respon
 2. Build each form from the question list below. In each form's settings:
    - turn **off** "collect email" / respondent identification,
    - turn **off** any Tally branding trackers or third-party integrations you don't need,
+   - turn **off** "Save answers for later" (Settings > Behavior): it keeps unsent answers in the browser, where the next student on a shared Chromebook would see them,
+   - leave "Prevent duplicate submissions" **off**: it identifies people by IP address,
    - for form 1, add a **hidden field** named `module` (it is prefilled from the link, e.g. `?module=02`).
 3. Copy each form's share URL into `FORMS` in `book/conf.py`, then push. Lesson pages link to `mlblueprnt.org/forms/...`, which redirects to these URLs, so nothing else needs changing.
 
@@ -28,9 +30,6 @@ Never ask for names, emails, ages, schools or Colab links.
 - Your question (long text)
 - Reminder: "Please don't include your name or any personal information. We may answer common questions on the Troubleshooting page."
 
-## 3. Submit a project (`FORMS["project"]`)
+## No project form
 
-- Submission code (paste from `blueprnt.submission_code()` in your project notebook)
-- Your figure or GIF (optional file upload, max 10 MB)
-- May we show your project anonymously in the gallery, using only its random ID? (yes / no)
-- Reminder: "Please don't include your name or any personal information. Don't share Colab links: they can show your account name."
+There's no form for submitting projects: the project goes to the learner's teacher, not to us (see the project brief). An earlier plan had one, with file uploads; it was dropped so nothing a learner made is ever sent to bluePRNT.

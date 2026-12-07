@@ -27,11 +27,10 @@ nb_execution_mode = "off"  # notebooks run in ci via nbmake, not at build
 myst_enable_extensions = ["colon_fence", "deflist", "attrs_block", "attrs_inline", "substitution", "html_image"]
 myst_heading_anchors = 3
 
-# anon form links. replace with real urls once forms exist (see forms/README.md)
+# anon tally forms (forms/README.md). the site links to mlblueprnt.org/forms/..., which redirect here
 FORMS = {
-    "finished": "https://tally.so/r/FORM_FINISHED",
-    "question": "https://tally.so/r/FORM_QUESTION",
-    "project": "https://tally.so/r/FORM_PROJECT",
+    "finished": "https://tally.so/r/aO6dyB",  # "how did the module go?", hidden field module from ?module=
+    "question": "https://tally.so/r/e56RPe",  # "ask a question"
 }
 
 # --- theme ---
@@ -83,7 +82,6 @@ redirects = {
     **{f"forms/finished-m{i:02d}/index": f"{FORMS['finished']}?module={i:02d}" for i in range(11)},
     "forms/finished-project/index": f"{FORMS['finished']}?module=project",
     "forms/question/index": FORMS["question"],
-    "forms/project/index": FORMS["project"],
 }
 
 
