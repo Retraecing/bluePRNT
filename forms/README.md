@@ -19,7 +19,7 @@ Never ask for names, emails, ages, schools or Colab links.
 - How confident do you feel about this module? (1 to 5)
 - What clicked? (optional, short text)
 - What confused you? (optional, short text)
-- How are you taking BluePRNT? (on my own / with a class / with a club / other)
+- How are you taking bluePRNT? (on my own / with a class / with a club / other)
 - Reminder shown above the submit button: "Please don't include your name or any personal information."
 
 ## 2. Ask a question (`FORMS["question"]`)

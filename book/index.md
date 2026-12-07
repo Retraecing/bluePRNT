@@ -2,7 +2,7 @@
 html_theme.sidebar_secondary.remove: true
 ---
 
-# BluePRNT
+# bluePRNT
 
 <p class="imprint">A free machine-learning curriculum · Modules 00–10 and a final project · Runs in your browser</p>
 
@@ -10,7 +10,7 @@ html_theme.sidebar_secondary.remove: true
 <div class="mast-main">
 <p class="promise">Go from zero to building real machine-learning models: free, in your browser, no account needed.</p>
 
-<p class="lede">BluePRNT is a complete course in machine learning for beginners. Over 11 modules you write real Python, train real models, and learn to tell when a model is right and when it's fooling you. Everything runs inside this website, so there's nothing to install.</p>
+<p class="lede">bluePRNT is a complete course in machine learning for beginners. Over 11 modules you write real Python, train real models, and learn to tell when a model is right and when it's fooling you. Everything runs inside this website, so there's nothing to install.</p>
 
 <p class="actions"><a class="start-button" data-continue href="modules/00/index.html">Start learning: Module 00</a> <a class="secondary-link" href="placement.html">Not sure where to begin? Take the 2-minute placement check</a></p>
 <div class="course-progress" hidden><p class="progress-count"></p><div class="bar" aria-hidden="true"><span></span></div></div>
@@ -100,13 +100,13 @@ Not sure which you are? The [placement check](placement.md) is six questions, ta
 - **Your progress stays with you.** Tick the hand-in checklist at the end of a lesson and this browser remembers where you got to. It's never sent anywhere, and you can clear it on the [privacy page](privacy.md).
 - **Stuck?** The [troubleshooting page](troubleshooting.md) covers the common problems, and the [glossary](glossary.md) explains the new words.
 
-## Why BluePRNT exists
+## Why bluePRNT exists
 
-BluePRNT is an independent project with one aim: anyone with a browser should be able to learn how machine learning actually works, from the first line of code to a model they built and tested themselves. It's free and open (code MIT, lessons CC BY 4.0), needs no account, and collects no personal data. The lessons try to be honest about what models can and can't do.
+bluePRNT is an independent project with one aim: anyone with a browser should be able to learn how machine learning actually works, from the first line of code to a model they built and tested themselves. It's free and open (code MIT, lessons CC BY 4.0), needs no account, and collects no personal data. The lessons try to be honest about what models can and can't do.
 
 ## For teachers
 
-Share one link and your students can start: no student accounts, no student data, nothing to install. The [teachers page](teachers.md) shows ways to fit BluePRNT into a single lesson, a 4-week unit or a club, short links you can put on a slide, and what your school network needs to allow.
+Share one link and your students can start: no student accounts, no student data, nothing to install. The [teachers page](teachers.md) shows ways to fit bluePRNT into a single lesson, a 4-week unit or a club, short links you can put on a slide, and what your school network needs to allow.
 
 ```{toctree}
 :hidden:

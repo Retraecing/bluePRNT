@@ -10,17 +10,17 @@ When you've finished every module and the final project, you can print a certifi
 <p><button type="button" class="print-page start-button">Print or save as PDF</button></p>
 
 <div class="certificate">
-<p class="cert-kicker">BluePRNT · A free machine-learning course</p>
+<p class="cert-kicker">bluePRNT · A free machine-learning course</p>
 <p class="cert-title">Certificate of Completion</p>
 <p class="cert-line">This certifies that</p>
 <p class="cert-name">&nbsp;</p>
-<p class="cert-line">has completed all 11 modules of BluePRNT, from a first line of Python to neural networks, image recognition, fairness and language models, and a final project: a model built for a client, tested honestly and judged group by group. About 30 hours of work.</p>
+<p class="cert-line">has completed all 11 modules of bluePRNT, from a first line of Python to neural networks, image recognition, fairness and language models, and a final project: a model built for a client, tested honestly and judged group by group. About 30 hours of work.</p>
 <div class="cert-foot">
 <p><span class="cert-date"></span><br><span class="cert-small">Date</span></p>
 <p><span class="cert-sign">&nbsp;</span><br><span class="cert-small">Teacher's signature (optional)</span></p>
 </div>
 <p class="cert-small cert-label-codes">Hand-in codes, one for each module (its lab and Check yourself) and one for the project:</p>
 <p class="cert-small cert-codes"></p>
-<p class="cert-small cert-honest">Each code appears only when every check in that lab has passed. Teachers can check them at mlblueprnt.org/verify. BluePRNT has no accounts, so a teacher's signature confirms who did the work.</p>
+<p class="cert-small cert-honest">Each code appears only when every check in that lab has passed. Teachers can check them at mlblueprnt.org/verify. bluePRNT has no accounts, so a teacher's signature confirms who did the work.</p>
 </div>
 </div>

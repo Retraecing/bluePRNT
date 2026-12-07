@@ -2,9 +2,9 @@
 orphan: true
 ---
 
-# About BluePRNT
+# About bluePRNT
 
-BluePRNT is a free, self-paced course in machine learning for high-school students and other beginners. It goes from a first line of Python to training, testing and judging real models, in 11 modules and a final project. Everything runs inside the website, so learners need only a browser.
+bluePRNT is a free, self-paced course in machine learning for high-school students and other beginners. It goes from a first line of Python to training, testing and judging real models, in 11 modules and a final project. Everything runs inside the website, so learners need only a browser.
 
 ## What we believe
 
@@ -14,7 +14,7 @@ BluePRNT is a free, self-paced course in machine learning for high-school studen
 
 ## How it's made
 
-BluePRNT is an independent project, written and maintained by its contributors. The lessons are written for this course. The labs run real Python in the browser through [JupyterLite](https://jupyterlite.readthedocs.io/) and [Pyodide](https://pyodide.org/), served from this site with no third-party requests. The [credits](credits.md) list the datasets, research and open-source tools it builds on.
+bluePRNT is an independent project, written and maintained by its contributors. The lessons are written for this course. The labs run real Python in the browser through [JupyterLite](https://jupyterlite.readthedocs.io/) and [Pyodide](https://pyodide.org/), served from this site with no third-party requests. The [credits](credits.md) list the datasets, research and open-source tools it builds on.
 
 The course is open: the code is under the MIT licence and the lessons, text and images under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You're welcome to use, adapt and share them with credit. The source is on [GitHub](https://github.com/Retraecing/BluePRNT).
 
@@ -25,4 +25,4 @@ The course is open: the code is under the MIT licence and the lessons, text and 
 
 ## How to cite
 
-> BluePRNT contributors (2026). *BluePRNT: a free machine-learning course for beginners.* https://mlblueprnt.org
+> bluePRNT contributors (2026). *bluePRNT: a free machine-learning course for beginners.* https://mlblueprnt.org

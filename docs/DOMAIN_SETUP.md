@@ -40,7 +40,7 @@ The `www` CNAME points at your user site host, **not** at the repo name. GitHub 
 
 ## 3. Set the custom domain on the repo
 
-1. Repo **BluePRNT** > **Settings** > **Pages**.
+1. Repo **bluePRNT** > **Settings** > **Pages**.
 2. **Build and deployment > Source**: choose **GitHub Actions** (the workflow in `.github/workflows/ci.yml` deploys the site).
 3. **Custom domain**: type `mlblueprnt.org` > **Save**. GitHub runs a DNS check.
 

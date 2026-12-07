@@ -1,4 +1,4 @@
-# BluePRNT
+# bluePRNT
 
 [![ci](https://github.com/Retraecing/BluePRNT/actions/workflows/ci.yml/badge.svg)](https://github.com/Retraecing/BluePRNT/actions/workflows/ci.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)

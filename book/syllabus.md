@@ -28,7 +28,7 @@ Every module and the final project are ready to go.
 
 ## Finishing the course
 
-You've finished BluePRNT when you have:
+You've finished bluePRNT when you have:
 
 1. **Finished every module from 00 to 10.** For each one: read the lesson, do the guided lab until its checks pass, and answer the Check yourself questions. Then tick all three boxes of the module's hand-in checklist.
 2. **Handed in the final project:** your notebook and your poster.

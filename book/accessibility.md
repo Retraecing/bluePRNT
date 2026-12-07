@@ -4,7 +4,7 @@ orphan: true
 
 # Accessibility
 
-We want everyone to be able to learn with BluePRNT. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. The site hasn't been independently audited, so we can't yet say it does.
+We want everyone to be able to learn with bluePRNT. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. The site hasn't been independently audited, so we can't yet say it does.
 
 ## What we do
 
@@ -22,4 +22,4 @@ We want everyone to be able to learn with BluePRNT. We aim to meet the Web Conte
 
 ## Tell us
 
-If something on BluePRNT is hard to use, please tell us by opening an issue on [GitHub](https://github.com/Retraecing/BluePRNT/issues), or with the [anonymous question form](https://mlblueprnt.org/forms/question/). Say which page, and what got in the way.
+If something on bluePRNT is hard to use, please tell us by opening an issue on [GitHub](https://github.com/Retraecing/BluePRNT/issues), or with the [anonymous question form](https://mlblueprnt.org/forms/question/). Say which page, and what got in the way.

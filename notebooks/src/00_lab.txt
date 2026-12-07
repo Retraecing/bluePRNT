@@ -43,7 +43,7 @@ The **Kernel** menu. The **kernel** is the Python that runs your code:
 2. **Restart Kernel and Run All Cells** is the "turn it off and on again" fix.
 === md
 ### When you see an error
-Errors are normal: every programmer sees them all day. Python shows a red box, and the last line of it says what went wrong (label 1 below). If the problem is a name that "is not defined", BluePRNT adds a 👉 note underneath that tells you how to fix it (label 2).
+Errors are normal: every programmer sees them all day. Python shows a red box, and the last line of it says what went wrong (label 1 below). If the problem is a name that "is not defined", bluePRNT adds a 👉 note underneath that tells you how to fix it (label 2).
 
 ![A red error box under a code cell. Label 1 marks the line NameError: name 'temps' is not defined. Label 2 marks a note starting with a pointing hand that explains the fix: Run All Above Selected Cell.](fig:jl_error.png)
 
@@ -56,7 +56,7 @@ Now you know your way around. Time for some code.
 A **cell** is a box that holds code. When you run it, Python does what it says and shows the result underneath.
 Run the cell below.
 === code
-print("Hello from BluePRNT!")
+print("Hello from bluePRNT!")
 === md
 ## 2. Variables
 A **variable** is a name that stores a value, like a labelled box.

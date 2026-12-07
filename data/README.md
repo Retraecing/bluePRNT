@@ -1,6 +1,6 @@
 # Data
 
-Every dataset BluePRNT uses is small, openly licensed, and bundled with the site.
+Every dataset bluePRNT uses is small, openly licensed, and bundled with the site.
 Nothing is downloaded while a lesson runs.
 
 The files live inside the `blueprnt` package (`blueprnt/data/`) so they load the

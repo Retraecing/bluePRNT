@@ -6,7 +6,7 @@ orphan: true
 
 <p><button type="button" class="print-page quiet-button">Print this page</button></p>
 
-**BluePRNT** is a free machine-learning course for beginners: 11 modules and a final project, about 30 hours in all. Python runs inside the web page. There are no student accounts and no student data. The full details are on the [teachers page](teachers.md).
+**bluePRNT** is a free machine-learning course for beginners: 11 modules and a final project, about 30 hours in all. Python runs inside the web page. There are no student accounts and no student data. The full details are on the [teachers page](teachers.md).
 
 **Getting started.** Share **mlblueprnt.org/start**, or **mlblueprnt.org/m00** to **/m10** for one module. Students need a laptop or Chromebook with a current browser. Your network only needs to allow `mlblueprnt.org`. The first lab downloads Python once (about 50 MB), so on a slow network, have everyone open it at the start of the period.
 

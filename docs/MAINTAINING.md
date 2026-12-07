@@ -1,4 +1,4 @@
-# Maintaining BluePRNT
+# Maintaining bluePRNT
 
 ## One-time setup
 

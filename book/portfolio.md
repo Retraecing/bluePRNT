@@ -12,6 +12,6 @@ Every lab ends by saving something you built: a chart, a model's picture, a data
 <p class="progress-note">Your images stay on your computer: this page shows them without uploading them anywhere. Nothing is saved, so if you close or reload the page, add them again.</p>
 
 <div class="portfolio-sheet">
-<p class="cert-kicker">BluePRNT portfolio <span class="portfolio-name"></span></p>
+<p class="cert-kicker">bluePRNT portfolio <span class="portfolio-name"></span></p>
 <div class="portfolio-grid" hidden></div>
 </div>
