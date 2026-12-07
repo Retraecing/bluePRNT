@@ -33,6 +33,17 @@ function bpCheckCode(code) {
   if (c.length === 13) return "lab";
   return c.length === 16 && bpHandin(lab) === c ? "both" : "";
 }
+// type text into an element a character at a time (instant with reduced motion)
+function bpType(el, text, ms = 35) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; return; }
+  let i = 0;
+  el.textContent = "";
+  el.classList.add("typing");
+  const t = setInterval(() => {
+    el.textContent = text.slice(0, ++i);
+    if (i >= text.length) { clearInterval(t); el.classList.remove("typing"); }
+  }, ms);
+}
 function bpSave(p) { try { localStorage.setItem(BP_KEY, JSON.stringify(p)); } catch {} }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -72,23 +83,31 @@ document.addEventListener("DOMContentLoaded", () => {
       const hand = box.querySelector(".handin-code");
       if (hand) {
         const show = !!p.codes[id] && p.items[id].includes("quiz");
+        const code = hand.querySelector("code");
+        if (show && hand.hidden && loaded) bpType(code, bpHandin(p.codes[id]));  // earned just now: it types itself out
+        else if (show) code.textContent = bpHandin(p.codes[id]);
         hand.hidden = !show;
-        if (show) hand.querySelector("code").textContent = bpHandin(p.codes[id]);
       }
       // the step rail under the module title: tick the steps the checklist proves
       document.querySelectorAll(".step-rail li[data-step]").forEach((li) => {
         const step = li.dataset.step;
         const on = step === "lab" ? !!p.codes[id] : step === "quiz" ? p.items[id].includes("quiz") : all;
+        if (on && loaded && !li.classList.contains("done")) {  // done just now: the tick lands
+          li.classList.add("just-done");
+          setTimeout(() => li.classList.remove("just-done"), 400);
+        }
         li.classList.toggle("done", on);
         let note = li.querySelector(".visually-hidden");
         if (!note) { li.querySelector("a").insertAdjacentHTML("beforeend", '<span class="visually-hidden"></span>'); note = li.querySelector(".visually-hidden"); }
         note.textContent = on ? " (done)" : "";
       });
     };
+    let loaded = false;  // the first update draws the saved state; only later changes animate
     codeIn?.addEventListener("input", update);
     manual.forEach((cb) => cb.addEventListener("change", update));
     document.addEventListener("bp-quiz", (e) => { if (auto && e.detail.allRight && !auto.checked) { auto.checked = true; update(); } });
     update();
+    loaded = true;
   }
 
   // home: swap "Start learning" for "Continue" once someone has opened a lesson
