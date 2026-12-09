@@ -27,3 +27,7 @@ To build and test locally, see [docs/MAINTAINING.md](docs/MAINTAINING.md).
 ## Licence
 
 Code: [MIT](LICENSE). Lessons, text and images: [CC BY 4.0](LICENSE-CONTENT). Datasets keep their own licences; see the [credits](book/credits.md).
+
+## Credits
+
+Built by Retraecing (Sebastian Sparks) with assistance from Claude (Anthropic).
